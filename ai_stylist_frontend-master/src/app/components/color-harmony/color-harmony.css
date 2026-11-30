@@ -1,0 +1,91 @@
+.color-harmony-container {
+  padding: 2rem 1rem;
+  max-width: 100%;
+}
+
+.color-picker {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+}
+
+.color-picker::-webkit-color-swatch-wrapper {
+  padding: 4px;
+  border-radius: 0.5rem;
+}
+
+.color-picker::-webkit-color-swatch {
+  border: none;
+  border-radius: 0.375rem;
+}
+
+.color-picker::-moz-color-swatch {
+  border: none;
+  border-radius: 0.375rem;
+}
+
+.color-input-wrapper {
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.color-input-wrapper:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-scale {
+  animation: fade-in-scale 0.3s ease-out forwards;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.prose {
+  max-width: 65ch;
+}
+
+.prose-invert {
+  color: #d1d5db;
+}
+
+.prose-invert strong {
+  color: #ffffff;
+}
+
+.prose-invert h3,
+.prose-invert h4 {
+  color: #c4b5fd;
+}
+
+.prose-invert a {
+  color: #a78bfa;
+}
+
+@media (max-width: 768px) {
+  .color-harmony-container {
+    padding: 1.5rem 0.75rem;
+  }
+  
+  .color-picker {
+    height: 5rem !important;
+  }
+}

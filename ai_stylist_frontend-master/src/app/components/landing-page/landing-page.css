@@ -1,0 +1,1212 @@
+/* Modern Chromora Landing Page Styles */
+
+/* Animated background with modern dark theme */
+:host {
+    display: block;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Click ripple effect */
+::ng-deep .click-ripple {
+    position: fixed;
+    border-radius: 50%;
+    border: 2px solid rgba(172, 146, 236, 0.7);
+    transform: translate(-50%, -50%);
+    animation: ripple-effect 0.6s linear;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+@keyframes ripple-effect {
+    from {
+        width: 0px;
+        height: 0px;
+        opacity: 0.7;
+    }
+    to {
+        width: 60px;
+        height: 60px;
+        opacity: 0;
+    }
+}
+
+/* Slow spin animation for background elements */
+@keyframes slow-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-slow-spin {
+    animation: slow-spin 50s linear infinite;
+}
+
+.animate-slow-spin-reverse {
+    animation: slow-spin 30s linear infinite reverse;
+}
+
+.animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+}
+
+@keyframes pulse-slow {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* Fade in animations */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.3s ease-out forwards;
+}
+
+@keyframes fade-in-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-slide-up {
+    animation: fade-in-slide-up 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fade-in-scale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-fade-in-scale {
+    animation: fade-in-scale 0.3s ease-out forwards;
+}
+
+/* Glass morphism effects */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-card:hover {
+    background: rgba(139, 92, 246, 0.08);
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 
+        0 12px 40px rgba(139, 92, 246, 0.2),
+        0 0 30px rgba(139, 92, 246, 0.1);
+}
+
+/* Reveal animation for scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Container max-width */
+.container {
+    max-width: 1200px;
+}
+
+/* Input focus styles */
+input:focus {
+    outline: none;
+}
+
+/* Loading spinner */
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Premium dark background with animated gradient matching homepage */
+:host {
+    display: block;
+    background: linear-gradient(135deg, #000000 0%, #1a1a2e 30%, #16213e 70%, #000000 100%);
+    background-size: 400% 400%;
+    animation: gradient-flow 20s ease infinite;
+    color: #ffffff;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+}
+
+/* Animated background particles effect matching homepage */
+:host::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Gradient flow animation matching homepage */
+@keyframes gradient-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Ensure content is above background */
+#public-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Premium glass effects matching homepage palette */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Purple glassmorphism matching homepage */
+.glass-effect-purple {
+    background: rgba(139, 92, 246, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    box-shadow: 
+        0 8px 32px rgba(139, 92, 246, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Dark premium glass matching homepage */
+.glass-effect-dark {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Clean section transitions with homepage-style background */
+section {
+    position: relative;
+    background: transparent;
+}
+
+/* Hero section - matching homepage style */
+#hero-section {
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+/* About section - clean */
+#about {
+    background: transparent;
+    position: relative;
+}
+
+/* Services section - subtle variation */
+#services {
+    background: rgba(139, 92, 246, 0.02);
+    position: relative;
+}
+
+/* Pricing section - clean */
+#pricing {
+    background: transparent;
+    position: relative;
+}
+
+/* Vision section - clean */
+#vision {
+    background: transparent;
+    position: relative;
+}
+
+/* Enhanced feature cards matching homepage style */
+.feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(139, 92, 246, 0.05);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+.feature-card:hover {
+    background: rgba(139, 92, 246, 0.08);
+    border-color: rgba(139, 92, 246, 0.3);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 
+        0 20px 40px rgba(139, 92, 246, 0.2),
+        0 0 30px rgba(139, 92, 246, 0.1);
+}
+
+/* Premium pricing accents matching homepage */
+.pricing-accent {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    animation: pulse-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+    from {
+        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    }
+    to {
+        box-shadow: 0 4px 20px rgba(139, 92, 246, 0.6);
+    }
+}
+
+/* Enhanced button variations matching homepage */
+.btn-secondary-palette {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+        0 4px 15px rgba(139, 92, 246, 0.4),
+        0 0 20px rgba(139, 92, 246, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-secondary-palette::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.btn-secondary-palette:hover::before {
+    left: 100%;
+}
+
+.btn-secondary-palette:hover {
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 8px 25px rgba(139, 92, 246, 0.5),
+        0 0 30px rgba(139, 92, 246, 0.3);
+}
+
+/* Hero section enhancements */
+.hero-overlay {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(26, 26, 46, 0.8), rgba(22, 33, 62, 0.7));
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+/* Premium CTA button matching homepage style */
+.cta-button {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7, #c084fc);
+    box-shadow: 
+        0 4px 15px rgba(139, 92, 246, 0.4),
+        0 0 30px rgba(139, 92, 246, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 
+        0 8px 25px rgba(139, 92, 246, 0.5),
+        0 0 40px rgba(139, 92, 246, 0.3);
+}
+
+/* Smooth reveal animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered reveal delays */
+.reveal:nth-child(1) { transition-delay: 0.1s; }
+.reveal:nth-child(2) { transition-delay: 0.2s; }
+.reveal:nth-child(3) { transition-delay: 0.3s; }
+.reveal:nth-child(4) { transition-delay: 0.4s; }
+.reveal:nth-child(5) { transition-delay: 0.5s; }
+
+/* Enhanced footer matching homepage style */
+footer {
+    background: rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    position: relative;
+    z-index: 2;
+}
+
+/* Contact button styling with proper contrast */
+.contact-button {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.contact-button:hover {
+    background: #f3f4f6 !important;
+    color: #111827 !important;
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Ensure footer elements have proper styling */
+footer * {
+    color: inherit;
+}
+
+footer .border-t {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Scroll animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Spinner for loading states */
+.loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #8b5cf6;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Hero section background */
+#hero-section {
+    background-image: url('https://images.pexels.com/photos/8377443/pexels-photo-8377443.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Container max-width for better responsive design */
+.container {
+    max-width: 1200px;
+}
+/* ══════════════════════════════════════════════════════════════════════
+   LUXURY / FUTURIST SYSTEM — Chromora signature
+   A champagne-gold + holographic accent layered onto the existing
+   obsidian/amethyst base. Signature element: the holo-swatch (fabric
+   rendered as a living, AI-native material). Repeated motif: the
+   seam-divider hairline, standing in for a stitched seam between panels.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Typography ─────────────────────────────────────────────────────── */
+.eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--champagne-bright);
+    margin-bottom: 1.25rem;
+    display: inline-block;
+    opacity: 0.9;
+}
+
+.eyebrow-center {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--champagne-bright);
+    display: block;
+    margin-bottom: 0.9rem;
+    opacity: 0.85;
+}
+
+.display-headline {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    letter-spacing: -0.01em;
+    color: var(--ivory);
+}
+
+.section-title {
+    font-family: var(--font-display) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em;
+}
+
+.gold-shimmer-text {
+    background: linear-gradient(100deg, var(--champagne) 20%, var(--champagne-bright) 40%, #fff 50%, var(--champagne-bright) 60%, var(--champagne) 80%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gold-shimmer-sweep 6s ease-in-out infinite;
+}
+
+@keyframes gold-shimmer-sweep {
+    0% { background-position: 100% 0; }
+    50% { background-position: 0% 0; }
+    100% { background-position: 100% 0; }
+}
+
+/* ── Luxury CTA button ──────────────────────────────────────────────── */
+.btn-luxury {
+    position: relative;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--void);
+    background: linear-gradient(120deg, var(--champagne) 0%, var(--champagne-bright) 50%, var(--champagne) 100%);
+    background-size: 200% 100%;
+    padding: 1rem 2.5rem;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: background-position 0.6s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 30px rgba(203, 168, 118, 0.25);
+}
+
+.btn-luxury:hover {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(203, 168, 118, 0.4);
+}
+
+.btn-luxury:active {
+    transform: translateY(0);
+}
+
+/* ── Seam divider — the repeated signature motif between sections ────── */
+.seam-divider {
+    height: 1px;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(203, 168, 118, 0.5) 20%,
+        var(--holo-b) 50%,
+        rgba(203, 168, 118, 0.5) 80%,
+        transparent 100%);
+    background-size: 200% 100%;
+    animation: seam-shimmer 8s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes seam-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ── Scroll cue ─────────────────────────────────────────────────────── */
+.scroll-cue-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(180deg, var(--champagne) 0%, transparent 100%);
+    animation: scroll-cue-pulse 2s ease-in-out infinite;
+}
+
+@keyframes scroll-cue-pulse {
+    0%, 100% { opacity: 0.2; transform: scaleY(0.6); transform-origin: top; }
+    50% { opacity: 0.9; transform: scaleY(1); transform-origin: top; }
+}
+
+/* ── Signature element: the holographic swatch block ───────────────────
+   A genuine 3D cuboid — fabric (fashion) rendered as a chunky sample block
+   with visible depth, like a material swatch in a design atelier. Front,
+   right, and top faces use the standard CSS "hinge" technique (a face
+   positioned flush against an edge, rotated 90° around that shared edge)
+   for reliable, gap-free geometry. Rotates gently on its own and tilts
+   toward the cursor via the inline transform binding from onHeroMove(). */
+.holo-cuboid {
+    position: relative;
+    width: 280px;
+    height: 350px;
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out;
+    animation: holo-idle-rotate 12s ease-in-out infinite;
+}
+
+@keyframes holo-idle-rotate {
+    0%, 100% { rotate: 0deg; }
+    50% { rotate: 0.6deg; }
+}
+
+.holo-face {
+    position: absolute;
+    border-radius: 4px;
+}
+
+.holo-face-front {
+    inset: 0;
+    border-radius: 18px;
+    background:
+        linear-gradient(135deg, rgba(6,5,9,0.4), rgba(6,5,9,0.75)),
+        conic-gradient(from 180deg at 50% 50%,
+            var(--holo-a), var(--holo-b), var(--holo-c), var(--champagne-bright), var(--holo-a));
+    background-blend-mode: overlay;
+    filter: saturate(1.3);
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.55),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+    animation: holo-hue-shift 10s linear infinite;
+    overflow: hidden;
+}
+
+@keyframes holo-hue-shift {
+    0% { filter: saturate(1.3) hue-rotate(0deg); }
+    100% { filter: saturate(1.3) hue-rotate(360deg); }
+}
+
+/* Right edge — hinged at the front face's right side, folded back 26px deep */
+.holo-face-right {
+    top: 0;
+    left: 100%;
+    width: 26px;
+    height: 100%;
+    transform-origin: left center;
+    transform: rotateY(90deg);
+    background: linear-gradient(180deg, var(--champagne) 0%, #8a6f45 60%, #5c4a2e 100%);
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+}
+
+/* Top edge — hinged at the front face's top side, folded back 26px deep */
+.holo-face-top {
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: 26px;
+    transform-origin: bottom center;
+    transform: rotateX(90deg);
+    background: linear-gradient(90deg, var(--champagne-bright) 0%, var(--champagne) 50%, var(--champagne-bright) 100%);
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.25);
+}
+
+.holo-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.35) 48%, transparent 62%);
+    background-size: 250% 250%;
+    animation: holo-sheen-sweep 5s ease-in-out infinite;
+    mix-blend-mode: overlay;
+}
+
+@keyframes holo-sheen-sweep {
+    0% { background-position: 120% 120%; }
+    50% { background-position: -20% -20%; }
+    100% { background-position: 120% 120%; }
+}
+
+.holo-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.5;
+}
+
+.holo-edge {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    border: 1px solid rgba(243, 223, 168, 0.55);
+    box-shadow: 0 0 24px rgba(203, 168, 118, 0.25);
+    pointer-events: none;
+}
+
+.holo-label {
+    position: absolute;
+    bottom: 34px;
+    left: 24px;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.85);
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+
+.holo-sublabel {
+    position: absolute;
+    bottom: 18px;
+    left: 24px;
+    font-family: var(--font-ui);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    color: var(--champagne-bright);
+    opacity: 0.8;
+}
+
+/* Floating secondary chips — smaller swatch fragments drifting for depth */
+.holo-chip {
+    position: absolute;
+    width: 46px;
+    height: 58px;
+    border-radius: 6px;
+    background: conic-gradient(from 90deg, var(--holo-a), var(--holo-b), var(--champagne-bright), var(--holo-a));
+    border: 1px solid rgba(243, 223, 168, 0.4);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+.holo-chip-1 {
+    top: 6%;
+    right: 4%;
+    animation: chip-drift-1 9s ease-in-out infinite;
+}
+
+.holo-chip-2 {
+    bottom: 8%;
+    left: 2%;
+    animation: chip-drift-2 11s ease-in-out infinite;
+}
+
+@keyframes chip-drift-1 {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-18px) rotate(4deg); }
+}
+
+@keyframes chip-drift-2 {
+    0%, 100% { transform: translateY(0) rotate(10deg); }
+    50% { transform: translateY(14px) rotate(-3deg); }
+}
+
+/* Museum-plaque style coordinate label beneath the cuboid */
+.plaque-label {
+    position: absolute;
+    bottom: -8%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    color: rgba(255,255,255,0.45);
+    white-space: nowrap;
+}
+
+.plaque-dot {
+    color: var(--champagne);
+}
+
+/* ── Luxury badge (pricing "MOST POPULAR") ────────────────────────────── */
+.badge-luxury {
+    background: linear-gradient(120deg, var(--champagne), var(--champagne-bright));
+    color: var(--void);
+    padding: 0.3rem 1.1rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 16px rgba(203, 168, 118, 0.4);
+}
+
+.featured-plan {
+    box-shadow: 0 12px 50px rgba(203, 168, 118, 0.15);
+}
+
+/* ── Contact button: gold instead of flat white ───────────────────────── */
+.contact-button {
+    background: linear-gradient(120deg, var(--champagne), var(--champagne-bright)) !important;
+    color: var(--void) !important;
+}
+
+.contact-button:hover {
+    box-shadow: 0 10px 30px rgba(203, 168, 118, 0.4) !important;
+}
+
+/* ── 3D tilt for glass cards — local perspective via transform function,
+   no parent perspective needed. Restrained (small angles) for a premium,
+   not gimmicky, feel. ──────────────────────────────────────────────────── */
+.glass-card {
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s, border-color 0.35s, box-shadow 0.35s;
+    transform: perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0);
+}
+
+.glass-card:hover {
+    transform: perspective(900px) rotateX(3deg) rotateY(-3deg) translateZ(6px) translateY(-4px);
+}
+
+/* ── Reduced motion: respect user preference ──────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    .holo-cuboid, .holo-face-front, .holo-sheen, .gold-shimmer-text, .seam-divider,
+    .scroll-cue-line, .holo-chip, .marquee-track, .letter-reveal, .cursor-glow-ring, .cursor-glow-dot {
+        animation: none !important;
+    }
+    .glass-card, .holo-cuboid {
+        transition: none !important;
+    }
+    .cursor-glow-ring, .cursor-glow-dot {
+        display: none !important;
+    }
+}
+
+/* ── Mobile: hide scroll cue on short viewports, tighten hero spacing ── */
+@media (max-width: 1024px) {
+    .scroll-cue { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   ADDITIONAL LUXURY LAYER — texture, cursor, type reveal, marquee, cards
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Film grain + vignette — scoped to this page only, very subtle ────── */
+.chromora-landing {
+    position: relative;
+}
+
+.grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.grain-overlay::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
+}
+
+/* ── Custom cursor glow — additive companion, never replaces native cursor ── */
+.cursor-glow-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border-radius: 50%;
+    border: 1px solid rgba(203, 168, 118, 0.5);
+    pointer-events: none;
+    z-index: 60;
+    will-change: transform;
+}
+
+.cursor-glow-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    margin: -2.5px 0 0 -2.5px;
+    border-radius: 50%;
+    background: var(--champagne-bright);
+    box-shadow: 0 0 10px rgba(243, 223, 168, 0.8);
+    pointer-events: none;
+    z-index: 60;
+    will-change: transform;
+}
+
+@media (pointer: coarse) {
+    .cursor-glow-ring, .cursor-glow-dot { display: none; }
+}
+
+/* ── Letter-by-letter headline reveal ──────────────────────────────────── */
+.letter-reveal-line {
+    display: block;
+    white-space: pre-wrap;
+}
+
+.letter-reveal {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.4em) rotateX(-40deg);
+    animation: letter-pop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes letter-pop {
+    to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+}
+
+/* ── Marquee band — scrolling brand vocabulary between hero and services ── */
+.marquee-band {
+    overflow: hidden;
+    padding: 1.1rem 0;
+    background: linear-gradient(180deg, rgba(203,168,118,0.04), transparent);
+    border-top: 1px solid rgba(203, 168, 118, 0.15);
+    border-bottom: 1px solid rgba(203, 168, 118, 0.15);
+}
+
+.marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: marquee-scroll 32s linear infinite;
+}
+
+@keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.marquee-item {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    white-space: nowrap;
+    padding: 0 1.5rem;
+}
+
+.marquee-sep {
+    color: var(--champagne);
+    opacity: 0.7;
+}
+
+/* ── Corner-bracket accent for glass cards — CSS-only, no HTML changes.
+   Four small L-shaped marks fade in on hover, like a museum-placard or
+   loupe detail. Built from four background-image gradients. ──────────── */
+.glass-card {
+    position: relative;
+    background-image:
+        linear-gradient(rgba(243,223,168,0) 2px, transparent 0), linear-gradient(90deg, rgba(243,223,168,0) 2px, transparent 0),
+        linear-gradient(rgba(243,223,168,0) 2px, transparent 0), linear-gradient(90deg, rgba(243,223,168,0) 2px, transparent 0),
+        linear-gradient(rgba(243,223,168,0) 2px, transparent 0), linear-gradient(90deg, rgba(243,223,168,0) 2px, transparent 0),
+        linear-gradient(rgba(243,223,168,0) 2px, transparent 0), linear-gradient(90deg, rgba(243,223,168,0) 2px, transparent 0);
+    background-repeat: no-repeat;
+    background-size: 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px;
+    background-position:
+        top 10px left 10px, top 10px left 10px,
+        top 10px right 10px, top 10px right 10px,
+        bottom 10px left 10px, bottom 10px left 10px,
+        bottom 10px right 10px, bottom 10px right 10px;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s, border-color 0.35s, box-shadow 0.35s,
+        background-image 0.35s ease;
+}
+
+.glass-card:hover {
+    background-image:
+        linear-gradient(rgba(243,223,168,0.75) 2px, transparent 0), linear-gradient(90deg, rgba(243,223,168,0.75) 2px, transparent 0),
+        linear-gradient(rgba(243,223,168,0.75) 2px, transparent 0), linear-gradient(90deg, rgba(243,223,168,0.75) 2px, transparent 0),
+        linear-gradient(rgba(243,223,168,0.75) 2px, transparent 0), linear-gradient(90deg, rgba(243,223,168,0.75) 2px, transparent 0),
+        linear-gradient(rgba(243,223,168,0.75) 2px, transparent 0), linear-gradient(90deg, rgba(243,223,168,0.75) 2px, transparent 0);
+}
+
+/* ── More generous section rhythm — breathing room reads as luxury ────── */
+#services, #how-it-works, #why-chromora, #pricing, #testimonials {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+}
+
+@media (max-width: 768px) {
+    #services, #how-it-works, #why-chromora, #pricing, #testimonials {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   EDITORIAL LAYER — watermarks, spotlight, stats, pull quotes, invitation
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Giant outline watermarks behind each section (fashion-editorial) ── */
+#services, #how-it-works, #why-chromora, #pricing, #testimonials {
+    position: relative;
+    overflow: hidden;
+}
+
+.section-watermark {
+    position: absolute;
+    top: 0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(5rem, 16vw, 14rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(243, 223, 168, 0.07);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    z-index: 0;
+}
+
+/* ── Card spotlight — gold radial glow tracks the cursor inside cards ── */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(243, 223, 168, 0.10), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.glass-card:hover::before {
+    opacity: 1;
+}
+
+/* ── Card editorial details ────────────────────────────────────────────── */
+.card-number {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    color: var(--champagne);
+    display: block;
+    margin-bottom: 0.9rem;
+}
+
+.card-heading {
+    font-family: var(--font-display);
+    font-weight: 500;
+}
+
+/* ── Fitting steps — roman numerals in the display face, gold hairline ── */
+.fitting-numeral {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 300;
+    color: var(--champagne-bright);
+    line-height: 1;
+    margin-bottom: 0.9rem;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.7rem;
+}
+
+.fitting-numeral::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+}
+
+/* ── Stats band ────────────────────────────────────────────────────────── */
+.stats-band {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: clamp(1rem, 4vw, 3.5rem);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 150px;
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1;
+    background: linear-gradient(120deg, var(--champagne), var(--champagne-bright));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.stat-label {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+}
+
+.stat-hairline {
+    width: 1px;
+    align-self: stretch;
+    background: linear-gradient(180deg, transparent, rgba(203,168,118,0.4), transparent);
+}
+
+@media (max-width: 768px) {
+    .stat-hairline { display: none; }
+}
+
+/* ── Pull quotes ───────────────────────────────────────────────────────── */
+.pull-quote {
+    position: relative;
+}
+
+.pull-quote::after {
+    content: '\201C';
+    position: absolute;
+    top: 6px;
+    right: 18px;
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    line-height: 1;
+    color: rgba(203, 168, 118, 0.22);
+    pointer-events: none;
+}
+
+.pull-quote-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.18rem;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.85);
+}
+
+/* ── Footer invitation ─────────────────────────────────────────────────── */
+.invitation-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    color: var(--ivory);
+    letter-spacing: -0.01em;
+}
+
+.invitation-mail-link {
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    color: var(--champagne-bright);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(203,168,118,0.4);
+    padding-bottom: 2px;
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.invitation-mail-link:hover {
+    color: #fff;
+    border-color: var(--champagne-bright);
+}

@@ -1,0 +1,186 @@
+<!-- Virtual Try-On Studio -->
+<div class="ai-tool-content">
+    <h3 class="text-2xl font-bold text-white text-center mb-4">Virtual Try-On Studio</h3>
+    <p class="text-center text-gray-400 mb-6 max-w-3xl mx-auto">Upload a person's photo and a product image to create a realistic virtual try-on experience using AI.</p>
+    
+    <!-- Upload Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Human Image Upload -->
+        <div class="space-y-8">
+            <h4 class="text-lg font-semibold text-white">1. Upload Person's Photo</h4>
+            <input 
+                type="file" 
+                #humanFileInput
+                (change)="onFileSelected($event, 'human')" 
+                accept="image/*" 
+                class="hidden"
+            />
+            <div 
+                class="cursor-pointer transition-all duration-300"
+                [class]="'w-full h-64 rounded-lg border-2 border-dashed flex items-center justify-center ' + 
+                         (dragOverStates.human() ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/20 bg-white/5')"
+                (click)="humanFileInput.click()"
+                (dragover)="onDragOver($event, 'human')"
+                (dragleave)="onDragLeave($event, 'human')"
+                (drop)="onDrop($event, 'human')"
+            >
+                @if (humanImagePreview()) {
+                    <div class="relative w-full h-full ">
+                        <img 
+                            [src]="humanImagePreview()!" 
+                            alt="Human model" 
+                            class="w-full h-full object-cover rounded-lg"
+                        />
+                        <button 
+                            (click)="removeImage('human')"
+                            class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
+                        >
+                            ×
+                        </button>
+                    </div>
+                } @else {
+                    <div class="text-center">
+                        <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <p class="text-white/60 font-medium mb-1">
+                            @if (dragOverStates.human()) {
+                                Drop the person's photo here
+                            } @else {
+                                Click or drag person's photo
+                            }
+                        </p>
+                        <p class="text-xs text-gray-600">PNG, JPG up to 10MB</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Product Image Upload -->
+        <div class="space-y-8">
+            <h4 class="text-lg font-semibold text-white">2. Upload Product Image</h4>
+            <input 
+                type="file" 
+                #productFileInput
+                (change)="onFileSelected($event, 'product')" 
+                accept="image/*" 
+                class="hidden"
+            />
+            <div 
+                class="cursor-pointer transition-all duration-300"
+                [class]="'w-full h-64 rounded-lg border-2 border-dashed flex items-center justify-center ' + 
+                         (dragOverStates.product() ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/20 bg-white/5')"
+                (click)="productFileInput.click()"
+                (dragover)="onDragOver($event, 'product')"
+                (dragleave)="onDragLeave($event, 'product')"
+                (drop)="onDrop($event, 'product')"
+            >
+                @if (productImagePreview()) {
+                    <div class="relative w-full h-full ">
+                        <img 
+                            [src]="productImagePreview()!" 
+                            alt="Product image" 
+                            class="w-full h-full object-cover rounded-lg"
+                        />
+                        <button 
+                            (click)="removeImage('product')"
+                            class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
+                        >
+                            ×
+                        </button>
+                    </div>
+                } @else {
+                    <div class="text-center">
+                        <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <p class="text-white/60 font-medium mb-1">
+                            @if (dragOverStates.product()) {
+                                Drop the product image here
+                            } @else {
+                                Click or drag product image
+                            }
+                        </p>
+                        <p class="text-xs text-gray-600">PNG, JPG up to 10MB</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Model Selection -->
+    <div class="flex justify-center mb-6">
+        <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+            <label class="block text-sm font-semibold text-white mb-2">Select AI Model:</label>
+            <select 
+                [value]="selectedModel()"
+                (change)="selectedModel.set($any($event.target).value)"
+                class="bg-gray-800 text-white border border-white/20 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+                <option value="vertex-ai">Vertex AI (High Quality)</option>
+                <option value="nano-banana">Nano Banana (Fast & Cheaper)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex gap-4 justify-center mb-8">
+        <button 
+            (click)="generateTryOn()"
+            [disabled]="!humanImage() || !productImage() || isGenerating()"
+            class="bg-gradient-to-r from-indigo-500 to-pink-500 text-white font-bold py-3 px-8 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+            @if (isGenerating()) {
+                <span class="flex items-center justify-center">
+                    <svg class="animate-spin h-6 w-6 mr-3" viewBox="0 0 24 24" fill="none">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span class="font-semibold">Generating...</span>
+                </span>
+            } @else {
+                Generate Try-On
+            }
+        </button>
+        
+        <button 
+            (click)="resetAll()"
+            class="bg-white/10 text-white font-bold py-3 px-8 rounded-lg hover:bg-white/20 transition-colors"
+        >
+            Reset All
+        </button>
+    </div>
+
+    <!-- Generated Result -->
+    @if (generatedImage()) {
+        <div class="mt-8">
+            <h4 class="text-lg font-semibold text-white text-center mb-4">Generated Try-On Result</h4>
+            <div class="flex justify-center">
+                <div class="relative max-w-md">
+                    <img 
+                        [src]="generatedImage()!" 
+                        alt="Generated try-on result" 
+                        class="w-full rounded-lg shadow-2xl"
+                    />
+                    <div class="mt-4 text-center flex flex-col items-center gap-2">
+                        <a 
+                            [href]="generatedImage()!"
+                            download="virtual-try-on.jpg"
+                            class="bg-indigo-500 text-white font-semibold px-5 py-2 rounded-full hover:bg-indigo-600 transition-colors"
+                        >
+                            Download Image
+                        </a>
+                        <button 
+                            class="bg-white/10 text-white font-semibold px-5 py-2 rounded-full hover:bg-white/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" 
+                            disabled
+                        >
+                            Export as PDF
+                        </button>
+                        <p class="text-sm text-gray-500 mt-2">Saving to your account coming soon!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

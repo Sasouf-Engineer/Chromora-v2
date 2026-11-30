@@ -1,0 +1,192 @@
+<div class="admin-page">
+  <div class="admin-header">
+    <h2 class="admin-title">⚙️ Admin Panel</h2>
+    <div class="tab-bar">
+      <button class="tab-btn" [class.active]="activeTab==='brands'" (click)="activeTab='brands'">Partner Brands</button>
+      <button class="tab-btn" [class.active]="activeTab==='items'" (click)="activeTab='items'">Catalog Items</button>
+      <button class="tab-btn" [class.active]="activeTab==='users'" (click)="activeTab='users'">👤 Users & Plans</button>
+    </div>
+  </div>
+
+  @if (error) { <div class="alert alert-error">{{error}} <button (click)="closeMessage()">✕</button></div> }
+  @if (success) { <div class="alert alert-success">{{success}} <button (click)="closeMessage()">✕</button></div> }
+
+  @if (stats) {
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">{{stats.totalBrands}}</div><div class="stat-label">Partner brands</div></div>
+      <div class="stat-card"><div class="stat-num">{{stats.totalItems}}</div><div class="stat-label">Catalog items</div></div>
+      <div class="stat-card"><div class="stat-num">{{stats.totalFeatured}}</div><div class="stat-label">Times featured</div></div>
+      <div class="stat-card"><div class="stat-num">${{stats.referralValue?.toFixed(0)}}</div><div class="stat-label">Referral value</div></div>
+    </div>
+  }
+
+  @if (activeTab === 'brands') {
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Partner Brands</span>
+        <button class="btn btn-primary" (click)="openAddBrand()">+ Add brand</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Brand</th><th>Email</th><th>Items</th><th>Plan</th><th>Status</th><th>Joined</th><th></th></tr></thead>
+        <tbody>
+          @for (brand of brands; track brand.id) {
+            <tr>
+              <td><strong>{{brand.name}}</strong></td>
+              <td class="muted">{{brand.contactEmail}}</td>
+              <td>{{brand.itemCount}}</td>
+              <td><span class="badge badge-purple">{{brand.plan}}</span></td>
+              <td><span class="badge" [class]="'badge-' + statusClass(brand.status)">{{brand.status}}</span></td>
+              <td class="muted">{{brand.createdAt | date:'MMM y'}}</td>
+              <td>
+                <button class="icon-btn" (click)="openEditBrand(brand)">✏️</button>
+                <button class="icon-btn danger" (click)="deleteBrand(brand.id)">🗑️</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (activeTab === 'items') {
+    <div class="panel">
+      <div class="panel-header">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="panel-title">Catalog Items</span>
+          <button class="filter-chip" [class.active]="!selectedBrandId" (click)="filterByBrand(null)">All brands</button>
+          @for (b of brands; track b.id) {
+            <button class="filter-chip" [class.active]="selectedBrandId===b.id" (click)="filterByBrand(b.id)">{{b.name}}</button>
+          }
+        </div>
+        <button class="btn btn-primary" (click)="openAddItem()">+ Add item</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Item</th><th>Brand</th><th>Category</th><th>Price</th><th>Buy link</th><th>Stock</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          @for (item of items; track item.id) {
+            <tr [class.row-muted]="!item.active">
+              <td><strong>{{item.name}}</strong></td>
+              <td class="muted">{{item.brandName}}</td>
+              <td>{{item.category}}</td>
+              <td>${{item.price.toFixed(2)}}</td>
+              <td><a [href]="item.buyUrl" target="_blank" class="buy-link">{{item.brandName}} ↗</a></td>
+              <td><span class="badge" [class]="'badge-' + stockClass(item.stockStatus)">{{item.stockStatus}}</span></td>
+              <td><span class="badge" [class]="item.active ? 'badge-green' : 'badge-red'">{{item.active ? 'Active' : 'Hidden'}}</span></td>
+              <td>
+                <button class="icon-btn" (click)="openEditItem(item)">✏️</button>
+                <button class="icon-btn danger" (click)="deleteItem(item.id)">🗑️</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+
+  @if (activeTab === 'users') {
+    <div class="panel" style="margin:0">
+      <div class="panel-header">
+        <span class="panel-title">Assign User Plan</span>
+      </div>
+      <div style="padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end;">
+        <div>
+          <div class="label">User ID</div>
+          <input class="input" type="number" [(ngModel)]="userPlanForm.userId" placeholder="User ID" />
+        </div>
+        <div>
+          <div class="label">Plan</div>
+          <select class="input" [(ngModel)]="userPlanForm.plan">
+            @for (p of userPlans; track p) { <option [value]="p">{{p}}</option> }
+          </select>
+        </div>
+        <div>
+          <div class="label">Duration (days, blank = forever)</div>
+          <input class="input" type="number" [(ngModel)]="userPlanForm.durationDays" placeholder="30" />
+        </div>
+        <button class="btn btn-primary" (click)="assignPlan()">Assign Plan</button>
+      </div>
+      <div style="padding:0 16px 16px;font-size:12px;color:rgba(255,255,255,0.35);">
+        Find User ID from your PostgreSQL DB: <code style="background:rgba(255,255,255,0.05);padding:2px 6px;border-radius:4px;">SELECT id, email, plan FROM users;</code>
+      </div>
+    </div>
+  }
+
+  <!-- Brand form modal -->
+  @if (showBrandForm) {
+    <div class="modal-overlay" (click)="showBrandForm=false">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-title">{{editingBrand ? 'Edit Brand' : 'Add Brand'}}</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Brand name</label><input class="form-input" [(ngModel)]="brandForm.name" /></div>
+          <div class="form-group"><label>Contact email</label><input class="form-input" type="email" [(ngModel)]="brandForm.contactEmail" /></div>
+          @if (!editingBrand) {
+            <div class="form-group"><label>Password (for brand login)</label><input class="form-input" type="password" [(ngModel)]="brandForm.password" /></div>
+          }
+          <div class="form-group"><label>Website</label><input class="form-input" [(ngModel)]="brandForm.website" /></div>
+          <div class="form-group"><label>Logo URL</label><input class="form-input" [(ngModel)]="brandForm.logoUrl" /></div>
+          <div class="form-group"><label>Plan</label>
+            <select class="form-input" [(ngModel)]="brandForm.plan">
+              @for (p of brandPlans; track p) { <option [value]="p">{{p}}</option> }
+            </select>
+          </div>
+          @if (editingBrand) {
+            <div class="form-group"><label>Status</label>
+              <select class="form-input" [(ngModel)]="brandForm.status">
+                @for (s of brandStatuses; track s) { <option [value]="s">{{s}}</option> }
+              </select>
+            </div>
+          }
+        </div>
+        <div class="modal-actions">
+          <button class="btn" (click)="showBrandForm=false">Cancel</button>
+          <button class="btn btn-primary" (click)="saveBrand()" [disabled]="isSavingBrand">
+            {{isSavingBrand ? 'Saving...' : (editingBrand ? 'Update' : 'Create')}}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Item form modal -->
+  @if (showItemForm) {
+    <div class="modal-overlay" (click)="showItemForm=false">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-title">{{editingItem ? 'Edit Item' : 'Add Item'}}</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Item name</label><input class="form-input" [(ngModel)]="itemForm.name" /></div>
+          <div class="form-group"><label>Brand</label>
+            <select class="form-input" [(ngModel)]="itemForm.brandId">
+              @for (b of brands; track b.id) { <option [value]="b.id">{{b.name}}</option> }
+            </select>
+          </div>
+          <div class="form-group"><label>Category</label>
+            <select class="form-input" [(ngModel)]="itemForm.category">
+              @for (c of categories; track c) { <option [value]="c">{{c}}</option> }
+            </select>
+          </div>
+          <div class="form-group"><label>Price ($)</label><input class="form-input" type="number" [(ngModel)]="itemForm.price" /></div>
+          <div class="form-group"><label>Buy URL</label><input class="form-input" [(ngModel)]="itemForm.buyUrl" /></div>
+          <div class="form-group"><label>Image URL (optional)</label><input class="form-input" [(ngModel)]="itemForm.imageUrl" /></div>
+          <div class="form-group"><label>Stock status</label>
+            <select class="form-input" [(ngModel)]="itemForm.stockStatus">
+              @for (s of stockStatuses; track s) { <option [value]="s">{{s}}</option> }
+            </select>
+          </div>
+          <div class="form-group"><label>Active</label>
+            <select class="form-input" [(ngModel)]="itemForm.active">
+              <option [value]="true">Yes</option>
+              <option [value]="false">No (hidden)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn" (click)="showItemForm=false">Cancel</button>
+          <button class="btn btn-primary" (click)="saveItem()" [disabled]="isSavingItem">
+            {{isSavingItem ? 'Saving...' : (editingItem ? 'Update' : 'Add item')}}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,170 @@
+
+<!-- Header -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#0c0a1a]/80 backdrop-blur-lg border-b border-white/10 shadow-lg shadow-purple-500/10" [class.scrolled]="isScrolled">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex flex-col">
+          <a href="#" class="text-3xl font-medium tracking-wider text-white nav-logo">Chromora</a>
+          <span class="text-xs text-[var(--champagne-bright)]/70 tracking-[0.2em] font-light uppercase">Style, Woven by Intelligence</span>
+        </div>
+        
+        <!-- Desktop Navigation Links -->
+        <div class="hidden lg:flex items-center space-x-8">
+            <button (click)="scrollToSection('services')" class="nav-link text-white/80 hover:text-white transition-colors duration-200">Services</button>
+            <button (click)="scrollToSection('how-it-works')" class="nav-link text-white/80 hover:text-white transition-colors duration-200">How It Works</button>
+            <button (click)="scrollToSection('why-chromora')" class="nav-link text-white/80 hover:text-white transition-colors duration-200">Why Chromora?</button>
+            <button (click)="scrollToSection('pricing')" class="nav-link text-white/80 hover:text-white transition-colors duration-200">Pricing</button>
+            <button (click)="scrollToSection('testimonials')" class="nav-link text-white/80 hover:text-white transition-colors duration-200">Testimonials</button>
+            <a href="/brand-portal" class="text-[var(--champagne-bright)] hover:text-white transition-colors duration-200 text-sm border border-[var(--champagne)]/40 px-3 py-1 rounded-full">Brand Portal</a>
+        </div>
+
+        <!-- Desktop Auth Buttons -->
+        <div class="hidden lg:flex items-center space-x-4">
+            <button 
+                (click)="openLoginModal()"
+                class="px-6 py-2 border border-white/50 rounded-md text-white hover:bg-white/10 transition-colors duration-300">
+                Login
+            </button>
+            <button 
+                (click)="openRegisterModal()"
+                class="px-6 py-2 nav-cta rounded-md transition-colors duration-300">
+                Sign Up
+            </button>
+        </div>
+        
+        <!-- Hamburger Menu Button -->
+        <button 
+            class="lg:hidden text-white focus:outline-none p-2 hover:bg-white/10 rounded-lg transition-colors duration-300" 
+            (click)="toggleMobileMenu()"
+            aria-label="Toggle menu">
+            @if (!mobileMenuOpen) {
+                <!-- Hamburger Icon -->
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            } @else {
+                <!-- Close Icon -->
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            }
+        </button>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    @if (mobileMenuOpen) {
+        <div class="lg:hidden bg-[#0c0a1a]/95 backdrop-blur-lg border-t border-white/10 animate-slideDown">
+            <div class="container mx-auto px-6 py-6">
+                <!-- Mobile Navigation Links -->
+                <div class="flex flex-col space-y-1 mb-6">
+                    <button 
+                        (click)="scrollToSection('services')" 
+                        class="text-white/80 hover:text-white hover:bg-white/10 transition-all duration-200 py-3 px-4 rounded-lg text-left">
+                        Services
+                    </button>
+                    <button 
+                        (click)="scrollToSection('how-it-works')" 
+                        class="text-white/80 hover:text-white hover:bg-white/10 transition-all duration-200 py-3 px-4 rounded-lg text-left">
+                        How It Works
+                    </button>
+                    <button 
+                        (click)="scrollToSection('why-chromora')" 
+                        class="text-white/80 hover:text-white hover:bg-white/10 transition-all duration-200 py-3 px-4 rounded-lg text-left">
+                        Why Chromora?
+                    </button>
+                    <button 
+                        (click)="scrollToSection('pricing')" 
+                        class="text-white/80 hover:text-white hover:bg-white/10 transition-all duration-200 py-3 px-4 rounded-lg text-left">
+                        Pricing
+                    </button>
+                    <button 
+                        (click)="scrollToSection('testimonials')" 
+                        class="text-white/80 hover:text-white hover:bg-white/10 transition-all duration-200 py-3 px-4 rounded-lg text-left">
+                        Testimonials
+                    </button>
+                </div>
+                
+                <!-- Mobile Auth Buttons -->
+                <div class="flex flex-col space-y-3 pt-4 border-t border-white/10">
+                    <button 
+                        (click)="openLoginModal()"
+                        class="px-6 py-3 border border-white/50 rounded-md text-white hover:bg-white/10 transition-colors duration-300 w-full">
+                        Login
+                    </button>
+                    <button 
+                        (click)="openRegisterModal()"
+                        class="px-6 py-3 bg-purple-600 rounded-md text-white hover:bg-purple-700 transition-colors duration-300 w-full">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+</header>
+
+<!-- Login Modal -->
+@if (isLogging) {
+  <div 
+    class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-2 animate-fade-in"
+    (click)="closeModals()">
+    <div 
+      class="relative bg-[#1a1633]/90 backdrop-blur-xl border border-white/20 rounded-2xl w-full max-w-md p-4 shadow-2xl shadow-purple-900/30 animate-fade-in-scale max-h-[90vh] overflow-y-auto"
+      (click)="$event.stopPropagation()">
+      <!-- Close button -->
+      <button 
+        (click)="closeModals()"
+        class="absolute top-2 right-2 text-white/50 hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <h2 class="text-xl font-bold text-center mb-0.5 text-white">Welcome Back</h2>
+      <p class="text-center text-white/60 mb-3 text-sm">Log in to access your StylistSuite.</p>
+      
+      <app-login-form></app-login-form>
+
+      <p class="text-center text-sm text-white/60 mt-3">
+        Don't have an account?
+        <button 
+          (click)="switchToRegister()"
+          class="font-semibold text-purple-400 hover:text-purple-300 ml-2">
+          Sign Up
+        </button>
+      </p>
+    </div>
+  </div>
+}
+
+<!-- Registration Modal -->
+@if (isRegistering) {
+  <div 
+    class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center animate-fade-in "
+    (click)="closeModals()">
+    <div 
+      class="relative bg-[#1a1633]/90 backdrop-blur-xl border border-white/20 rounded-2xl w-full max-w-md p-4 shadow-2xl shadow-purple-900/30 animate-fade-in-scale max-h-[90vh] overflow-y-auto"
+      (click)="$event.stopPropagation()">
+      <!-- Close button -->
+      <button 
+        (click)="closeModals()"
+        class="absolute top-2 right-2 text-white/50 hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <h2 class="text-xl font-bold text-center mb-0.5 text-white">Create Account</h2>
+      <p class="text-center text-white/60 mb-3 text-sm">Join Chromora and shape the future of fashion.</p>
+      
+      <app-register-form></app-register-form>
+
+      <p class="text-center text-sm text-white/60 mt-3">
+        Already have an account?
+        <button 
+          (click)="switchToLogin()"
+          class="font-semibold text-purple-400 hover:text-purple-300 ml-2">
+          Login
+        </button>
+      </p>
+    </div>
+  </div>
+}

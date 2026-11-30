@@ -1,0 +1,31 @@
+.saved-page { padding: 24px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+.page-title { font-size: 22px; font-weight: 600; color: #fff; }
+.filter-bar { display: flex; gap: 8px; }
+.filter-btn { padding: 6px 14px; border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; background: transparent; color: rgba(255,255,255,0.5); font-size: 12px; cursor: pointer; transition: all 0.2s; }
+.filter-btn.active { border-color: #6d5ce7; color: #a78bfa; background: rgba(109,92,231,0.12); }
+.loading-center { display: flex; justify-content: center; padding: 80px; }
+.spinner { width: 36px; height: 36px; border: 3px solid rgba(109,92,231,0.2); border-top-color: #6d5ce7; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 80px; gap: 12px; }
+.empty-title { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.6); }
+.empty-sub { font-size: 13px; color: rgba(255,255,255,0.3); }
+.looks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.look-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; }
+.look-thumb { width: 100%; height: 180px; background-size: cover; background-position: center; background-color: #1a1633; display: flex; align-items: center; justify-content: center; position: relative; }
+.look-badge { position: absolute; top: 10px; right: 10px; font-size: 11px; padding: 3px 8px; border-radius: 20px; background: rgba(13,10,30,0.8); color: rgba(255,255,255,0.7); backdrop-filter: blur(6px); }
+.shop-badge { color: #a78bfa; border: 1px solid rgba(109,92,231,0.3); }
+.look-body { padding: 14px; }
+.look-occasion { font-size: 15px; font-weight: 500; color: #fff; }
+.look-meta { font-size: 11px; color: rgba(255,255,255,0.35); margin: 4px 0 8px; }
+.brands-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.brand-tag { font-size: 10px; padding: 2px 7px; border-radius: 4px; background: rgba(109,92,231,0.15); color: #a78bfa; border: 1px solid rgba(109,92,231,0.2); }
+.items-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 8px; }
+.mini-item { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,0.6); }
+.mini-buy { font-size: 10px; padding: 2px 8px; background: #6d5ce7; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+.look-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.action-btn { padding: 6px 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: transparent; color: rgba(255,255,255,0.6); font-size: 12px; cursor: pointer; transition: all 0.2s; }
+.action-btn:hover { border-color: #6d5ce7; color: #fff; }
+.primary-btn { background: #6d5ce7; border-color: #6d5ce7; color: #fff; }
+.danger-btn { color: rgba(255,100,100,0.6); border-color: rgba(255,100,100,0.15); }
+.danger-btn:hover { border-color: rgba(255,100,100,0.4); color: #ff8fa3; }

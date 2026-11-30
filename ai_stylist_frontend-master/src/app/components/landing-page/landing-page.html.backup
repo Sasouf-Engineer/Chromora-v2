@@ -1,0 +1,176 @@
+<!-- Main Landing Page - Modern Inofa Design -->
+<div class="relative min-h-screen bg-[#0c0a1a] overflow-x-hidden">
+    <!-- Animated background circles -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+        <div class="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-purple-900/30 rounded-full filter blur-3xl animate-slow-spin opacity-50"></div>
+        <div class="absolute bottom-[-30%] right-[-15%] w-[600px] h-[600px] bg-indigo-900/30 rounded-full filter blur-3xl animate-slow-spin opacity-40"></div>
+        <div class="absolute top-[30%] right-[5%] w-[400px] h-[400px] bg-purple-900/20 rounded-full filter blur-3xl animate-slow-spin opacity-30"></div>
+        <div class="absolute bottom-[5%] left-[20%] w-[350px] h-[350px] bg-indigo-900/20 rounded-full filter blur-3xl animate-slow-spin opacity-30"></div>
+    </div>
+
+    <!-- Header/Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#0c0a1a]/80 backdrop-blur-lg border-b border-white/10 shadow-lg shadow-purple-500/10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold tracking-wider text-white">Inofa</a>
+            
+            <div class="hidden lg:flex items-center space-x-8">
+                <a href="#services" class="text-white/80 hover:text-white transition-colors duration-200">Our Services</a>
+                <a href="#how-it-works" class="text-white/80 hover:text-white transition-colors duration-200">How It Works</a>
+                <a href="#why-inofa" class="text-white/80 hover:text-white transition-colors duration-200">Why Inofa?</a>
+                <a href="#pricing" class="text-white/80 hover:text-white transition-colors duration-200">Pricing</a>
+                <a href="#testimonials" class="text-white/80 hover:text-white transition-colors duration-200">Testimonials</a>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-4">
+                <button (click)="openAuthModal('login')" class="px-6 py-2 border border-white/50 rounded-md text-white hover:bg-white/10 transition-colors duration-300">
+                    Login
+                </button>
+                <button (click)="openAuthModal('signup')" class="px-6 py-2 bg-purple-600 rounded-md text-white hover:bg-purple-700 transition-colors duration-300">
+                    Sign Up
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div id="public-content">
+    <main>
+        <!-- Hero Section -->
+        <section id="hero-section" class="min-h-screen flex items-center justify-center relative overflow-hidden px-4">
+            <div class="absolute inset-0 bg-black opacity-60"></div>
+            <div class="container mx-auto text-center relative z-10">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-4 reveal">
+                    Revolutionizing Fashion with <br> <span class="text-transparent bg-gradient-to-r from-purple-400 to-purple-600" style="background-clip: text; -webkit-background-clip: text;">Artificial Intelligence</span>
+                </h1>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-300 mb-8 reveal">
+                    Transforming brand imagery with hyper-realistic AI models and immersive virtual experiences.
+                </p>
+                <button (click)="scrollToSection('services')" class="bg-gradient-to-r from-indigo-500 to-pink-500 text-white font-bold py-3 px-8 rounded-full text-lg hover:opacity-90 transition-all duration-300 transform hover:scale-105 reveal">
+                    Explore Our Services
+                </button>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-12 md:py-16 px-4">
+            <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <img src="https://images.pexels.com/photos/8386641/pexels-photo-8386641.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Abstract fashion technology" class="rounded-2xl shadow-2xl w-full h-full object-cover">
+                </div>
+                <div class="glass-effect-purple rounded-2xl p-8 md:p-12 shadow-2xl reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-6">Welcome to Inofa</h2>
+                    <p class="text-base md:text-lg text-gray-300 leading-relaxed text-center">
+                        Inofa is a Tunisian-born S.A.R.L. startup at the intersection of artificial intelligence and the fashion industry. We utilize advanced AI technologies to address key industry challenges, such as the high cost of photoshoots and the inefficiencies of e-commerce. Inofa is not just a service; it's a critical innovation for the future of fashion marketing.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-12 md:py-16 px-4">
+            <div class="container mx-auto">
+                <div class="text-center mb-8 md:mb-12 reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Our Core Services</h2>
+                    <p class="text-lg text-gray-400 mt-2">Innovating at every step of the fashion journey.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="feature-card rounded-2xl shadow-lg transform hover:translate-y-1 transition-transform duration-300 reveal overflow-hidden">
+                        <img src="https://images.pexels.com/photos/3772510/pexels-photo-3772510.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="w-full h-56 object-cover" alt="AI Model">
+                        <div class="p-8">
+                            <h3 class="text-2xl font-semibold text-white mb-3">Hyper-Realistic AI Models</h3>
+                            <p class="text-gray-300">Create unique, diverse AI models to serve as the face of your brand, eliminating the high costs of traditional photoshoots.</p>
+                        </div>
+                    </div>
+                    <div class="glass-effect-purple rounded-2xl shadow-lg transform hover:translate-y-1 transition-transform duration-300 reveal overflow-hidden">
+                        <img src="https://images.pexels.com/photos/845434/pexels-photo-845434.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="w-full h-56 object-cover" alt="Virtual Try-On">
+                        <div class="p-8">
+                            <h3 class="text-2xl font-semibold text-white mb-3">Virtual Try-On Experience</h3>
+                            <p class="text-gray-300">Offer an immersive virtual try-on experience. Our technology brings your collections to life on any body type.</p>
+                        </div>
+                    </div>
+                    <div class="glass-effect-dark rounded-2xl shadow-lg transform hover:translate-y-1 transition-transform duration-300 reveal overflow-hidden">
+                        <img src="https://images.pexels.com/photos/1598508/pexels-photo-1598508.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="w-full h-56 object-cover" alt="AI Fashion Collection">
+                        <div class="p-8">
+                            <h3 class="text-2xl font-semibold text-white mb-3">AI-Generated Fashion Lines</h3>
+                            <p class="text-gray-300">Purchase exclusive, ready-to-market fashion collections designed entirely by our AI, staying ahead of trends.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+            
+            <!-- Pricing Section -->
+            <section id="pricing" class="py-12 md:py-16 px-4">
+                <div class="container mx-auto">
+                    <div class="text-center mb-8 md:mb-12 reveal">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white">Flexible Plans for Every Brand</h2>
+                        <p class="text-lg text-gray-400 mt-2">Choose the perfect plan to elevate your fashion business.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                        <!-- Basic Plan -->
+                        <div class="glass-effect p-8 rounded-2xl shadow-lg flex flex-col reveal">
+                            <h3 class="text-2xl font-semibold text-white mb-2">Basic</h3>
+                            <p class="text-4xl font-bold text-white mb-4">150<span class="text-lg font-medium text-gray-400"> TND/month</span></p>
+                            <ul class="space-y-3 text-gray-300 mb-8 flex-grow">
+                                <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>5 AI models</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>20 images/month</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Basic visualization</li>
+                            </ul>
+                            <button class="w-full mt-auto bg-white/10 text-white font-bold py-2.5 px-4 rounded-lg hover:bg-white/20 transition-colors">Choose Plan</button>
+                        </div>
+                        <!-- Pro Plan -->
+                        <div class="glass-effect p-8 rounded-2xl shadow-2xl flex flex-col reveal border-2 border-indigo-500 transform scale-105">
+                             <div class="text-center mb-4 -mt-12">
+                                <span class="pricing-accent text-white text-sm font-bold px-4 py-1 rounded-full">MOST POPULAR</span>
+                            </div>
+                            <h3 class="text-2xl font-semibold text-white mb-2">Pro</h3>
+                            <p class="text-4xl font-bold text-white mb-4">450<span class="text-lg font-medium text-gray-400"> TND/month</span></p>
+                            <ul class="space-y-3 text-gray-300 mb-8 flex-grow">
+                                <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>20 AI models</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>100 images/month</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Advanced visualization</li>
+                            </ul>
+                            <button class="btn-secondary-palette w-full mt-auto font-bold py-2.5 px-4 rounded-lg transition-all duration-300">Choose Plan</button>
+                        </div>
+                        <!-- Enterprise Plan -->
+                        <div class="glass-effect-dark p-8 rounded-2xl shadow-lg flex flex-col reveal">
+                            <h3 class="text-2xl font-semibold text-white mb-2">Enterprise</h3>
+                            <p class="text-4xl font-bold text-white mb-4">1500+<span class="text-lg font-medium text-gray-400"> TND/month</span></p>
+                            <ul class="space-y-3 text-gray-300 mb-8 flex-grow">
+                                <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Unlimited models/images</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Dedicated support</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>API access</li>
+                            </ul>
+                            <button class="accent-white w-full mt-auto font-bold py-2.5 px-4 rounded-lg hover:opacity-90 transition-opacity">Contact Us</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vision Section -->
+            <section id="vision" class="py-12 md:py-16 px-4">
+                <div class="container mx-auto">
+                    <div class="max-w-4xl mx-auto text-center reveal">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Our Vision</h2>
+                        <p class="text-xl md:text-2xl text-gray-300 leading-relaxed italic">"To be the global leader in AI-driven fashion imagery and visualization, empowering brands to innovate and connect with their audience."</p>
+                    </div>
+                    <div class="mt-8 text-center reveal">
+                        <p class="text-lg text-gray-400 max-w-3xl mx-auto">Our initial focus is on the Tunisian market, with plans to expand across the MENA region and globally, targeting significant market share and profitability by Year 3.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer id="contact" class="mt-8">
+            <div class="container mx-auto px-6 py-8">
+                <div class="text-center">
+                    <h3 class="text-3xl font-bold text-white mb-4">Ready to Shape the Future of Fashion?</h3>
+                    <p class="text-gray-400 mb-6 max-w-2xl mx-auto">Let's connect. Reach out to us to learn more about our innovative solutions and how we can elevate your brand.</p>
+                    <a href="mailto:contact@inofa.tn" class="contact-button">contact@inofa.tn</a>
+                </div>
+                <div class="mt-8 pt-6 border-t border-gray-600 text-center text-gray-500">
+                    <p>&copy; 2025 Inofa S.A.R.L. All rights reserved.</p>
+                    <p class="text-sm">Based in Tunisia, Innovating for the World.</p>
+                </div>
+            </div>
+        </footer>
+    </div>

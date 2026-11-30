@@ -1,0 +1,46 @@
+<div class="dna-overlay">
+  <div class="dna-modal">
+    <button class="skip-btn" (click)="skipped.emit()">{{ls.t('dna.skip')}}</button>
+
+    <div class="dna-header">
+      <div class="dna-icon">🧬</div>
+      <h2 class="dna-title">{{ls.t('dna.title')}}</h2>
+      <p class="dna-sub">{{ls.t('dna.sub')}}</p>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="progress"></div>
+    </div>
+    <div class="step-label">
+      {{ls.t('dna.question')}} {{step + 1}} {{ls.t('dna.of')}} {{questions.length}}
+    </div>
+
+    <div class="question">{{currentQuestion.question}}</div>
+
+    <div class="options-grid">
+      @for (opt of currentQuestion.options; track opt.value) {
+        <button class="option-card" [class.selected]="isSelected(opt.value)"
+                (click)="select(opt.value)">
+          <div class="option-emoji">{{opt.emoji}}</div>
+          <div class="option-label">{{opt.label}}</div>
+          <div class="option-desc">{{opt.desc}}</div>
+          @if (isSelected(opt.value)) {
+            <div class="option-check">✓</div>
+          }
+        </button>
+      }
+    </div>
+
+    <div class="dna-actions">
+      @if (step > 0) {
+        <button class="back-btn" (click)="back()">{{ls.t('dna.back')}}</button>
+      }
+      @if (isLastStep) {
+        <button class="finish-btn" (click)="finish()" [disabled]="!answers[step] || isSaving">
+          @if (isSaving) { <span class="btn-spinner"></span> }
+          @else { {{ls.t('dna.finish')}} }
+        </button>
+      }
+    </div>
+  </div>
+</div>

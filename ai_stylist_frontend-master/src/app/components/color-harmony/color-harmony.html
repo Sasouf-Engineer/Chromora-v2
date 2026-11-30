@@ -1,0 +1,139 @@
+<!-- Color Harmony Analyzer - Improved UX -->
+<div class="color-harmony-container">
+    <div class="text-center mb-8">
+        <h3 class="text-2xl font-bold text-white mb-2">Color Harmony Analyzer</h3>
+        <p class="text-gray-400 max-w-2xl mx-auto">
+            Select 2-4 colors to analyze their harmony and get professional styling advice.
+        </p>
+    </div>
+    
+    <form (submit)="analyzeColors($event)" class="max-w-3xl mx-auto">
+        <!-- Color Picker Grid - 4 visible slots -->
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-white/80 mb-3">Select Your Colors (minimum 2)</label>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                @for (color of colors(); track $index) {
+                    <div class="color-input-wrapper">
+                        <input 
+                            type="color" 
+                            [value]="color" 
+                            (change)="updateColor($index, $event)"
+                            class="color-picker w-full h-24 md:h-28 p-2 bg-white/5 border-2 border-white/20 rounded-lg cursor-pointer transition-all duration-300 hover:border-purple-500 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/50"
+                            [style.background]="color ? 'linear-gradient(to bottom, ' + color + ' 70%, rgba(255,255,255,0.1) 70%)' : ''"
+                        />
+                        <div class="mt-2 flex items-center justify-between">
+                            <span class="text-xs font-mono text-white/60">
+                                {{ color || 'Not selected' }}
+                            </span>
+                            @if (color) {
+                                <button 
+                                    type="button"
+                                    (click)="clearColor($index)"
+                                    class="text-xs text-red-400 hover:text-red-300 transition-colors"
+                                    title="Clear color"
+                                >
+                                    Clear
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+            <p class="text-xs text-white/50 mt-3 text-center">
+                {{ getSelectedColorCount() }} of 4 colors selected • Minimum 2 required to analyze
+            </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-3">
+            <button 
+                type="submit" 
+                [disabled]="getSelectedColorCount() < 2 || isAnalyzing()"
+                class="flex-1 bg-purple-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 hover:bg-purple-700 disabled:bg-gray-600 disabled:cursor-not-allowed disabled:opacity-50 flex items-center justify-center gap-2"
+            >
+                @if (isAnalyzing()) {
+                    <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span>Analyzing...</span>
+                } @else {
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                    </svg>
+                    <span>Analyze Color Harmony</span>
+                }
+            </button>
+            
+            <button 
+                type="button" 
+                (click)="resetColors()"
+                [disabled]="getSelectedColorCount() === 0"
+                class="px-6 py-3 bg-white/10 text-white font-semibold rounded-lg transition-all duration-300 hover:bg-white/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                title="Reset all colors"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                <span class="hidden sm:inline">Reset</span>
+            </button>
+        </div>
+    </form>
+    
+    <!-- Analysis Results -->
+    @if (analysisResult()) {
+        <div class="mt-8 max-w-3xl mx-auto animate-fade-in-scale">
+            <!-- Score Display -->
+            @if (analysisScore() !== null) {
+                <div class="text-center mb-6">
+                    <div class="inline-block relative">
+                        <svg class="w-32 h-32" viewBox="0 0 100 100">
+                            <!-- Background circle -->
+                            <circle 
+                                class="text-white/10" 
+                                stroke-width="8" 
+                                stroke="currentColor" 
+                                fill="transparent" 
+                                r="42" 
+                                cx="50" 
+                                cy="50" 
+                            />
+                            <!-- Progress circle -->
+                            <circle 
+                                class="text-purple-500 transition-all duration-1000 ease-out" 
+                                stroke-width="8" 
+                                [attr.stroke-dasharray]="2 * Math.PI * 42" 
+                                [attr.stroke-dashoffset]="2 * Math.PI * 42 * (1 - analysisScore()! / 100)" 
+                                stroke-linecap="round" 
+                                stroke="currentColor" 
+                                fill="transparent" 
+                                r="42" 
+                                cx="50" 
+                                cy="50" 
+                                transform="rotate(-90 50 50)" 
+                            />
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="text-3xl font-bold text-white">{{ analysisScore() }}</span>
+                            <span class="text-sm text-white/60">/ 100</span>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-lg font-semibold text-white/80">
+                        {{ getScoreLabel(analysisScore()!) }}
+                    </p>
+                </div>
+            }
+            
+            <!-- Analysis Text -->
+            <div class="bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 shadow-xl">
+                <h4 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Detailed Analysis
+                </h4>
+                <div class="prose prose-invert max-w-none text-gray-300 leading-relaxed" [innerHTML]="getFormattedAnalysis()"></div>
+            </div>
+        </div>
+    }
+</div>

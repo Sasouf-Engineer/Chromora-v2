@@ -1,0 +1,76 @@
+<div class="saved-page">
+  <div class="page-header">
+    <h2 class="page-title">My Looks</h2>
+    <div class="filter-bar">
+      <button class="filter-btn" [class.active]="activeFilter==='all'" (click)="setFilter('all')">All</button>
+      <button class="filter-btn" [class.active]="activeFilter==='shop'" (click)="setFilter('shop')">🛍️ Shop brands</button>
+      <button class="filter-btn" [class.active]="activeFilter==='free'" (click)="setFilter('free')">✨ Free style</button>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-center">
+      <div class="spinner"></div>
+    </div>
+  } @else if (filtered.length === 0) {
+    <div class="empty-state">
+      <div style="font-size:48px">💾</div>
+      <div class="empty-title">No saved looks yet</div>
+      <div class="empty-sub">Generate an outfit and save it to see it here</div>
+    </div>
+  } @else {
+    <div class="looks-grid">
+      @for (look of filtered; track look.id) {
+        <div class="look-card">
+          <div class="look-thumb" [style.backgroundImage]="look.generatedImageB64 ? 'url(data:image/png;base64,' + look.generatedImageB64 + ')' : 'none'">
+            @if (!look.generatedImageB64) { <span style="font-size:32px">👗</span> }
+            <div class="look-badge" [class.shop-badge]="look.mode==='shop'">
+              {{look.mode === 'shop' ? '🛍️ Shop brands' : '✨ Free style'}}
+            </div>
+          </div>
+
+          <div class="look-body">
+            <div class="look-occasion">{{look.occasion}}</div>
+            <div class="look-meta">
+              {{formatDate(look.createdAt)}}
+              @if (look.items && look.items.length) {
+                · {{look.items.length}} items · ${{totalPrice(look).toFixed(2)}}
+              }
+            </div>
+
+            @if (look.items && look.items.length) {
+              <div class="brands-row">
+                @for (item of look.items; track item.id) {
+                  <span class="brand-tag">{{item.brandName}}</span>
+                }
+              </div>
+            }
+
+            @if (expandedLookId === look.id && look.items && look.items.length) {
+              <div class="items-list">
+                @for (item of look.items; track item.id) {
+                  <div class="mini-item">
+                    <span>{{getCatIcon(item.category)}} {{item.name}}</span>
+                    <button class="mini-buy" (click)="recordAndOpen(item)">${{item.price.toFixed(2)}} Buy ↗</button>
+                  </div>
+                }
+              </div>
+            }
+
+            <div class="look-actions">
+              @if (look.items && look.items.length) {
+                <button class="action-btn" (click)="toggle(look.id)">
+                  {{expandedLookId === look.id ? '▲ Hide items' : '▼ Show items'}}
+                </button>
+              }
+              @if (look.mode === 'shop' && look.items && look.items.length) {
+                <button class="action-btn primary-btn" (click)="shopAll(look)">🛍️ Shop all</button>
+              }
+              <button class="action-btn danger-btn" (click)="deleteLook(look)">🗑️</button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

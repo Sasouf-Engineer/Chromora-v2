@@ -1,0 +1,152 @@
+<div class="pricing-overlay" (click)="close.emit()">
+  <div class="pricing-modal" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="close.emit()">✕</button>
+
+    @if (view === 'plans') {
+      <div class="pricing-header">
+        <div class="pricing-tag">{{ls.t('pricing.tag')}}</div>
+        <h2 class="pricing-title">{{ls.t('pricing.title')}}<br>
+          <span class="gradient-text">{{ls.t('pricing.titleGradient')}}</span>
+        </h2>
+        <p class="pricing-sub">{{ls.t('pricing.sub')}}</p>
+      </div>
+
+      <div class="plans-grid">
+        @for (plan of plans; track plan.id) {
+          <div class="plan-card" [class.current]="isCurrent(plan.id)" [class.popular]="plan.badge"
+               [style.--plan-color]="plan.color">
+            @if (plan.badge) {
+              <div class="popular-badge">{{ls.t('pricing.mostPopular')}}</div>
+            }
+            @if (isCurrent(plan.id)) {
+              <div class="current-badge">{{ls.t('pricing.currentPlan')}}</div>
+            }
+            <div class="plan-icon" [style.background]="plan.gradient">{{plan.icon}}</div>
+            <div class="plan-name">{{plan.name}}</div>
+            <div class="plan-desc">{{plan.description}}</div>
+
+            <div class="plan-price">
+              @if (plan.price === 0) {
+                <span class="price-num" style="font-size:24px">{{ls.t('pricing.free')}}</span>
+              } @else if (plan.price === null) {
+                <span class="price-num" style="font-size:20px">{{ls.t('pricing.creditsTitle')}}</span>
+              } @else {
+                <span class="price-num">{{ls.formatPrice(plan.price)}}</span>
+                <span class="price-interval">{{ls.t('pricing.perMonth')}}</span>
+              }
+            </div>
+
+            <div class="plan-features">
+              @for (f of plan.features; track $index) {
+                <div class="feature-row" [class.excluded]="!isString(f)">
+                  <span class="feature-icon">{{isString(f) ? '✓' : '×'}}</span>
+                  <span class="feature-text">{{isString(f) ? f : f.text}}</span>
+                </div>
+              }
+            </div>
+
+            <button class="plan-btn"
+                    [class.current-btn]="isCurrent(plan.id)"
+                    [class.upgrade-btn]="!isCurrent(plan.id) && plan.id !== 'FREE'"
+                    [disabled]="isCurrent(plan.id) || plan.id === 'FREE' || isLoading"
+                    (click)="selectPlan(plan.id)">
+              @if (isCurrent(plan.id)) { ✓ {{ls.t('pricing.currentPlan')}} }
+              @else if (plan.id === 'FREE') { {{ls.t('pricing.free')}} }
+              @else if (plan.id === 'PAYG') { {{ls.t('pricing.buyCredits')}} }
+              @else { {{ls.t('pricing.upgrade')}} {{plan.name}} → }
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="pricing-footer">
+        <div class="trust-badges">
+          <span>{{ls.t('pricing.trustSecure')}}</span>
+          <span>{{ls.t('pricing.trustNoFees')}}</span>
+          <span>{{ls.t('pricing.trustCancel')}}</span>
+          <span>{{ls.t('pricing.trustSupport')}}</span>
+        </div>
+      </div>
+    }
+
+    @if (view === 'credits') {
+      <div class="credits-view">
+        <button class="back-link" (click)="view='plans'">← Back</button>
+        <div class="pricing-header" style="margin-bottom:24px">
+          <div class="pricing-tag">💳 {{ls.t('pricing.creditsTitle').toUpperCase()}}</div>
+          <h2 class="pricing-title" style="font-size:28px">
+            {{ls.t('pricing.creditsTitle')}} <span class="gradient-text">Credits</span>
+          </h2>
+          <p class="pricing-sub">{{ls.t('pricing.creditsSub')}}</p>
+        </div>
+
+        <div class="packs-grid">
+          @for (pack of creditPackList; track pack.id) {
+            <div class="pack-card" [class.best-pack]="pack.best">
+              @if (pack.best) {
+                <div class="best-badge">{{ls.t('pricing.bestValue')}}</div>
+              }
+              <div class="pack-credits">{{pack.credits}}</div>
+              <div class="pack-credits-label">credits</div>
+              <div class="pack-label">{{pack.label}}</div>
+              <div class="pack-price">{{ls.formatPrice(pack.price)}}</div>
+              <div class="pack-per">{{ls.formatPrice(pack.price / pack.credits)}} {{ls.t('pricing.costPerCredit')}}</div>
+              <button class="pack-btn" (click)="selectCreditPack(pack.id)" [disabled]="isLoading">
+                {{ls.t('pricing.upgrade')}} {{pack.label}}
+              </button>
+            </div>
+          }
+        </div>
+
+        <div class="credit-costs">
+          <div class="costs-title">{{ls.t('pricing.creditCosts')}}</div>
+          <div class="costs-grid">
+            <div class="cost-item"><span>✨ AI Stylist</span><span>2 credits</span></div>
+            <div class="cost-item"><span>🛍️ Shop image</span><span>2 credits</span></div>
+            <div class="cost-item"><span>👗 Virtual Try-On</span><span>3 credits</span></div>
+            <div class="cost-item"><span>🤖 Generate Model</span><span>4 credits</span></div>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (view === 'checkout' && checkoutInfo) {
+      <div class="checkout-view">
+        <button class="back-link" (click)="view = checkoutInfo.type === 'credits' ? 'credits' : 'plans'">← Back</button>
+        <div class="checkout-card">
+          <div class="checkout-header">
+            <div class="checkout-plan-name">{{checkoutInfo.name || checkoutInfo.label}}</div>
+            @if (checkoutInfo.price) {
+              <div class="checkout-price">
+                {{ls.formatPrice(checkoutInfo.price)}}
+                <span>{{checkoutInfo.interval || ''}}</span>
+              </div>
+            }
+          </div>
+          <div class="checkout-body">
+            @if (checkoutInfo.features) {
+              <div class="checkout-features">
+                @for (f of checkoutInfo.features; track f) {
+                  <div class="checkout-feat"><span>✓</span> {{f}}</div>
+                }
+              </div>
+            }
+            <div class="coming-soon-box">
+              <div class="cs-icon">🚀</div>
+              <div class="cs-title">{{ls.t('pricing.comingSoon')}}</div>
+              <div class="cs-desc">{{checkoutInfo.message}}</div>
+              <button class="cs-btn" (click)="mailto()">
+                📧 {{ls.t('pricing.contactEmail')}}
+              </button>
+            </div>
+            <div class="stripe-preview">
+              <div class="stripe-label">Powered by</div>
+              <div class="stripe-logo" style="background:#635bff;border-radius:6px;padding:4px 12px;color:#fff;font-size:15px;font-weight:700;">stripe</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+  </div>
+</div>

@@ -1,0 +1,23 @@
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loader {
+    animation: spin 1s linear infinite;
+}
+
+/* Drag and drop visual feedback */
+.drag-over {
+    border-color: #8b5cf6 !important;
+    background-color: rgba(139, 92, 246, 0.1) !important;
+}
+
+/* Image preview transitions */
+.image-preview {
+    transition: all 0.3s ease;
+}
+
+.image-preview:hover {
+    transform: scale(1.02);
+}

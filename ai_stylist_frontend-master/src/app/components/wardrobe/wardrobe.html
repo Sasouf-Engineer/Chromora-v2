@@ -1,0 +1,121 @@
+<div class="wardrobe-container">
+  <div class="wardrobe-header">
+    <h2>🗄️ Closet Remix</h2>
+    <p class="subtitle">Turn photos of what you already wear into a digital closet — then let AI style new outfits from pieces you actually own.</p>
+  </div>
+
+  <div class="wardrobe-tabs">
+    <button class="wardrobe-tab" [class.active]="view === 'closet'" (click)="view = 'closet'">
+      👚 My Closet ({{items.length}})
+    </button>
+    <button class="wardrobe-tab" [class.active]="view === 'extract'" (click)="view = 'extract'">
+      📸 Add from photo
+    </button>
+    <button class="wardrobe-tab" [class.active]="view === 'compose'" (click)="view = 'compose'" [disabled]="items.length === 0">
+      ✨ Style me
+    </button>
+  </div>
+
+  @if (error) {
+    <div class="wardrobe-error">⚠️ {{error}}</div>
+  }
+
+  <!-- ── My Closet ───────────────────────────────────────────────────────── -->
+  @if (view === 'closet') {
+    <div class="closet-grid">
+      @if (loadingItems) {
+        <div class="empty-state">Loading your closet…</div>
+      } @else if (items.length === 0) {
+        <div class="empty-state">
+          Your closet is empty. <button class="link-btn" (click)="view = 'extract'">Add your first items from a photo →</button>
+        </div>
+      } @else {
+        @for (item of items; track item.id) {
+          <div class="closet-card">
+            <img [src]="'data:image/jpeg;base64,' + item.imageB64" [alt]="item.name" />
+            <div class="closet-card-info">
+              <div class="closet-card-name">{{getCategoryIcon(item.category)}} {{item.name}}</div>
+              @if (item.colorHex) {
+                <span class="color-swatch" [style.background]="item.colorHex"></span>
+              }
+            </div>
+            <button class="delete-btn" (click)="deleteItem(item)" title="Remove from closet">✕</button>
+          </div>
+        }
+      }
+    </div>
+  }
+
+  <!-- ── Extract from photo ──────────────────────────────────────────────── -->
+  @if (view === 'extract') {
+    <div class="extract-panel">
+      <p class="hint">Upload a full-body photo of yourself wearing clothes — we'll detect each garment and crop a real photo of it straight into your closet.</p>
+      <label class="upload-box">
+        <input type="file" accept="image/*" (change)="onExtractImageUpload($event)" hidden />
+        @if (extractImage) {
+          <img [src]="'data:image/jpeg;base64,' + extractImage" class="preview-img" />
+        } @else {
+          <span>📷 Click to upload a photo</span>
+        }
+      </label>
+      @if (extractFileName) { <div class="filename">{{extractFileName}}</div> }
+
+      <button class="primary-btn" (click)="extract()" [disabled]="!extractImage || isExtracting">
+        {{isExtracting ? 'Analyzing your outfit…' : '✨ Extract items into my closet'}}
+      </button>
+
+      @if (extractTruncated) {
+        <div class="wardrobe-note">Your closet is near its limit, so not every detected item was saved. Delete a few old ones to make room for more.</div>
+      }
+    </div>
+  }
+
+  <!-- ── Compose / Style me ──────────────────────────────────────────────── -->
+  @if (view === 'compose') {
+    <div class="compose-panel">
+      <div class="compose-left">
+        <label class="upload-box small">
+          <input type="file" accept="image/*" (change)="onComposeImageUpload($event)" hidden />
+          @if (composeImage) {
+            <img [src]="'data:image/jpeg;base64,' + composeImage" class="preview-img" />
+          } @else {
+            <span>📷 Upload a current photo of yourself</span>
+          }
+        </label>
+
+        <label class="field-label">Occasion</label>
+        <select [(ngModel)]="occasion" class="occasion-select">
+          @for (o of occasions; track o) { <option [value]="o">{{o}}</option> }
+        </select>
+
+        <label class="toggle-row">
+          <input type="checkbox" [(ngModel)]="imageGenEnabled" />
+          Generate a preview image of me wearing the outfit
+        </label>
+
+        <button class="primary-btn" (click)="compose()" [disabled]="isComposing || items.length === 0">
+          {{isComposing ? 'Styling your outfit…' : '✨ Style me from my closet'}}
+        </button>
+      </div>
+
+      <div class="compose-right">
+        @if (composedImage) {
+          <img [src]="'data:image/jpeg;base64,' + composedImage" class="result-img" />
+        }
+        @if (composedReport) {
+          <div class="report-box">{{composedReport}}</div>
+        }
+        @if (composedItems.length > 0) {
+          <div class="selected-items-row">
+            @for (item of composedItems; track item.id) {
+              <div class="mini-item">
+                <img [src]="'data:image/jpeg;base64,' + item.imageB64" [alt]="item.name" />
+                <span>{{item.name}}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

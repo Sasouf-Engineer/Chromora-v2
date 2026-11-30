@@ -1,0 +1,278 @@
+<div class="portal-page">
+
+  @if (!token) {
+    <!-- LOGIN -->
+    <div class="login-box">
+      <div class="login-logo">🏷️</div>
+      <h2 class="login-title">Brand Portal</h2>
+      <p class="login-sub">Sign in to manage your catalog and track performance</p>
+      @if (error) { <div class="alert alert-error">{{error}}</div> }
+      <div class="form-group">
+        <label>Email</label>
+        <input class="form-input" type="email" [(ngModel)]="loginForm.contactEmail"
+               placeholder="your@brand.com" (keyup.enter)="login()" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input class="form-input" type="password" [(ngModel)]="loginForm.password"
+               (keyup.enter)="login()" />
+      </div>
+      <button class="login-btn" (click)="login()">Sign in</button>
+      <p class="login-hint">Don't have access? Contact <a href="mailto:hello@chromora.com">hello&#64;chromora.com</a></p>
+    </div>
+
+  } @else {
+
+    <!-- HEADER -->
+    <div class="portal-header">
+      <div class="brand-identity">
+        <span class="brand-icon">🏷️</span>
+        <span class="brand-name">{{brandName}}</span>
+        <span class="portal-badge plan-{{currentPlan.toLowerCase()}}">{{currentPlan}}</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div class="tab-bar">
+          <button class="tab-btn" [class.active]="activeTab==='dashboard'" (click)="activeTab='dashboard'">📊 Dashboard</button>
+          <button class="tab-btn" [class.active]="activeTab==='catalog'" (click)="activeTab='catalog'">📦 My catalog</button>
+          @if (currentPlan === 'GROWTH' || currentPlan === 'PARTNER') {
+            <button class="tab-btn" [class.active]="activeTab==='trends'" (click)="activeTab='trends'">📈 User trends</button>
+          }
+          @if (maxTeamMembers > 0) {
+            <button class="tab-btn" [class.active]="activeTab==='team'" (click)="activeTab='team'; loadTeam()">👤 My team</button>
+          }
+          <button class="tab-btn upgrade-tab" [class.active]="activeTab==='upgrade'" (click)="activeTab='upgrade'">⚡ Upgrade</button>
+        </div>
+        <button class="logout-btn" (click)="logout()">Sign out</button>
+      </div>
+    </div>
+
+    @if (error) { <div class="alert alert-error mx">{{error}} <button (click)="closeMessage()">✕</button></div> }
+
+    @if (isLoading) {
+      <div class="loading-center"><div class="spinner"></div></div>
+    } @else {
+
+      <!-- DASHBOARD -->
+      @if (activeTab === 'dashboard' && dashboard) {
+        <div class="content">
+          <div class="stats-row">
+            <div class="stat-card"><div class="stat-num">{{dashboard.totalItems}}</div><div class="stat-label">Items in catalog</div><div class="stat-sub">{{itemLimitLabel}} limit</div></div>
+            <div class="stat-card"><div class="stat-num">{{dashboard.totalFeatured}}</div><div class="stat-label">Times featured by AI</div></div>
+            <div class="stat-card"><div class="stat-num">{{dashboard.totalClicks}}</div><div class="stat-label">Buy clicks</div></div>
+            <div class="stat-card"><div class="stat-num">${{dashboard.referralValue?.toFixed(0)}}</div><div class="stat-label">Referral value</div></div>
+          </div>
+
+          @if (currentPlan === 'STARTER') {
+            <div class="upgrade-banner">
+              <div class="ub-icon">📈</div>
+              <div class="ub-text">
+                <strong>Unlock analytics & more catalog space</strong>
+                <p>Upgrade to Growth to see full analytics, add 100 items, and get 1 Style+ user account for your team.</p>
+              </div>
+              <button class="ub-btn" (click)="activeTab='upgrade'">Upgrade plan →</button>
+            </div>
+          }
+
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-title">🔥 Top performing items</div>
+              <table class="data-table">
+                <thead><tr><th>Item</th><th>Featured</th><th>Clicks</th></tr></thead>
+                <tbody>
+                  @for (item of dashboard.topItems; track item.id) {
+                    <tr>
+                      <td><strong>{{item.name}}</strong><br><span class="muted">{{item.category}}</span></td>
+                      <td>{{item.timesFeatures}}×</td>
+                      <td class="clicks">{{item.buyClicks}}</td>
+                    </tr>
+                  }
+                  @if (!dashboard.topItems?.length) {
+                    <tr><td colspan="3" class="muted" style="text-align:center;padding:20px;">No items yet — add items to your catalog to start tracking</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">🏥 Catalog health</div>
+              <div class="health-row green-row"><span>✅ Active items</span><span>{{dashboard.activeItems}}</span></div>
+              <div class="health-row amber-row"><span>⚠️ Low stock</span><span>{{dashboard.lowStock}}</span></div>
+              <div class="health-row red-row"><span>❌ Out of stock (hidden)</span><span>{{dashboard.outOfStock}}</span></div>
+              <div class="health-row" style="background:rgba(255,255,255,0.03);">
+                <span>📦 Catalog limit</span>
+                <span>{{itemLimitLabel}}</span>
+              </div>
+              <button class="btn btn-outline" style="margin:12px 16px;" (click)="loadDashboard()">🔄 Refresh</button>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- CATALOG -->
+      @if (activeTab === 'catalog') {
+        <div class="content">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">My items ({{items.length}})</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                @if (!canAddItems) {
+                  <span class="limit-warning">⚠️ Catalog limit reached — <button class="inline-link" (click)="activeTab='upgrade'">upgrade to add more</button></span>
+                }
+                <button class="btn btn-primary" (click)="openAddItem()" [disabled]="!canAddItems">+ Add item</button>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Buy link</th><th>Featured</th><th>Clicks</th><th>Stock</th><th></th></tr></thead>
+              <tbody>
+                @for (item of items; track item.id) {
+                  <tr [class.row-muted]="!item.active">
+                    <td><strong>{{item.name}}</strong></td>
+                    <td class="muted">{{item.category}}</td>
+                    <td>${{item.price.toFixed(2)}}</td>
+                    <td><a [href]="item.buyUrl" target="_blank" class="buy-link">View ↗</a></td>
+                    <td>{{item.timesFeatures}}×</td>
+                    <td class="clicks">{{item.buyClicks}}</td>
+                    <td><span class="badge" [class]="'badge-' + stockClass(item.stockStatus)">{{item.stockStatus}}</span></td>
+                    <td>
+                      <button class="icon-btn" (click)="openEditItem(item)">✏️</button>
+                      <button class="icon-btn" (click)="deleteItem(item.id)">🗑️</button>
+                    </td>
+                  </tr>
+                }
+                @if (!items.length) {
+                  <tr><td colspan="8" class="muted" style="text-align:center;padding:24px;">No items yet. Click "+ Add item" to get started.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+
+      <!-- TRENDS -->
+      @if (activeTab === 'trends' && trendReport) {
+        <div class="content">
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-title">📅 What occasions users love most</div>
+              <table class="data-table">
+                <thead><tr><th>Occasion</th><th>Avg rating</th><th>Total ratings</th></tr></thead>
+                <tbody>
+                  @for (row of trendReport.byOccasion; track row.occasion) {
+                    <tr>
+                      <td><strong>{{row.occasion}}</strong></td>
+                      <td class="clicks">⭐ {{row.avgStars | number:'1.1-1'}}</td>
+                      <td class="muted">{{row.count}}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <div class="panel">
+              <div class="panel-title">🔑 Top style keywords from 4★+ outfits</div>
+              <div style="padding:14px;display:flex;flex-wrap:wrap;gap:8px;">
+                @for (kw of trendReport.topKeywords; track kw.keywords) {
+                  <div style="padding:5px 12px;background:rgba(109,92,231,0.15);border:1px solid rgba(109,92,231,0.25);border-radius:20px;font-size:12px;color:#a78bfa;">
+                    {{kw.keywords}}
+                  </div>
+                }
+              </div>
+              <div style="padding:0 14px 14px;font-size:12px;color:rgba(255,255,255,0.3);">
+                Total ratings: {{trendReport.totalRatings}} · Last 30 days: {{trendReport.last30Days}}
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- TEAM -->
+      @if (activeTab === 'team') {
+        <div class="content">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">👤 Team accounts ({{teamMembers.length}} / {{maxTeamMembers}})</span>
+            </div>
+            <div style="padding:16px;">
+              <p style="font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:16px;">
+                Your <strong style="color:#fff;">{{currentPlan}}</strong> plan includes
+                <strong style="color:#a78bfa;">{{maxTeamMembers}} {{currentPlan === 'PARTNER' ? 'Pro' : 'Style+'}} user account{{maxTeamMembers > 1 ? 's' : ''}}</strong>
+                for your team. Invited users get full {{currentPlan === 'PARTNER' ? 'Pro' : 'Style+'}} access.
+              </p>
+              @if (teamMembers.length < maxTeamMembers) {
+                <div class="invite-row">
+                  <input class="form-input" type="email" [(ngModel)]="inviteEmail"
+                         placeholder="team@yourbrand.com" (keyup.enter)="inviteTeamMember()" />
+                  <button class="btn btn-primary" (click)="inviteTeamMember()" [disabled]="isInviting">
+                    @if (isInviting) { Inviting... } @else { Send invite }
+                  </button>
+                </div>
+              }
+              @if (teamMembers.length > 0) {
+                <table class="data-table" style="margin-top:16px;">
+                  <thead><tr><th>Email</th><th>Status</th><th>Plan</th></tr></thead>
+                  <tbody>
+                    @for (m of teamMembers; track m.email) {
+                      <tr>
+                        <td>{{m.email}}</td>
+                        <td><span class="badge badge-green">{{m.status || 'Active'}}</span></td>
+                        <td><span class="badge badge-purple">{{currentPlan === 'PARTNER' ? 'Pro' : 'Style+'}}</span></td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              } @else {
+                <p class="muted" style="text-align:center;padding:20px;">No team members yet. Invite someone above.</p>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- UPGRADE -->
+      @if (activeTab === 'upgrade') {
+        <div class="content">
+          <app-brand-pricing [currentPlan]="currentPlan" (close)="activeTab='dashboard'"></app-brand-pricing>
+        </div>
+      }
+
+    }
+
+    <!-- Item form modal -->
+    @if (showItemForm) {
+      <div class="modal-overlay" (click)="showItemForm=false">
+        <div class="modal" (click)="$event.stopPropagation()">
+          <div class="modal-title">{{editingItem ? 'Edit Item' : 'Add Item'}}</div>
+          <div class="form-grid">
+            <div class="form-group" style="grid-column:1/-1"><label>Item name</label><input class="form-input" [(ngModel)]="itemForm.name" /></div>
+            <div class="form-group"><label>Category</label>
+              <select class="form-input" [(ngModel)]="itemForm.category">
+                @for (c of categories; track c) { <option [value]="c">{{c}}</option> }
+              </select>
+            </div>
+            <div class="form-group"><label>Price ($)</label><input class="form-input" type="number" [(ngModel)]="itemForm.price" /></div>
+            <div class="form-group"><label>Color</label><input class="form-input" placeholder="e.g. Navy blue" [(ngModel)]="itemForm.color" /></div>
+            <div class="form-group"><label>Stock status</label>
+              <select class="form-input" [(ngModel)]="itemForm.stockStatus">
+                @for (s of stockStatuses; track s) { <option [value]="s">{{s}}</option> }
+              </select>
+            </div>
+            <div class="form-group"><label>Active</label>
+              <select class="form-input" [(ngModel)]="itemForm.active">
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No (hidden)</option>
+              </select>
+            </div>
+            <div class="form-group" style="grid-column:1/-1"><label>Buy URL *</label><input class="form-input" [(ngModel)]="itemForm.buyUrl" placeholder="https://yourbrand.com/item/..." /></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Image URL (optional)</label><input class="form-input" [(ngModel)]="itemForm.imageUrl" /></div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn" (click)="showItemForm=false">Cancel</button>
+            <button class="btn btn-primary" (click)="saveItem()" [disabled]="isSavingItem">
+              {{isSavingItem ? 'Saving...' : (editingItem ? 'Update' : 'Add item')}}
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+  }
+</div>

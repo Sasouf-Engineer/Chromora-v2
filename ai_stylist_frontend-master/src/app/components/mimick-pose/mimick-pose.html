@@ -1,0 +1,159 @@
+<div class="mimick-container">
+	<h2>Mimick Pose</h2>
+
+	<p class="disclaimer">Disclaimer: Any nudity or inappropriate images will be rejected and may cause an error. Please only upload appropriate photos.</p>
+
+		<!-- Upload Section (matches Virtual Try-On style) -->
+		<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+			<!-- Source Image Upload -->
+			<div class="space-y-4">
+				<h4 class="text-lg font-semibold text-white">1. Upload Source Photo (pose source)</h4>
+				<input
+					type="file"
+					#sourceFileInput
+					(change)="onSourceFileChange($event)"
+					accept="image/*"
+					class="hidden"
+				/>
+				<div
+					class="cursor-pointer transition-all duration-300"
+					[class]="'w-full h-64 rounded-lg border-2 border-dashed flex items-center justify-center ' + (dragOverStates.source() ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/20 bg-white/5')"
+					(click)="sourceFileInput.click()"
+					(dragover)="onDragOver($event, 'source')"
+					(dragleave)="onDragLeave($event, 'source')"
+					(drop)="onDrop($event, 'source')"
+				>
+					@if (sourceImage()) {
+						<div class="relative w-full h-full">
+							<img [src]="sourceImage()!" alt="Source" class="w-full h-full object-cover rounded-lg" />
+							<button
+								(click)="removeImage('source')"
+								class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
+							>
+								×
+							</button>
+						</div>
+					} @else {
+						<div class="text-center">
+							<svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+								<path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
+							<p class="text-white/60 font-medium mb-1">
+								@if (dragOverStates.source()) {
+									Drop the source photo here
+								} @else {
+									Click or drag source photo
+								}
+							</p>
+							<p class="text-xs text-gray-600">PNG, JPG up to 10MB</p>
+						</div>
+					}
+				</div>
+			</div>
+
+			<!-- Target Image Upload -->
+			<div class="space-y-4">
+				<h4 class="text-lg font-semibold text-white">2. Upload Target Photo (person to mimic)</h4>
+				<input
+					type="file"
+					#targetFileInput
+					(change)="onTargetFileChange($event)"
+					accept="image/*"
+					class="hidden"
+				/>
+				<div
+					class="cursor-pointer transition-all duration-300"
+					[class]="'w-full h-64 rounded-lg border-2 border-dashed flex items-center justify-center ' + (dragOverStates.target() ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/20 bg-white/5')"
+					(click)="targetFileInput.click()"
+					(dragover)="onDragOver($event, 'target')"
+					(dragleave)="onDragLeave($event, 'target')"
+					(drop)="onDrop($event, 'target')"
+				>
+					@if (targetImage()) {
+						<div class="relative w-full h-full">
+							<img [src]="targetImage()!" alt="Target" class="w-full h-full object-cover rounded-lg" />
+							<button
+								(click)="removeImage('target')"
+								class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
+							>
+								×
+							</button>
+						</div>
+					} @else {
+						<div class="text-center">
+							<svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+								<path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
+							<p class="text-white/60 font-medium mb-1">
+								@if (dragOverStates.target()) {
+									Drop the target photo here
+								} @else {
+									Click or drag target photo
+								}
+							</p>
+							<p class="text-xs text-gray-600">PNG, JPG up to 10MB</p>
+						</div>
+					}
+				</div>
+			</div>
+		</div>
+
+	<!-- Action Buttons (match Virtual Try-On) -->
+	<div class="flex gap-4 justify-center mb-8">
+		<button
+			(click)="generate()"
+			[disabled]="!sourceImage() || !targetImage() || loading()"
+			class="bg-gradient-to-r from-indigo-500 to-pink-500 text-white font-bold py-3 px-8 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+		>
+			@if (loading()) {
+				<span class="flex items-center justify-center">
+					<svg class="animate-spin h-6 w-6 mr-3" viewBox="0 0 24 24" fill="none">
+						<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+						<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+					</svg>
+					<span class="font-semibold">Generating...</span>
+				</span>
+			} @else {
+				Generate
+			}
+		</button>
+		
+		<button
+			(click)="clear()"
+			class="bg-white/10 text-white font-bold py-3 px-8 rounded-lg hover:bg-white/20 transition-colors"
+		>
+			Reset All
+		</button>
+	</div>
+
+	@if (error()) {
+		<div class="status">
+			<p class="error">Error: {{ errorMessage() }}</p>
+		</div>
+	}
+
+	@if (resultImage()) {
+		<div class="mt-8">
+			<h4 class="text-lg font-semibold text-white text-center mb-4">Generated Mimick Pose Result</h4>
+			<div class="flex justify-center">
+				<div class="relative max-w-md">
+					<img
+						[src]="resultImage()!"
+						alt="Mimick pose result"
+						class="w-full rounded-lg shadow-2xl"
+					/>
+					<div class="mt-4 text-center flex flex-col items-center gap-2">
+						<a
+							[href]="resultImage()!"
+							download="mimick-pose-result.png"
+							class="bg-indigo-500 text-white font-semibold px-5 py-2 rounded-full hover:bg-indigo-600 transition-colors"
+						>
+							Download Image
+						</a>
+						<p class="text-sm text-gray-500 mt-2">Saving to your account coming soon!</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	}
+</div>

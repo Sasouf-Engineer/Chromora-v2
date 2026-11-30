@@ -1,0 +1,235 @@
+<span class="sr-only" aria-hidden="true">{{ls.lang}}</span>
+<div class="shop-page">
+
+  <!-- Left Controls Panel -->
+  <div class="controls-panel">
+    <div class="section-title">{{ls.t('shop.mode', 'Mode')}}</div>
+    <div class="mode-tabs">
+      <button class="mode-btn" [class.active]="mode==='free'" (click)="mode='free'">
+        ✨ {{ls.t('shop.mode.free','Free style')}}
+      </button>
+      <button class="mode-btn" [class.active]="mode==='shop'" (click)="mode='shop'">
+        🛍️ {{ls.t('shop.mode.shop','Shop brands')}}
+      </button>
+      <button class="mode-btn complete-btn" [class.active]="mode==='complete'" (click)="mode='complete'">
+        ✂️ {{ls.t('shop.mode.complete','Complete my look')}}
+        <span class="new-badge">NEW</span>
+      </button>
+    </div>
+
+    @if (mode === 'free' || mode === 'shop') {
+      <div class="image-gen-toggle">
+        <div class="toggle-label">
+          <span>🖼️ Generate outfit image</span>
+          <span class="toggle-badge">{{imageGenEnabled ? 'ON' : 'OFF'}}</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" [(ngModel)]="imageGenEnabled" />
+          <span class="toggle-slider"></span>
+        </label>
+        @if (imageGenEnabled) {
+          <div class="toggle-note">⚠️ Requires billing enabled on Google Cloud. Leave OFF for card layout (always free).</div>
+        } @else {
+          <div class="toggle-note">Card layout — shows real catalog items. Always free.</div>
+        }
+      </div>
+    }
+
+    @if (mode === 'complete') {
+      <div class="mode-info-box">
+        <div class="mode-info-icon">✂️</div>
+        <div class="mode-info-text">
+          <strong>{{ls.t('shop.complete.title','Complete My Look')}}</strong>
+          <p>{{ls.t('shop.complete.desc','Upload your outfit photo — AI detects what you are wearing and suggests only the missing pieces from our brand catalog.')}}</p>
+        </div>
+      </div>
+    }
+
+    @if (mode === 'shop' || mode === 'complete') {
+      <div class="section-title" style="margin-top:14px;">
+        {{ls.t('shop.filterBrand','Filter by brand')}}
+      </div>
+      <div class="brand-chips">
+        <button class="chip" [class.active]="!selectedBrandId" (click)="selectedBrandId=undefined">
+          {{ls.t('shop.allBrands','All')}}
+        </button>
+        @for (brand of brands; track brand.id) {
+          <button class="chip" [class.active]="selectedBrandId===brand.id" (click)="selectedBrandId=brand.id">
+            {{brand.name}}
+          </button>
+        }
+      </div>
+    }
+
+    <div class="section-title" style="margin-top:14px;">{{ls.t('shop.occasion','Occasion')}}</div>
+    <select class="input-field" [(ngModel)]="occasion">
+      @for (occ of occasions; track occ) {
+        <option [value]="occ">{{ls.t('occ.' + occ.toLowerCase().replace(' ',''), occ)}}</option>
+      }
+    </select>
+
+    <div class="section-title" style="margin-top:14px;">{{ls.t('shop.yourPhoto','Your photo')}}</div>
+    <label class="upload-zone">
+      <input type="file" accept="image/*" (change)="onImageUpload($event)" hidden />
+      @if (uploadedFileName) {
+        <span class="upload-icon">✅</span>
+        <span class="upload-text">{{uploadedFileName}}</span>
+      } @else {
+        <span class="upload-icon">📷</span>
+        <span class="upload-text">{{ls.t('shop.upload','Click to upload your photo')}}</span>
+      }
+    </label>
+
+    <button class="generate-btn" (click)="generate()" [disabled]="isGenerating || !uploadedImage">
+      @if (isGenerating) {
+        <span class="spinner"></span> {{ls.t('shop.generating','Generating...')}}
+      } @else {
+        ✨ {{ls.t('shop.generate','Generate outfit')}}
+      }
+    </button>
+  </div>
+
+  <!-- Main Result Area -->
+  <div class="result-area">
+    @if (error) {
+      <div class="error-banner">⚠️ {{error}}</div>
+    }
+
+    @if (!generatedImage && !report && !isGenerating) {
+      <div class="empty-state">
+        <div class="empty-icon">@if(mode==='complete'){✂️}@else{👗}</div>
+        <div class="empty-title">
+          @if (mode === 'complete') {
+            {{ls.t('shop.complete.emptyTitle','Upload your outfit to find missing pieces')}}
+          } @else {
+            {{ls.t('shop.emptyTitle','Your outfit will appear here')}}
+          }
+        </div>
+        <div class="empty-sub">{{ls.t('shop.emptySub','Upload your photo, choose an occasion, and hit Generate')}}</div>
+      </div>
+    }
+
+    @if (isGenerating) {
+      <div class="loading-state">
+        <div class="loading-spinner-large"></div>
+        <div class="loading-text">
+          @if (mode === 'complete') {
+            {{ls.t('shop.complete.loading','Analyzing your outfit and finding missing pieces...')}}
+          } @else {
+            {{ls.t('shop.loadingText','Creating your perfect look...')}}
+          }
+        </div>
+      </div>
+    }
+
+    @if ((generatedImage || report) && !isGenerating) {
+      <div class="result-content">
+
+        <div class="image-section">
+          <!-- Image (free and shop modes with image gen on) -->
+          @if (generatedImage) {
+            <div class="image-wrapper">
+              <img [src]="'data:image/png;base64,' + generatedImage" alt="Generated outfit" class="generated-img" />
+
+              <!-- Shop tags overlay -->
+              @if ((mode === 'shop' || mode === 'complete') && taggedItems.length > 0) {
+                @for (item of taggedItems; track item.id; let i = $index) {
+                  <div class="shop-tag" [class]="getTagPositionClass(item, i)">
+                    <div class="tag-category">{{getCategoryIcon(item.category)}} {{getCategoryLabel(item.category)}} · {{item.brandName}}@if (item.color) { · {{item.color}} }</div>
+                    <div class="tag-name">{{item.name}}</div>
+                    <div class="tag-footer">
+                      <span class="tag-price">{{ls.formatPrice(item.price)}}</span>
+                      <button class="tag-buy-btn" (click)="openBuyLink(item)">{{ls.t('shop.buy','Buy')}} ↗</button>
+                    </div>
+                  </div>
+                }
+              }
+            </div>
+            @if (mode === 'shop') {
+              <div class="ai-preview-note">
+                ✨ {{ls.t('shop.aiPreviewNote','AI-generated preview — colors, patterns, and fit may vary slightly from the real product. See the cards below for the exact item.')}}
+              </div>
+            }
+          }
+
+          <!-- Card-only header (no generated image): shown for Shop Brands with image gen OFF, and always for Complete My Look -->
+          @if (!generatedImage && taggedItems.length > 0) {
+            <div class="complete-card-view">
+              <div class="complete-header">
+                <div class="complete-icon">@if(mode==='complete'){✂️}@else{🛍️}</div>
+                <div class="complete-title">
+                  @if (mode === 'complete') {
+                    {{ls.t('shop.complete.resultsTitle','Missing pieces for your look')}}
+                  } @else {
+                    {{ls.t('shop.itemsInLook','Items in this look')}}
+                  }
+                </div>
+                <div class="complete-occasion">📅 {{occasion}}</div>
+              </div>
+            </div>
+          }
+
+          <!-- Action bar: always visible once we have a result, regardless of layout -->
+          @if (generatedImage || taggedItems.length > 0 || report) {
+            <div class="action-bar">
+              <button class="action-btn" (click)="regenerate()">🔄 {{ls.t('shop.regenerate','Regenerate')}}</button>
+              <button class="action-btn" (click)="saveLook()" [disabled]="lookSaved">
+                {{lookSaved ? ls.t('shop.saved','✅ Saved!') : ls.t('shop.save','❤️ Save look')}}
+              </button>
+              @if (taggedItems.length > 0) {
+                <button class="action-btn shop-all-btn" (click)="shopAll()">
+                  🛍️ {{ls.t('shop.shopAll','Shop all')}} · {{ls.formatPrice(totalPrice)}}
+                </button>
+              }
+          </div>
+        }
+
+        </div>
+
+        <!-- Right panel: items + report -->
+        <div class="right-panel">
+          @if ((mode === 'shop' || mode === 'complete') && taggedItems.length > 0) {
+            <div class="items-panel">
+              <div class="items-title">
+                @if (mode === 'complete') {
+                  {{ls.t('shop.complete.missingPieces','Missing pieces')}}
+                } @else {
+                  {{ls.t('shop.itemsInLook','Items in this look')}}
+                }
+              </div>
+              @for (item of taggedItems; track item.id) {
+                <div class="item-card">
+                  <div class="item-icon">{{getCategoryIcon(item.category)}}</div>
+                  <div class="item-info">
+                    <div class="item-meta">{{item.brandName}} · {{getCategoryLabel(item.category)}}@if (item.color) { · {{item.color}} }</div>
+                    <div class="item-name">{{item.name}}</div>
+                    <div class="item-footer">
+                      <span class="item-price">{{ls.formatPrice(item.price)}}</span>
+                      <button class="item-buy-btn" (click)="openBuyLink(item)">{{ls.t('shop.buy','Buy')}} ↗</button>
+                    </div>
+                  </div>
+                </div>
+              }
+              <div class="total-card">
+                <div class="total-label">{{ls.t('shop.total','Total')}}</div>
+                <div class="total-price">{{ls.formatPrice(totalPrice)}}</div>
+                <button class="shop-all-full-btn" (click)="shopAll()">
+                  🛍️ {{ls.t('shop.shopAll','Shop all items')}}
+                </button>
+              </div>
+            </div>
+          }
+
+          @if (report) {
+            <div class="report-panel">
+              <div class="report-title">{{ls.t('shop.styleReport','Style report')}}</div>
+              <div class="report-text">{{report}}</div>
+            </div>
+          }
+        </div>
+
+      </div>
+    }
+  </div>
+
+</div>

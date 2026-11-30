@@ -1,0 +1,292 @@
+/* Premium glassmorphism effect - matches landing page style */
+.glass-effect {
+    background: rgba(12, 10, 26, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Header background matching landing page */
+header {
+    background: rgba(12, 10, 26, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.1);
+}
+
+/* Container max-width for better responsive design */
+.container {
+    max-width: 1200px;
+}
+
+/* Enhanced header background on scroll effect */
+header.scrolled {
+    background: rgba(0, 0, 0, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+header.scrolled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.05), rgba(168, 85, 247, 0.05), rgba(139, 92, 246, 0.05));
+    pointer-events: none;
+}
+
+/* Premium modal animation improvements */
+.modal-enter {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+}
+
+.modal-enter-active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced tab active state */
+.tab-active {
+    border-color: #8b5cf6;
+    color: #ffffff;
+    background: rgba(139, 92, 246, 0.1);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+/* Premium smooth transitions */
+button {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced mobile menu animation */
+.mobile-menu-enter {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+}
+
+.mobile-menu-enter-active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Slide down animation for mobile menu */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slideDown {
+    animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Fade in animation for modals */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+}
+
+/* Fade in scale animation for modal content */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.animate-fade-in-scale {
+    animation: fadeInScale 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Ensure hamburger menu is always visible on mobile */
+@media (max-width: 1024px) {
+    .lg\:hidden {
+        display: block !important;
+    }
+    
+    nav button[aria-label="Toggle menu"] {
+        z-index: 60;
+        position: relative;
+    }
+}
+
+/* Premium navbar brand styling */
+.navbar-brand {
+    color: #ffffff;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.navbar-brand::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #8b5cf6, #a855f7);
+    transition: width 0.3s ease;
+}
+
+.navbar-brand:hover {
+    color: #c4b5fd;
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+    transform: scale(1.05);
+}
+
+.navbar-brand:hover::before {
+    width: 100%;
+}
+
+/* Enhanced navigation links */
+.navbar-link {
+    color: #e5e7eb;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+}
+
+.navbar-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(139, 92, 246, 0.1);
+    border-radius: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.navbar-link:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+    transform: translateY(-2px);
+}
+
+.navbar-link:hover::before {
+    opacity: 1;
+}
+
+/* Premium navbar button */
+.navbar-button {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7, #c084fc);
+    color: white;
+    border: none;
+    box-shadow: 
+        0 4px 15px rgba(139, 92, 246, 0.3),
+        0 0 20px rgba(139, 92, 246, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+.navbar-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.navbar-button:hover::before {
+    left: 100%;
+}
+
+.navbar-button:hover {
+    background: linear-gradient(135deg, #7c3aed, #9333ea, #8b5cf6);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 8px 25px rgba(139, 92, 246, 0.4),
+        0 0 30px rgba(139, 92, 246, 0.2);
+}
+/* ── Luxury navbar refinements ─────────────────────────────────────────── */
+.nav-logo {
+    font-family: var(--font-display, 'Fraunces', serif);
+    letter-spacing: 0.02em;
+}
+
+.nav-link {
+    position: relative;
+    font-family: var(--font-ui, 'Space Grotesk', sans-serif);
+    font-size: 0.92rem;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--champagne, #cba876), var(--champagne-bright, #f3dfa8));
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-cta {
+    font-family: var(--font-ui, 'Space Grotesk', sans-serif);
+    font-weight: 600;
+    color: var(--void, #060509);
+    background: linear-gradient(120deg, var(--champagne, #cba876), var(--champagne-bright, #f3dfa8));
+    background-size: 200% 100%;
+    transition: background-position 0.5s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 16px rgba(203, 168, 118, 0.25);
+}
+
+.nav-cta:hover {
+    background-position: 100% 0;
+    box-shadow: 0 6px 24px rgba(203, 168, 118, 0.4);
+}
+
+/* ── Real logo icon in the nav ─────────────────────────────────────────── */
+.nav-icon {
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(203, 168, 118, 0.3);
+}

@@ -1,0 +1,137 @@
+
+<span class="sr-only" aria-hidden="true">{{ls.lang}}</span>
+<div class="relative min-h-screen bg-[#0c0a1a] overflow-x-hidden">
+
+  <!-- Background blobs -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none" style="z-index:0">
+    <div class="absolute opacity-40 animate-slow-spin" style="top:-15%;left:-10%;width:500px;height:500px;background:rgba(139,92,246,0.25);border-radius:50%;filter:blur(80px)"></div>
+    <div class="absolute opacity-30 animate-slow-spin" style="bottom:-25%;right:-10%;width:600px;height:600px;background:rgba(203,168,118,0.14);border-radius:50%;filter:blur(80px);animation-delay:-3s"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0c0a1a]/80 backdrop-blur-lg border-b border-white/10 header-seam">
+    <nav class="container mx-auto px-4 py-3 flex justify-between items-center gap-4">
+
+      <!-- Brand -->
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <img src="/chromora-icon-square.png" alt="Chromora" class="w-9 h-9 rounded-xl brand-mark-img">
+        <div class="hidden sm:block">
+          <div class="text-white text-lg leading-tight brand-name">Chromora</div>
+          <div class="brand-tagline">Style, Woven by Intelligence</div>
+        </div>
+      </div>
+
+      <!-- Usage meter -->
+      <div class="flex-1 flex justify-center">
+        <app-usage-meter [planInfo]="planInfo" [activeTab]="activeTab" (upgradeClick)="showPricing=true"></app-usage-meter>
+      </div>
+
+      <!-- Language selector -->
+      <app-language-selector></app-language-selector>
+
+      <!-- Right: user + actions -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        @if (!planInfo?.styleDnaCompleted) {
+          <button class="hidden sm:flex items-center gap-1 px-3 py-1.5 text-xs text-purple-300 border border-purple-500/30 rounded-full hover:bg-purple-500/10 transition-all"
+                  (click)="showStyleDna=true">
+            🧬 {{ls.t('nav.styleDna')}}
+          </button>
+        }
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
+            {{getUserDisplayName().charAt(0).toUpperCase()}}
+          </div>
+          <span class="hidden md:block text-white text-sm">{{getUserDisplayName()}}</span>
+        </div>
+        <button (click)="logout()" [disabled]="isLoggingOut()"
+                class="px-3 py-1.5 bg-white/8 hover:bg-white/15 text-white/70 hover:text-white text-xs rounded-lg border border-white/10 transition-all disabled:opacity-50 flex items-center gap-1">
+          @if (isLoggingOut()) { <span class="w-3 h-3 border border-white border-t-transparent rounded-full animate-spin"></span> }
+          <span>{{ls.t('nav.logout')}}</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="pt-20 pb-6 relative z-10">
+    <div class="container mx-auto px-3">
+
+      <!-- Tab bar -->
+      <div class="mb-4 overflow-x-auto scrollbar-hide">
+        <div class="flex gap-1 min-w-max bg-white/5 rounded-2xl p-1.5 border border-white/8">
+          @for (tab of visibleTabs; track tab.id) {
+            <button
+              (click)="setActiveTab(tab.id)"
+              [class.active-tool]="activeTab === tab.id"
+              class="tool-tab flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap">
+              <span>{{tab.icon}}</span>
+              <span class="hidden lg:inline">{{ls.t('tab.' + tab.id.replace('-', ''), tab.label)}}</span>
+              <span class="lg:hidden">{{tab.shortLabel}}</span>
+              @if (!tab.free && planInfo?.plan === 'FREE') {
+                <span class="text-yellow-400 text-xs">⚡</span>
+              }
+            </button>
+          }
+          <!-- Upgrade button -->
+          <button (click)="showPricing=true"
+                  class="tool-tab upgrade-tab flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap ml-auto">
+            <span>⚡</span>
+            <span class="hidden lg:inline">{{ls.t('nav.upgrade')}}</span>
+            <span class="lg:hidden">⚡</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab content -->
+      <div class="content-stage bg-white/3 rounded-2xl border border-white/8 overflow-hidden min-h-[70vh]">
+        @if (activeTab === 'shop-the-look') {
+          <div class="animate-fade-in"><app-shop-the-look></app-shop-the-look></div>
+        }
+        @if (activeTab === 'closet-remix') {
+          <div class="animate-fade-in"><app-wardrobe></app-wardrobe></div>
+        }
+        @if (activeTab === 'rate-outfit') {
+          <div class="animate-fade-in p-6"><app-rate-outfit></app-rate-outfit></div>
+        }
+        @if (activeTab === 'color-harmony') {
+          <div class="animate-fade-in p-6"><app-color-harmony></app-color-harmony></div>
+        }
+        @if (activeTab === 'ai-stylist') {
+          <div class="animate-fade-in p-6"><app-ai-stylist></app-ai-stylist></div>
+        }
+        @if (activeTab === 'virtual-try-on') {
+          <div class="animate-fade-in p-6"><app-virtual-try-on></app-virtual-try-on></div>
+        }
+        @if (activeTab === 'generate-model') {
+          <div class="animate-fade-in p-6"><app-generate-model></app-generate-model></div>
+        }
+        @if (activeTab === 'mimick-pose') {
+          <div class="animate-fade-in p-6"><app-mimick-pose></app-mimick-pose></div>
+        }
+        @if (activeTab === 'saved-looks') {
+          <div class="animate-fade-in"><app-saved-looks></app-saved-looks></div>
+        }
+        @if (activeTab === 'community') {
+          <div class="animate-fade-in"><app-community></app-community></div>
+        }
+        @if (activeTab === 'admin') {
+          <div class="animate-fade-in"><app-admin-panel></app-admin-panel></div>
+        }
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modals -->
+  @if (showPricing) {
+    <app-pricing [currentPlan]="planInfo?.plan || 'FREE'" (close)="showPricing=false"></app-pricing>
+  }
+
+  @if (showStyleDna) {
+    <app-style-dna (completed)="onStyleDnaCompleted($event)" (skipped)="onStyleDnaSkipped()"></app-style-dna>
+  }
+
+  <!-- Toast -->
+  <app-toast></app-toast>
+
+</div>

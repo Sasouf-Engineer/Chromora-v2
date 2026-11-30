@@ -1,0 +1,395 @@
+/* Modern Homepage Styles */
+:host {
+    display: block;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Animations */
+@keyframes slow-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-slow-spin {
+    animation: slow-spin 50s linear infinite;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+}
+
+@keyframes fade-in-scale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-fade-in-scale {
+    animation: fade-in-scale 0.4s ease-out forwards;
+}
+
+/* Tool Tabs */
+.tool-tab {
+    color: rgba(255, 255, 255, 0.6);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    position: relative;
+}
+
+.tool-tab:hover {
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tool-tab.active-tool {
+    color: #ffffff;
+    background: rgba(139, 92, 246, 0.3);
+    border-bottom: 2px solid #8b5cf6;
+}
+
+.tool-tab.active-tool svg {
+    color: #a855f7;
+}
+
+/* Loading spinner */
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Smooth transitions */
+* {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Container max-width */
+.container {
+    max-width: 1200px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .tool-tab {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* Animated background particles effect */
+:host::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Enhanced glassmorphism */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 8px 32px rgba(139, 92, 246, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+/* Premium welcome section */
+.welcome-section {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 1;
+}
+
+/* Enhanced user avatar with glow */
+.user-avatar-gradient {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7, #c084fc);
+    box-shadow: 
+        0 0 20px rgba(139, 92, 246, 0.6),
+        0 4px 15px rgba(139, 92, 246, 0.3);
+    animation: pulse-glow 3s ease-in-out infinite alternate;
+    position: relative;
+}
+
+.user-avatar-gradient::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, #8b5cf6, #a855f7, #c084fc);
+    border-radius: inherit;
+    opacity: 0.5;
+    filter: blur(10px);
+    z-index: -1;
+}
+
+@keyframes pulse-glow {
+    from { 
+        box-shadow: 
+            0 0 20px rgba(139, 92, 246, 0.6),
+            0 4px 15px rgba(139, 92, 246, 0.3);
+    }
+    to { 
+        box-shadow: 
+            0 0 30px rgba(139, 92, 246, 0.9),
+            0 6px 20px rgba(139, 92, 246, 0.5);
+    }
+}
+
+/* Premium logout button */
+.logout-btn {
+    background: linear-gradient(135deg, #1f2937, #000000);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.logout-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.logout-btn:hover::before {
+    left: 100%;
+}
+
+.logout-btn:hover {
+    background: linear-gradient(135deg, #000000, #1f2937);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+/* AI Tools section enhancement */
+.ai-tools-container {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+/* Enhanced tab system */
+.ai-tool-tab {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #9ca3af;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.ai-tool-tab::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.ai-tool-tab:hover::before {
+    left: 100%;
+}
+
+.ai-tool-tab.active {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    color: #ffffff;
+    border: 1px solid #a855f7;
+    box-shadow: 
+        0 4px 15px rgba(139, 92, 246, 0.4),
+        0 0 30px rgba(139, 92, 246, 0.2);
+    transform: translateY(-3px) scale(1.02);
+}
+
+.ai-tool-tab:hover {
+    background: rgba(139, 92, 246, 0.2);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2);
+}
+
+/* Content area styling */
+.tab-content {
+    min-height: 400px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Coming soon styling */
+.coming-soon-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Dark background for the entire component */
+:host {
+    display: block;
+    background-color: #111827;
+    color: #e5e7eb;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+}
+/* ══════════════════════════════════════════════════════════════════════
+   LUXURY DASHBOARD REFINEMENTS — matches the landing page identity
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Brand mark: gold-foil tile with serif C */
+.brand-mark {
+    font-family: var(--font-display, 'Fraunces', serif);
+    color: var(--void, #060509);
+    background: linear-gradient(135deg, var(--champagne, #cba876), var(--champagne-bright, #f3dfa8));
+    box-shadow: 0 4px 16px rgba(203, 168, 118, 0.35);
+}
+
+.brand-name {
+    font-family: var(--font-display, 'Fraunces', serif);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.brand-tagline {
+    font-family: var(--font-ui, 'Space Grotesk', sans-serif);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(243, 223, 168, 0.65);
+}
+
+/* Header bottom edge: the seam motif carried over from the landing page */
+.header-seam {
+    position: relative;
+}
+
+.header-seam::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(203, 168, 118, 0.45) 20%,
+        rgba(103, 232, 249, 0.55) 50%,
+        rgba(203, 168, 118, 0.45) 80%,
+        transparent 100%);
+    background-size: 200% 100%;
+    animation: header-seam-shimmer 8s linear infinite;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+@keyframes header-seam-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Active tool tab: gold underline instead of flat purple */
+.tool-tab {
+    font-family: var(--font-ui, 'Space Grotesk', sans-serif);
+}
+
+.tool-tab.active-tool {
+    color: #ffffff;
+    background: rgba(203, 168, 118, 0.12);
+    border-bottom: 2px solid var(--champagne, #cba876);
+    box-shadow: inset 0 -8px 20px -12px rgba(203, 168, 118, 0.5);
+}
+
+/* Upgrade tab: champagne treatment */
+.upgrade-tab {
+    color: var(--champagne-bright, #f3dfa8) !important;
+    border: 1px solid rgba(203, 168, 118, 0.3) !important;
+}
+
+.upgrade-tab:hover {
+    background: rgba(203, 168, 118, 0.12) !important;
+    color: #fff !important;
+}
+
+/* Content stage: a fine gold seam across the top of the active tool panel */
+.content-stage {
+    position: relative;
+}
+
+.content-stage::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(203, 168, 118, 0.5), transparent);
+    z-index: 5;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header-seam::after { animation: none; }
+}
+
+/* ── Real logo icon in dashboard header ────────────────────────────────── */
+.brand-mark-img {
+    box-shadow: 0 4px 16px rgba(203, 168, 118, 0.35);
+    object-fit: cover;
+}

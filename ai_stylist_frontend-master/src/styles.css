@@ -1,0 +1,464 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+:root {
+    /* Luxury design tokens — a champagne-gold + holographic accent layered onto
+       the existing obsidian/amethyst base, for the fashion-meets-AI identity. */
+    --void: #060509;
+    --ivory: #f3f1ea;
+    --champagne: #cba876;
+    --champagne-bright: #f3dfa8;
+    --amethyst: #8b5cf6;
+    --holo-a: #a78bfa;
+    --holo-b: #67e8f9;
+    --holo-c: #f0abfc;
+    --font-display: 'Fraunces', serif;
+    --font-ui: 'Space Grotesk', sans-serif;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #000000; /* Pure black background */
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* Glassmorphism Effect - Enhanced Black, White, Purple */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(139, 92, 246, 0.1);
+}
+
+/* Purple glassmorphism with glow */
+.glass-effect-purple {
+    background: rgba(139, 92, 246, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    box-shadow: 0 8px 32px rgba(139, 92, 246, 0.3);
+}
+
+/* Dark glassmorphism */
+.glass-effect-dark {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* White glassmorphism */
+.glass-effect-white {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+}
+
+/* Premium gradient backgrounds */
+.gradient-purple {
+    background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 50%, #c084fc 100%);
+}
+
+.gradient-dark {
+    background: #000000; /* Pure black instead of gradient */
+}
+
+.gradient-monochrome {
+    background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 50%, #e5e7eb 100%);
+}
+
+/* Enhanced accent elements */
+.accent-purple-primary {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+}
+
+.accent-purple-secondary {
+    background: linear-gradient(135deg, #6b21a8, #8b5cf6);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(107, 33, 168, 0.4);
+}
+
+.accent-white-elevated {
+    background: #ffffff;
+    color: #1f2937;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+.accent-black-elevated {
+    background: #000000;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Accent elements */
+.accent-dusty-rose {
+    background-color: #D4A5A5;
+    color: #1f2937;
+}
+
+.accent-forest-green {
+    background-color: #2F4F2F;
+    color: #F5F0E8;
+}
+
+.accent-taupe {
+    background-color: #C4A088;
+    color: #1f2937;
+}
+
+.accent-cream {
+    background-color: #F5F0E8;
+    color: #1f2937;
+}
+
+.accent-dark-brown {
+    background-color: #5D4037;
+    color: #F5F0E8;
+}
+
+/* Enhanced animated gradient background - simplified to black */
+.animated-gradient {
+    background: #000000; /* Pure black instead of animated gradient */
+}
+
+@keyframes gradient-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Purple glow animation */
+.purple-glow {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+    animation: pulse-purple 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-purple {
+    from { box-shadow: 0 0 20px rgba(139, 92, 246, 0.5); }
+    to { box-shadow: 0 0 30px rgba(139, 92, 246, 0.8); }
+}
+
+/* Enhanced tab styling */
+.ai-tool-tab {
+    transition: all 0.3s ease;
+    color: #9ca3af;
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-tool-tab::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.ai-tool-tab:hover::before {
+    left: 100%;
+}
+
+.ai-tool-tab.active {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    color: #ffffff;
+    border: 1px solid #a855f7;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    transform: translateY(-2px);
+}
+
+.ai-tool-tab:hover {
+    background-color: rgba(139, 92, 246, 0.2);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Scroll animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Enhanced spinner with purple theme */
+.loader {
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top: 4px solid #8b5cf6;
+    border-right: 4px solid #a855f7;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin-enhanced 1s linear infinite;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+@keyframes spin-enhanced {
+    0% { 
+        transform: rotate(0deg);
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+    }
+    100% { 
+        transform: rotate(360deg);
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+}
+
+/* Floating animation */
+.float {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Slide in animations */
+.slide-in-left {
+    animation: slideInLeft 0.8s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in-right {
+    animation: slideInRight 0.8s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Tab active state - Purple theme */
+.ai-tool-tab.active {
+    background-color: #8b5cf6; /* Purple */
+    color: #ffffff;
+    border: 1px solid #a855f7; /* Light purple border */
+}
+
+.ai-tool-tab:hover {
+    background-color: rgba(139, 92, 246, 0.3);
+    color: #ffffff;
+}
+/* ─── Global dropdown fix ───────────────────────────────────────────── */
+select {
+  background-color: #1a1633 !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+}
+select option {
+  background-color: #1a1633 !important;
+  color: #fff !important;
+}
+select:focus {
+  outline: none !important;
+  border-color: #7c3aed !important;
+  box-shadow: 0 0 0 2px rgba(124,58,237,0.2) !important;
+}
+/* Tailwind + custom inputs */
+input[type="text"], input[type="email"], input[type="password"],
+input[type="number"], input[type="file"], textarea {
+  background-color: rgba(255,255,255,0.05) !important;
+  color: #fff !important;
+}
+input::placeholder, textarea::placeholder {
+  color: rgba(255,255,255,0.3) !important;
+}
+
+
+/* ─── RTL Support (Arabic) ──────────────────────────────────────────── */
+[dir="rtl"] body {
+  font-family: 'Segoe UI', 'Arial', Tahoma, sans-serif;
+}
+
+/* Only flip specific layout containers */
+[dir="rtl"] .portal-header,
+[dir="rtl"] .brand-identity,
+[dir="rtl"] .modal-actions,
+[dir="rtl"] .publish-actions,
+[dir="rtl"] .dna-actions,
+[dir="rtl"] .action-bar,
+[dir="rtl"] .outfit-actions,
+[dir="rtl"] .look-actions,
+[dir="rtl"] .items-panel .item-card,
+[dir="rtl"] .item-footer,
+[dir="rtl"] .tag-footer,
+[dir="rtl"] .plan-price,
+[dir="rtl"] .rating-actions {
+  flex-direction: row-reverse;
+}
+
+/* Text alignment for RTL */
+[dir="rtl"] .plan-desc,
+[dir="rtl"] .plan-name,
+[dir="rtl"] .pricing-sub,
+[dir="rtl"] .dna-title,
+[dir="rtl"] .dna-sub,
+[dir="rtl"] .option-label,
+[dir="rtl"] .option-desc,
+[dir="rtl"] .login-title,
+[dir="rtl"] .login-sub,
+[dir="rtl"] .page-title,
+[dir="rtl"] .lb-title,
+[dir="rtl"] .lb-desc {
+  text-align: right;
+}
+
+/* Toast position for RTL */
+[dir="rtl"] .toast-container {
+  right: auto !important;
+  left: 24px !important;
+}
+
+/* Dropdown position for RTL */
+[dir="rtl"] .lang-dropdown {
+  right: auto !important;
+  left: 0 !important;
+}
+
+/* Close buttons stay in top-right (visual right = left in RTL) */
+[dir="rtl"] .skip-btn {
+  right: auto !important;
+  left: 18px !important;
+}
+
+/* Input text direction */
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select {
+  direction: rtl;
+}
+
+/* Keep tab bars horizontal in RTL */
+[dir="rtl"] .mode-tabs,
+[dir="rtl"] .tab-bar,
+[dir="rtl"] .filter-bar,
+[dir="rtl"] .sort-bar,
+[dir="rtl"] .brand-chips,
+[dir="rtl"] .plans-grid,
+[dir="rtl"] .outfits-grid,
+[dir="rtl"] .looks-grid,
+[dir="rtl"] .stats-row {
+  direction: rtl;
+}
+
+/* ─── Language-specific font ─────────────────────────────────────────── */
+/* ─── Language-specific font ─────────────────────────────────────────── */
+[lang="ar"] {
+  font-family: 'Segoe UI', 'Arial', Tahoma, sans-serif;
+  letter-spacing: 0;
+}
+
+[lang="fr"] {
+  /* French uses same font, just ensure proper rendering */
+  font-family: var(--font-sans), 'Helvetica Neue', sans-serif;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   GLOBAL LUXURY LAYER — applies app-wide (dashboard, tools, modals).
+   Component styles are scoped in Angular, so shared touches live here.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Elegant thin scrollbar with gold hover */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(203, 168, 118, 0.3) transparent;
+}
+
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover { background: rgba(203, 168, 118, 0.45); }
+
+/* Gold text selection */
+::selection {
+    background: rgba(203, 168, 118, 0.35);
+    color: #fff;
+}
+
+/* Gold focus ring for keyboard navigation, app-wide */
+:focus-visible {
+    outline: 2px solid rgba(243, 223, 168, 0.6);
+    outline-offset: 2px;
+}
+
+/* Display face for top-level headings anywhere in the app */
+h1, h2 {
+    font-family: var(--font-display), 'Fraunces', serif;
+    font-weight: 500;
+}
+
+/* ── Reusable luxury utilities any component can adopt ─────────────────── */
+.lux-btn {
+    font-family: var(--font-ui), 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--void);
+    background: linear-gradient(120deg, var(--champagne) 0%, var(--champagne-bright) 50%, var(--champagne) 100%);
+    background-size: 200% 100%;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-position 0.5s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 6px 20px rgba(203, 168, 118, 0.25);
+}
+
+.lux-btn:hover:not(:disabled) {
+    background-position: 100% 0;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(203, 168, 118, 0.4);
+}
+
+.lux-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.lux-eyebrow {
+    font-family: var(--font-ui), 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--champagne-bright);
+}
+
+.lux-hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(203, 168, 118, 0.45), transparent);
+}

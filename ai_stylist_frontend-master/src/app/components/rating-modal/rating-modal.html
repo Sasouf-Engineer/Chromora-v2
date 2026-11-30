@@ -1,0 +1,44 @@
+<div class="rating-overlay">
+  <div class="rating-card">
+
+    @if (!submitted_) {
+      <div class="rating-header">
+        <div class="rating-emoji">👗</div>
+        <h3 class="rating-title">How was this outfit?</h3>
+        <p class="rating-sub">Your feedback helps us improve recommendations for everyone</p>
+      </div>
+
+      <div class="stars-row">
+        @for (n of [1,2,3,4,5]; track n) {
+          <button class="star-btn" [class.filled]="n <= displayStar"
+                  (mouseenter)="hover(n)" (mouseleave)="leave()" (click)="select(n)">
+            ★
+          </button>
+        }
+      </div>
+
+      @if (displayStar) {
+        <div class="star-label">{{starLabels[displayStar]}}</div>
+      }
+
+      @if (occasion) {
+        <div class="occasion-tag">📅 {{occasion}}</div>
+      }
+
+      <div class="rating-actions">
+        <button class="skip-btn" (click)="skipped.emit()">Skip</button>
+        <button class="submit-btn" [disabled]="!stars || isSubmitting" (click)="submit()">
+          @if (isSubmitting) { <span class="btn-spinner"></span> }
+          @else { Submit rating }
+        </button>
+      </div>
+    } @else {
+      <div class="thank-you">
+        <div class="ty-emoji">🎉</div>
+        <div class="ty-title">Thank you!</div>
+        <div class="ty-sub">Your rating helps us curate better looks</div>
+      </div>
+    }
+
+  </div>
+</div>

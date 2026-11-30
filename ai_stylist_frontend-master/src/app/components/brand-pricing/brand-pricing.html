@@ -1,0 +1,100 @@
+<div class="brand-pricing-overlay" (click)="close.emit()">
+  <div class="brand-pricing-modal" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="close.emit()">✕</button>
+
+    @if (view === 'plans') {
+      <div class="pricing-header">
+        <div class="pricing-tag">🏷️ CHROMORA FOR BRANDS</div>
+        <h2 class="pricing-title">Grow your brand<br><span class="gradient-text">with Chromora</span></h2>
+        <p class="pricing-sub">Connect your catalog to thousands of fashion-forward users. Included user accounts let your team use Chromora too.</p>
+      </div>
+
+      <div class="plans-grid">
+        @for (plan of plans; track plan.id) {
+          <div class="plan-card" [class.current]="isCurrent(plan.id)" [class.popular]="plan.badge"
+               [style.--plan-color]="plan.color">
+            @if (plan.badge) { <div class="popular-badge">{{plan.badge}}</div> }
+            @if (isCurrent(plan.id)) { <div class="current-badge">Current plan</div> }
+
+            <div class="plan-icon" [style.background]="plan.gradient">{{plan.icon}}</div>
+            <div class="plan-name">{{plan.name}}</div>
+            <div class="plan-desc">{{plan.description}}</div>
+
+            <div class="plan-price">
+              @if (plan.price === 0) { <span class="price-num" style="font-size:22px">Free</span> }
+              @else { <span class="price-currency">$</span><span class="price-num">{{plan.price}}</span><span class="price-interval">/mo</span> }
+            </div>
+
+            @if (plan.userAccounts > 0) {
+              <div class="user-accounts-badge">
+                👤 Includes {{plan.userAccounts}} {{plan.userPlan}} user account{{plan.userAccounts > 1 ? 's' : ''}}
+              </div>
+            }
+
+            <div class="plan-features">
+              @for (f of plan.features; track $index) {
+                <div class="feature-row" [class.excluded]="!isString(f)">
+                  <span class="feature-icon">{{isString(f) ? '✓' : '×'}}</span>
+                  <span class="feature-text">{{isString(f) ? f : f.text}}</span>
+                </div>
+              }
+            </div>
+
+            <button class="plan-btn"
+                    [class.current-btn]="isCurrent(plan.id)"
+                    [class.upgrade-btn]="!isCurrent(plan.id) && plan.price > 0"
+                    [disabled]="isCurrent(plan.id) || plan.id === 'STARTER'"
+                    (click)="selectPlan(plan)">
+              @if (isCurrent(plan.id)) { ✓ Current plan }
+              @else if (plan.id === 'STARTER') { Free forever }
+              @else { Upgrade to {{plan.name}} → }
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="pricing-footer">
+        <div class="trust-badges">
+          <span>🔒 Secure</span>
+          <span>📊 Real analytics</span>
+          <span>🔄 Cancel anytime</span>
+          <span>📧 Support included</span>
+        </div>
+      </div>
+    }
+
+    @if (view === 'checkout' && checkoutPlan) {
+      <div class="checkout-view">
+        <button class="back-link" (click)="view='plans'">← Back to plans</button>
+        <div class="checkout-card">
+          <div class="checkout-header" [style.background]="checkoutPlan.gradient">
+            <div class="co-icon">{{checkoutPlan.icon}}</div>
+            <div class="co-name">{{checkoutPlan.name}} Plan</div>
+            <div class="co-price">${{checkoutPlan.price}}<span>/mo</span></div>
+          </div>
+          <div class="checkout-body">
+            @if (checkoutPlan.userAccounts > 0) {
+              <div class="user-accounts-info">
+                <div class="ua-icon">👤</div>
+                <div>
+                  <strong>{{checkoutPlan.userAccounts}} {{checkoutPlan.userPlan}} user account{{checkoutPlan.userAccounts > 1 ? 's' : ''}} included</strong>
+                  <p>You'll manage these from your brand portal → Settings. Invite team members by email.</p>
+                </div>
+              </div>
+            }
+            <div class="coming-soon-box">
+              <div class="cs-icon">🚀</div>
+              <div class="cs-title">Payment Coming Soon</div>
+              <div class="cs-desc">Online payment is launching soon. Contact us to upgrade manually — we'll activate your plan within 24 hours.</div>
+              <button class="cs-btn" (click)="mailto()">📧 Request upgrade via email</button>
+            </div>
+            <div class="stripe-preview">
+              <div class="stripe-label">Powered by</div>
+              <div class="stripe-logo">stripe</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
