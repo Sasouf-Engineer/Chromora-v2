@@ -29,7 +29,7 @@ export interface ComposeResponse {
 
 @Injectable({ providedIn: 'root' })
 export class WardrobeService {
-  private baseUrl = `${environment.apiBaseUrl}/wardrobe`;
+  private baseUrl = `${environment.apiBaseUrl}/api/wardrobe`;
 
   constructor(private http: HttpClient) {}
 
