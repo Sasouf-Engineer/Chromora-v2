@@ -1,5 +1,5 @@
 {
-  "name": "chromora-app",
+  "name": "chromora-v2",
   "compatibility_date": "2025-01-01",
   "assets": {
     "directory": "./dist/ai_stylist/browser",
