@@ -16,7 +16,7 @@ export class AiService {
   
   constructor(http: HttpClient) {
     this.http = http;
-    this.baseUrl = `${environment.apiBaseUrl}/ai/`;
+    this.baseUrl = `${environment.apiBaseUrl}/api/ai/`;
   }
 
   async rateOutfit(formData: FormData) {
