@@ -1,0 +1,13 @@
+package com.aistylist.aistylist;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class DiagnosticController {
+
+    @GetMapping("/diagnostic")
+    public String diagnostic() {
+        return "Chromora Spring Boot is working!";
+    }
+}

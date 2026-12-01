@@ -46,7 +46,8 @@ public class SecurityFilterChainConfig {
                     "/api/community/trend-report",
                     "/api/subscription/credit-packs",
                     "/health",
-                    "/actuator/**"
+                    "/actuator/**",
+                    "/diagnostic"
                 ).permitAll()
                 .anyRequest().authenticated()
             )
