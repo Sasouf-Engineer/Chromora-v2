@@ -23,7 +23,7 @@ export class Authservice {
   private indexedDbService: IndexedDbService;
   constructor(private http: HttpClient) {
     this.http = http;
-    this.baseUrl = `${environment.apiBaseUrl}/auth/`;
+    this.baseUrl = `${environment.apiBaseUrl}/api/auth/`;
     this.indexedDbService = new IndexedDbService();
   }
 
