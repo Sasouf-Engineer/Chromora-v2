@@ -561,7 +561,7 @@ Respond with JSON only: selectedItemIds and stylingNotes (2-4 sentences, plain p
 
     try:
         response = _call_gemini_with_retry(
-            TEXT_MODEL,
+            WARDROBE_MODEL,
             [{"role": "user", "parts": [
                 {"text": prompt},
                 {"inline_data": {"mime_type": "image/jpeg", "data": clean_b64}},
