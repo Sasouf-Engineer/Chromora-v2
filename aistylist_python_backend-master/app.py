@@ -30,6 +30,7 @@ client = genai.Client(api_key=api_key)
 IMAGE_GEN_AVAILABLE = os.getenv("IMAGE_GEN_AVAILABLE", "false").lower() == "true"
 IMAGE_GEN_MODEL = "gemini-3.1-flash-image"  # correct model with billing
 TEXT_MODEL = "gemini-2.5-flash"  # free, no billing
+WARDROBE_MODEL = "gemini-3.5-flash-lite"
 
 scheduler = AsyncIOScheduler()
 
@@ -489,7 +490,7 @@ on a 0-1000 normalized scale (0,0 = top-left). Only include items you can actual
 
     try:
         response = _call_gemini_with_retry(
-            TEXT_MODEL,
+            WARDROBE_MODEL,
             [{"role": "user", "parts": [
                 {"text": prompt},
                 {"inline_data": {"mime_type": "image/jpeg", "data": clean_b64}},
