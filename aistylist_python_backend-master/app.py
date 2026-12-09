@@ -29,7 +29,7 @@ client = genai.Client(api_key=api_key)
 # When False, AI Stylist returns text report only (no generated image)
 IMAGE_GEN_AVAILABLE = os.getenv("IMAGE_GEN_AVAILABLE", "false").lower() == "true"
 IMAGE_GEN_MODEL = "gemini-3.1-flash-image"  # correct model with billing
-TEXT_MODEL = "gemini-3.5-flash-lite"  # free, no billing
+TEXT_MODEL = "gemini-3.8-flash"  # free, no billing
 
 scheduler = AsyncIOScheduler()
 
