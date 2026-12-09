@@ -52,7 +52,7 @@ export interface ShopAiStylistResponse {
 
 @Injectable({ providedIn: 'root' })
 export class CatalogService {
-  private baseUrl = `${environment.apiBaseUrl}`;
+  private baseUrl = `${environment.apiBaseUrl}/api`;
 
   private ls = inject(LanguageService, { optional: true });
   constructor(private http: HttpClient) {}
