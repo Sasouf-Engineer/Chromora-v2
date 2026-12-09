@@ -29,8 +29,9 @@ client = genai.Client(api_key=api_key)
 # When False, AI Stylist returns text report only (no generated image)
 IMAGE_GEN_AVAILABLE = os.getenv("IMAGE_GEN_AVAILABLE", "false").lower() == "true"
 IMAGE_GEN_MODEL = "gemini-3.1-flash-image"  # correct model with billing
-TEXT_MODEL = "gemini-3.5-flash"  # free, no billing
+TEXT_MODEL = "gemini-2.5-flash"  # free, no billing
 WARDROBE_MODEL = "gemini-3.5-flash-lite"
+TEXT_MODEL2 = "gemini-3.5-flash-lite"
 
 scheduler = AsyncIOScheduler()
 
@@ -188,7 +189,7 @@ Be honest, constructive, and professional."""
     try:
         image_b64 = base64.b64encode(image_bytes).decode()
         response = client.models.generate_content(
-            model=TEXT_MODEL,
+            model=TEXT_MODEL2,
             contents=[{"role": "user", "parts": [
                 {"text": prompt},
                 {"inline_data": {"mime_type": image.content_type or "image/jpeg", "data": image_b64}}
@@ -226,7 +227,7 @@ IMPORTANT: Convert hex codes to natural color names. Do NOT include hex codes in
 
     try:
         response = client.models.generate_content(
-            model=TEXT_MODEL,
+            model=TEXT_MODEL2,
             contents=[{"role": "user", "parts": [{"text": prompt}]}]
         )
         return {"rating": response.text}
@@ -683,7 +684,7 @@ async def mimick_pose(request: MimickPoseRequest):
     # Step 1: Describe target pose
     try:
         desc_response = client.models.generate_content(
-            model=TEXT_MODEL,
+            model=TEXT_MODEL2,
             contents=[{"role": "user", "parts": [
                 {"text": "Describe the pose, angle, expression, and body position of the person in this image. Be precise and concise. Focus only on pose — not clothing or background."},
                 {"inline_data": {"mime_type": "image/png", "data": request.target_image_b64}}
