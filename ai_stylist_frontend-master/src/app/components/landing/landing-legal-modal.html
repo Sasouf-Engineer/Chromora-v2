@@ -1,0 +1,139 @@
+@if (open()) {
+  <div class="fixed inset-0 z-[10000] flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/80 backdrop-blur-md animate-fade-in"
+       (click)="close.emit()" role="dialog" aria-modal="true" id="legal-terms-modal-overlay">
+    <div class="relative w-full max-w-4xl max-h-[85vh] bg-[#120824] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-white/80"
+         (click)="$event.stopPropagation()" id="legal-terms-modal-card">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02] shrink-0">
+        <div class="flex items-center gap-2.5">
+          <app-icon name="shield" class="w-5 h-5 text-white/70" />
+          <h2 class="text-base sm:text-lg font-sans font-bold text-white tracking-wide">Terms of Use</h2>
+        </div>
+        <button (click)="close.emit()"
+          class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white transition-all cursor-pointer"
+          aria-label="Close legal terms modal" id="btn-close-legal-modal">
+          <app-icon name="x" class="w-5 h-5" />
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-6 py-6 sm:px-8 space-y-6 text-sm leading-relaxed text-white/80 font-sans">
+
+    <div class="space-y-2 border-b border-white/5 pb-4">
+      <h3 class="text-sm font-bold text-white">
+        Article 1 – Purpose and Scope
+      </h3>
+      <p>
+        These Terms of Use govern access to and use of the Chromora platform, including its mobile applications, digital tools, artificial intelligence modules, and API interfaces.
+      </p>
+      <p class="font-medium text-white/90">Chromora serves:</p>
+      <ul class="list-disc list-inside space-y-1 pl-2 text-white/75">
+        <li><strong>Individual users (B2C)</strong>: for style analysis, color palette recommendations, and virtual try-ons;</li>
+        <li><strong>Professionals and brand partners (B2B)</strong>: utilizing Chromora's virtual try-on tech or API integration services.</li>
+      </ul>
+      <p class="text-xs text-white/60">
+        B2B services and professional UGC tools are primarily governed by specific enterprise agreements (MSA/SLA), with these Terms applying secondarily.
+      </p>
+    </div>
+    <div class="space-y-2 border-b border-white/5 pb-4">
+      <h3 class="text-sm font-bold text-white">
+        Article 2 – Data Protection, Image Rights &amp; Biometric Consent
+      </h3>
+      <p>
+        Chromora processes photographs and user data strictly to perform requested services (virtual try-ons, personalized recommendations).
+      </p>
+      <p>
+        <strong>AI &amp; Biometric Guarantee:</strong> Biometric data (facial features, body measurements) and personal photographs are never used to train or refine Chromora's AI models without explicit, prior opt-in consent from the user.
+      </p>
+      <p class="text-xs text-white/60">
+        Chromora implements high-level technical and organizational security measures to protect data transmissions. Data disclosures occur only under statutory legal requirements or judicial orders.
+      </p>
+    </div>
+    <div class="space-y-2 border-b border-white/5 pb-4">
+      <h3 class="text-sm font-bold text-white">
+        Article 3 – Anonymized Data &amp; Analytics
+      </h3>
+      <p>
+        Chromora may perform automated analysis on non-identifiable user interactions (color choices, viewed items).
+      </p>
+      <p>
+        This data is irreversibly anonymized and aggregated to enhance user experience and provide industry insights to B2B partners. No personal photos or identifiable data are ever shared or sold to commercial third parties.
+      </p>
+    </div>
+    <div class="space-y-2 border-b border-white/5 pb-4">
+      <h3 class="text-sm font-bold text-white">
+        Article 4 – Digital Simulations &amp; Disclaimer of Liability
+      </h3>
+      <p>
+        Virtual try-on renderings and recommendations are provided for informational purposes only. While Chromora strives for high visual fidelity, exact matches to physical garments cannot be guaranteed due to display settings, lighting variations, or fabric behaviors.
+      </p>
+      <p class="text-xs text-white/60">
+        Users remain fully responsible for their final purchasing decisions with brand partners.
+      </p>
+    </div>
+    <div class="space-y-2 border-b border-white/5 pb-4">
+      <h3 class="text-sm font-bold text-white">
+        Article 5 – Intellectual Property
+      </h3>
+      <p>
+        Users retain full ownership of all uploaded photos and content.
+      </p>
+      <p>
+        Chromora retains sole ownership over all platform assets, including software, algorithms, AI models, trademarks, and design interfaces. Generated output is reserved for personal, non-commercial use unless expressly authorized in writing.
+      </p>
+    </div>
+    <div class="space-y-2 border-b border-white/5 pb-4">
+      <h3 class="text-sm font-bold text-white">
+        Article 6 – Acceptable Use
+      </h3>
+      <p>Users agree not to:</p>
+      <ul class="list-disc list-inside space-y-1 pl-2 text-white/75">
+        <li>(i) upload photos of third parties without explicit authorization;</li>
+        <li>(ii) reverse engineer Chromora’s AI models or software;</li>
+        <li>(iii) compromise platform security.</li>
+      </ul>
+      <p class="text-xs text-white/60">
+        Chromora reserves the right to suspend accounts engaging in misuse or breach of these terms.
+      </p>
+    </div>
+    <div class="space-y-2 border-b border-white/5 pb-4">
+      <h3 class="text-sm font-bold text-white">
+        Article 7 – Service Availability
+      </h3>
+      <p>
+        Chromora uses reasonable endeavors to maintain platform uptime but does not guarantee uninterrupted service. Temporary suspensions may occur for maintenance, security, or platform updates.
+      </p>
+    </div>
+    <div class="space-y-2 border-b border-white/5 pb-4">
+      <h3 class="text-sm font-bold text-white">
+        Article 8 – User Rights &amp; Data Protection Compliance
+      </h3>
+      <p>
+        In compliance with Tunisian Law No. 2004-63 and international data protection standards (GDPR), users possess full rights to access, rectify, port, or request deletion of their personal data at any time via platform settings or customer support at contact@chromora-ai.com.
+      </p>
+    </div>
+    <div class="space-y-2 border-b border-white/5 pb-4">
+      <h3 class="text-sm font-bold text-white">
+        Article 9 – Termination
+      </h3>
+      <p>
+        Users may close their account at any time. Chromora may suspend or terminate accounts in cases of fraudulent use or material breach of these terms.
+      </p>
+    </div>
+    <div class="space-y-2 border-b border-white/5 pb-4">
+      <h3 class="text-sm font-bold text-white">
+        Article 10 – B2B &amp; Enterprise Contracts
+      </h3>
+      <p>
+        Engagements with enterprise retail partners, merchants, and content creators (UGC) are governed by specific commercial contracts. In case of conflict, individual enterprise agreements supersede these general terms.
+      </p>
+    </div>
+    <div class="space-y-2 pb-2">
+      <h3 class="text-sm font-bold text-white">
+        Article 11 – Governing Law and Dispute Resolution
+      </h3>
+      <p>
+        These Terms are governed by Tunisian law, without prejudice to mandatory local consumer protection statutes applicable to international users. Parties agree to attempt amicable resolution prior to initiating legal proceedings in the competent courts of Tunis.
+      </p>
+    </div>
+      </div>
+    </div>
+  </div>
+}

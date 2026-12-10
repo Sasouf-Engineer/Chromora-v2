@@ -1,0 +1,77 @@
+<div #container
+     (mousemove)="onMouseMove($event)" (mouseleave)="onMouseLeave()"
+     class="relative w-full py-14 sm:py-24 max-w-7xl mx-auto min-h-[260px] sm:min-h-[340px] overflow-hidden select-none pointer-events-auto transition-colors duration-500"
+     [attr.dir]="isRtl() ? 'rtl' : 'ltr'"
+     style="perspective: 1400px;"
+     id="floating-3d-tools">
+
+  <!-- Background layer with subtle parallax -->
+  <div #bgLayer class="absolute inset-0 pointer-events-none overflow-hidden" style="transition: transform 0.1s ease-out;">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[260px] rounded-full opacity-40 blur-[90px]"
+         style="background: radial-gradient(ellipse at center, rgba(203,168,118,0.22) 0%, rgba(68,36,92,0.15) 50%, transparent 80%);"></div>
+
+    <div class="absolute top-3 left-6 flex items-center gap-2 text-[10px] font-mono tracking-widest uppercase"
+         [class]="isLight() ? 'text-black font-bold' : 'text-[#cba876]/45'">
+      <span #crossRot class="inline-block transition-transform duration-300">+</span>
+      <span>ATELIER // 01—07</span>
+    </div>
+    <div class="absolute top-3 right-6 flex items-center gap-2 text-[10px] font-mono tracking-widest uppercase"
+         [class]="isLight() ? 'text-black/75 font-semibold' : 'text-white/25'">
+      <span>SPATIAL SUITE</span><span>+</span>
+    </div>
+    <div class="absolute bottom-3 left-6 text-[9px] font-mono tracking-widest uppercase hidden sm:block"
+         [class]="isLight() ? 'text-black/70 font-medium' : 'text-white/20'">
+      POS // 48°51'24"N 2°21'07"E
+    </div>
+    <div class="absolute bottom-3 right-6 text-[9px] font-mono tracking-widest uppercase hidden sm:block"
+         [class]="isLight() ? 'text-black/70 font-medium' : 'text-white/20'">
+      COUTURE INTELLIGENCE
+    </div>
+
+    <svg class="w-full h-full opacity-20 hidden md:block" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16%" y1="24%" x2="44%" y2="17%" stroke="#cba876" stroke-width="0.75" stroke-dasharray="4 8" />
+      <line x1="52%" y1="17%" x2="80%" y2="26%" stroke="#cba876" stroke-width="0.75" stroke-dasharray="4 8" />
+      <line x1="20%" y1="75%" x2="50%" y2="80%" stroke="#cba876" stroke-width="0.75" stroke-dasharray="4 8" />
+      <line x1="56%" y1="80%" x2="82%" y2="76%" stroke="#cba876" stroke-width="0.75" stroke-dasharray="4 8" />
+    </svg>
+
+    <div class="absolute w-1.5 h-1.5 rounded-full bg-[#cba876] opacity-70 blur-[0.5px] top-[22%] left-[48%] animate-pulse"
+         style="box-shadow: 0 0 12px #cba876, 0 0 24px #cba876;"></div>
+    <div class="absolute w-1 h-1 rounded-full bg-[#cba876] opacity-50 top-[75%] left-[30%]"></div>
+    <div class="absolute w-1 h-1 rounded-full bg-white opacity-40 top-[45%] right-[22%]"></div>
+  </div>
+
+  <!-- Capsules (position/opacity/transform are written by the rAF loop) -->
+  <div class="relative w-full h-[220px] sm:h-[260px]">
+    @for (tool of tools; track tool.id; let i = $index) {
+      <div #toolEl (click)="click(tool.id)"
+           class="absolute cursor-pointer group will-change-transform"
+           [style.left.%]="tool.desktopX" [style.top.%]="tool.desktopY">
+        <div class="tool-item relative group select-none"
+             style="transform-style: preserve-3d;"
+             (mousemove)="onItemMove($event, i)" (mouseleave)="onItemLeave(i)">
+          <!-- ground shadow -->
+          <div class="tool-ground absolute -inset-2 rounded-full transition-all duration-300 pointer-events-none opacity-60 group-hover:opacity-90"></div>
+
+          <!-- tilt wrapper (hover tilt + scroll pitch) -->
+          <div #shellEl class="tool-tilt" style="transform-style: preserve-3d; transition: transform 0.15s ease-out;">
+            <!-- capsule shell (floating animation) -->
+            <div class="tool-shell relative flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full backdrop-blur-2xl"
+                 [style.animation]="floatAnim(tool)">
+              <span class="tool-num font-mono text-[9px] sm:text-[10px] font-bold transition-opacity" style="transform: translateZ(14px);">{{ tool.number }}</span>
+
+              <div class="tool-icon w-7 h-7 sm:w-8 sm:h-8 rounded-full border flex items-center justify-center transition-all duration-300 shrink-0" style="transform: translateZ(20px);">
+                <app-icon [name]="tool.icon" class="w-4 h-4 text-[#f3dfa8]" />
+              </div>
+
+              <span class="tool-name font-display font-semibold text-[11px] sm:text-xs tracking-widest whitespace-nowrap uppercase pr-1" style="transform: translateZ(16px);">{{ toolName(tool.id) }}</span>
+
+              <div class="tool-bevel absolute inset-x-3 top-0 h-[1px] rounded-full pointer-events-none" style="transform: translateZ(18px);"></div>
+              <div class="tool-gloss absolute inset-0 rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 overflow-hidden"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,372 @@
+<section id="services" class="py-24 px-4 sm:px-6 max-w-7xl mx-auto relative" [attr.dir]="isRtl() ? 'rtl' : 'ltr'">
+  <span class="section-watermark" aria-hidden="true">{{ t()['watermark'] }}</span>
+
+  <div class="relative z-10 space-y-12">
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto space-y-4">
+      <span class="eyebrow-center">{{ t()['eyebrow'] }}</span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight section-title" id="services-section-title">{{ t()['title'] }}</h2>
+      <p class="text-base sm:text-lg text-white/60 font-light leading-relaxed">{{ t()['desc'] }}</p>
+
+      <div class="inline-flex items-center p-1 rounded-full bg-white/5 border border-white/10 mt-4">
+        <button (click)="viewMode.set('interactive')"
+          class="px-5 py-2 rounded-full text-xs font-semibold font-display tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-2"
+          [class]="viewMode() === 'interactive' ? 'bg-white text-black font-bold shadow-md' : 'text-white/60 hover:text-white'">
+          <app-icon name="sliders" class="w-3.5 h-3.5" /><span>{{ t()['interactiveTab'] }}</span>
+        </button>
+        <button (click)="viewMode.set('grid')"
+          class="px-5 py-2 rounded-full text-xs font-semibold font-display tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-2"
+          [class]="viewMode() === 'grid' ? 'bg-white text-black font-bold shadow-md' : 'text-white/60 hover:text-white'">
+          <app-icon name="maximize-2" class="w-3.5 h-3.5" /><span>{{ t()['gridTab'] }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ INTERACTIVE ============ -->
+    @if (viewMode() === 'interactive') {
+      <div class="space-y-8 tab-fade">
+        <!-- Tool tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          @for (tool of tools(); track tool.id) {
+            <button (click)="selectTool(tool.id)"
+              class="p-3.5 rounded-2xl text-left transition-all duration-200 border flex flex-col justify-between relative overflow-hidden group cursor-pointer"
+              [class]="tool.id === activeToolId()
+                ? (isLight() ? 'bg-white border-neutral-900 shadow-md' : 'bg-[#160d26] border-[#cba876] shadow-[0_4px_20px_rgba(203,168,118,0.12)]')
+                : (isLight() ? 'bg-black/[0.02] border-black/10 hover:bg-black/[0.04] hover:border-black/20' : 'bg-white/[0.02] border-white/10 hover:bg-white/[0.05] hover:border-white/20')">
+              <div class="flex items-center justify-between w-full mb-2.5">
+                <div class="p-2 rounded-xl border transition-colors"
+                  [class]="tool.id === activeToolId()
+                    ? (isLight() ? 'bg-black/5 border-black/20 text-black' : 'bg-[#cba876]/15 border-[#cba876]/40 text-[#f3dfa8]')
+                    : (isLight() ? 'bg-black/5 border-black/10 text-neutral-600 group-hover:text-black' : 'bg-white/5 border-white/10 text-white/60 group-hover:text-white')">
+                  <app-icon [name]="tool.icon" class="w-5 h-5" />
+                </div>
+                <span class="font-mono text-[11px] font-semibold" [class]="isLight() ? 'text-neutral-500' : 'text-white/40'">{{ tool.number }}</span>
+              </div>
+              <div>
+                <h4 class="text-xs sm:text-sm font-display font-semibold truncate"
+                  [class]="tool.id === activeToolId()
+                    ? (isLight() ? 'text-black font-bold' : 'text-[#f3dfa8]')
+                    : (isLight() ? 'text-neutral-800 group-hover:text-black' : 'text-white/80 group-hover:text-white')">{{ tool.title }}</h4>
+                <span class="text-[10px] block truncate mt-0.5" [class]="isLight() ? 'text-neutral-600 font-medium' : 'text-white/45'">{{ tool.subtitle }}</span>
+              </div>
+            </button>
+          }
+        </div>
+
+        <!-- Workbench -->
+        <div class="glass-card rounded-3xl border border-white/10 bg-[#0d0718] p-5 sm:p-7 lg:p-8 relative overflow-hidden shadow-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
+
+            <!-- Visual -->
+            <div class="lg:col-span-6 flex flex-col items-center justify-center">
+              <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 bg-zinc-950 shadow-xl group max-w-[560px] mx-auto lg:max-w-none">
+                <img [src]="currentTool().imageSrc" [alt]="currentTool().title + ' preview'"
+                     class="w-full h-full object-cover object-top sm:object-center transition-transform duration-700 group-hover:scale-102"
+                     referrerpolicy="no-referrer" />
+                <div class="absolute inset-0 transition-opacity duration-300 pointer-events-none"
+                     [class]="showLiveExample() ? 'bg-gradient-to-t from-black/95 via-black/35 to-transparent' : 'bg-gradient-to-t from-black/50 via-transparent to-transparent'"></div>
+
+                @if (!showLiveExample()) {
+                  <div class="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 z-20">
+                    <button (click)="showLiveExample.set(true)"
+                      class="flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full backdrop-blur-md text-xs font-semibold shadow-md transition-all cursor-pointer group hover:scale-105 active:scale-95"
+                      [class]="isLight() ? 'bg-white hover:bg-neutral-100 text-black border border-black/20' : 'bg-black/85 hover:bg-black text-[#f3dfa8] hover:text-white border border-[#cba876]/60 hover:border-[#cba876]'"
+                      id="btn-preview-interactive-example">
+                      <app-icon name="sliders" class="w-3.5 h-3.5 group-hover:rotate-12 transition-transform" [class]="isLight() ? 'text-black' : 'text-[#cba876]'" />
+                      <span>{{ previewLabel() }}</span>
+                      <app-icon name="sparkles" class="w-3 h-3 opacity-80" [class]="isLight() ? 'text-black' : 'text-[#cba876]'" />
+                    </button>
+                  </div>
+                } @else {
+                  <div class="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 z-20 space-y-2 max-h-[75%] overflow-y-auto">
+                    <div class="flex items-center justify-between pb-1">
+                      <button (click)="showLiveExample.set(false)"
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/90 hover:bg-black text-white/80 hover:text-white border border-white/20 backdrop-blur-md text-[11px] font-medium transition-all cursor-pointer shadow-lg hover:border-white/40"
+                        id="btn-hide-interactive-example">
+                        <app-icon name="eye-off" class="w-3 h-3 text-white/70" /><span>{{ hideLabel() }}</span>
+                      </button>
+                    </div>
+
+                    @switch (activeToolId()) {
+                      @case ('generate_model') {
+                        <div class="p-3.5 rounded-xl bg-black/90 backdrop-blur-md border border-[#cba876]/40 space-y-2.5 shadow-2xl">
+                          <div class="flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-1.5 text-[#f3dfa8] font-medium">
+                              <app-icon name="wand-2" class="w-3.5 h-3.5" /><span>Live Avatar Synthesis Parameters:</span>
+                            </div>
+                            <span class="text-white/50 text-[10px] font-mono">4K Anatomical Mesh</span>
+                          </div>
+                          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <!-- Eyes -->
+                            <div class="bg-white/5 border border-white/10 rounded-lg p-2 space-y-1">
+                              <div class="flex justify-between text-[10px]">
+                                <span class="text-white/60 font-medium">1. Iris &amp; Eye Color:</span>
+                                <span class="text-[#f3dfa8] font-semibold truncate">{{ eyePresets[avatarEye()].name }}</span>
+                              </div>
+                              <div class="flex gap-1">
+                                @for (eye of eyePresets; track eye.name; let idx = $index) {
+                                  <button (click)="avatarEye.set(idx)" [title]="eye.details"
+                                    class="flex-1 py-1 rounded flex items-center justify-center gap-1 text-[10px] cursor-pointer transition-all border"
+                                    [class]="avatarEye() === idx ? 'bg-white/20 border-[#cba876] text-white font-bold' : 'bg-white/5 border-transparent text-white/50 hover:bg-white/10 hover:text-white'">
+                                    <span class="w-2.5 h-2.5 rounded-full border border-white/40" [style.background-color]="eye.hex"></span>
+                                    <span class="truncate">{{ firstWord(eye.name) }}</span>
+                                  </button>
+                                }
+                              </div>
+                            </div>
+                            <!-- Hair -->
+                            <div class="bg-white/5 border border-white/10 rounded-lg p-2 space-y-1">
+                              <div class="flex justify-between text-[10px]">
+                                <span class="text-white/60 font-medium">2. Hair Tone &amp; Texture:</span>
+                                <span class="text-[#f3dfa8] font-semibold truncate">{{ hairPresets[avatarHair()].name }}</span>
+                              </div>
+                              <div class="grid grid-cols-2 gap-1">
+                                @for (hair of hairPresets; track hair.name; let idx = $index) {
+                                  <button (click)="avatarHair.set(idx)"
+                                    class="py-0.5 px-1.5 rounded text-[10px] truncate cursor-pointer transition-all border"
+                                    [class]="avatarHair() === idx ? 'bg-white text-black font-semibold border-white' : 'bg-white/5 border-transparent text-white/60 hover:bg-white/10'">{{ hair.name }}</button>
+                                }
+                              </div>
+                            </div>
+                            <!-- Skin -->
+                            <div class="bg-white/5 border border-white/10 rounded-lg p-2 space-y-1">
+                              <div class="flex justify-between text-[10px]">
+                                <span class="text-white/60 font-medium">3. Skin Undertone &amp; Pores:</span>
+                                <span class="text-[#f3dfa8] font-semibold truncate">{{ skinPresets[avatarSkin()].name }}</span>
+                              </div>
+                              <div class="flex gap-1">
+                                @for (skin of skinPresets; track skin.name; let idx = $index) {
+                                  <button (click)="avatarSkin.set(idx)" [title]="skin.undertone"
+                                    class="flex-1 py-1 rounded flex items-center justify-center gap-1 text-[10px] cursor-pointer transition-all border"
+                                    [class]="avatarSkin() === idx ? 'bg-white/20 border-[#cba876] text-white font-bold' : 'bg-white/5 border-transparent text-white/50 hover:bg-white/10 hover:text-white'">
+                                    <span class="w-2.5 h-2.5 rounded-full border border-white/40" [style.background-color]="skin.hex"></span>
+                                    <span class="truncate">{{ firstWord(skin.name) }}</span>
+                                  </button>
+                                }
+                              </div>
+                            </div>
+                            <!-- Hands -->
+                            <div class="bg-white/5 border border-white/10 rounded-lg p-2 space-y-1">
+                              <div class="flex justify-between text-[10px]">
+                                <span class="text-white/60 font-medium">4. Hand Pose &amp; Nails:</span>
+                                <span class="text-[#f3dfa8] font-semibold truncate">{{ handPresets[avatarHand()].name }}</span>
+                              </div>
+                              <div class="flex gap-1">
+                                @for (hand of handPresets; track hand.name; let idx = $index) {
+                                  <button (click)="avatarHand.set(idx)" [title]="hand.desc"
+                                    class="flex-1 py-1 px-1 rounded text-[10px] truncate cursor-pointer transition-all border"
+                                    [class]="avatarHand() === idx
+                                      ? (isLight() ? 'bg-black text-white font-semibold border-black' : 'bg-[#cba876] text-black font-semibold border-[#cba876]')
+                                      : (isLight() ? 'bg-black/5 border-transparent text-neutral-600 hover:bg-black/10 hover:text-black' : 'bg-white/5 border-transparent text-white/60 hover:bg-white/10')">{{ firstWord(hand.name) }}</button>
+                                }
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      }
+                      @case ('mimic_pose') {
+                        <div class="p-3.5 rounded-xl bg-black/80 backdrop-blur-md border border-white/15 space-y-2">
+                          <div class="flex items-center justify-between text-xs text-white/75">
+                            <span class="font-medium text-[#f3dfa8]">Choose a pose to preview:</span>
+                            <span class="text-[11px] text-white/50">{{ posePresets[selectedPose()].desc }}</span>
+                          </div>
+                          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            @for (p of posePresets; track p.name; let idx = $index) {
+                              <button (click)="selectedPose.set(idx)"
+                                class="px-2.5 py-1.5 rounded-lg text-xs transition-all text-center cursor-pointer"
+                                [class]="selectedPose() === idx ? 'bg-white text-black font-semibold shadow-sm' : 'bg-white/10 text-white/70 hover:bg-white/20 hover:text-white'">{{ p.name }}</button>
+                            }
+                          </div>
+                        </div>
+                      }
+                      @case ('color_harmony') {
+                        <div class="p-3.5 rounded-xl bg-black/80 backdrop-blur-md border border-white/15 space-y-2.5">
+                          <div class="flex items-center justify-between text-xs">
+                            <span class="font-medium text-[#f3dfa8]">Select a color theme:</span>
+                            <div class="flex gap-1.5">
+                              @for (h of harmonyKeys; track h) {
+                                <button (click)="selectedHarmony.set(h)"
+                                  class="px-2.5 py-0.5 rounded text-[10px] font-mono capitalize cursor-pointer"
+                                  [class]="selectedHarmony() === h
+                                    ? (isLight() ? 'bg-black text-white font-bold' : 'bg-[#cba876] text-black font-bold')
+                                    : (isLight() ? 'bg-black/5 text-neutral-600 hover:text-black hover:bg-black/10' : 'bg-white/10 text-white/60 hover:text-white')">{{ h }}</button>
+                              }
+                            </div>
+                          </div>
+                          <div class="grid grid-cols-4 gap-2">
+                            @for (swatch of palette(); track swatch.name) {
+                              <div class="flex items-center gap-2 p-1.5 rounded-lg bg-white/5 border border-white/10">
+                                <div class="w-4 h-4 rounded-md border border-white/20 shadow-sm shrink-0" [style.background-color]="swatch.hex"></div>
+                                <div class="min-w-0"><span class="text-[10px] text-white/80 font-medium block truncate">{{ swatch.name }}</span></div>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      }
+                      @case ('virtual_tryon') {
+                        <div class="p-3.5 rounded-xl bg-black/80 backdrop-blur-md border border-white/15 space-y-2">
+                          <div class="flex items-center justify-between text-xs">
+                            <span class="font-medium text-[#f3dfa8]">Garment fitting view:</span>
+                            <span class="text-white/50 text-[11px]">Silk Crepe • Tailored Cut</span>
+                          </div>
+                          <div class="grid grid-cols-3 gap-2">
+                            @for (layer of layerKeys; track layer) {
+                              <button (click)="tryOnLayer.set(layer)"
+                                class="px-2.5 py-1.5 rounded-lg text-xs transition-all text-center cursor-pointer"
+                                [class]="tryOnLayer() === layer ? 'bg-white text-black font-semibold shadow-sm' : 'bg-white/10 text-white/70 hover:bg-white/20'">{{ layerLabel(layer) }}</button>
+                            }
+                          </div>
+                        </div>
+                      }
+                      @case ('complete_look') {
+                        <div class="p-3.5 rounded-xl bg-black/80 backdrop-blur-md border border-white/15 space-y-2">
+                          <div class="flex items-center justify-between text-xs">
+                            <span class="font-medium text-[#f3dfa8]">Suggested matching pieces:</span>
+                            <span class="text-white/50 text-[11px]">3 pieces recommended</span>
+                          </div>
+                          <div class="flex items-center gap-2 overflow-x-auto text-[11px]">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-white/90 whitespace-nowrap">✓ Coat: Structured Trench</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-white/90 whitespace-nowrap">+ Bag: Leather Crossbody</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-white/90 whitespace-nowrap">+ Shoes: Alabaster Sneakers</span>
+                          </div>
+                        </div>
+                      }
+                      @case ('ai_stylist') {
+                        <div class="p-3.5 rounded-xl bg-black/80 backdrop-blur-md border border-white/15 space-y-2">
+                          <div class="flex items-center justify-between text-xs">
+                            <span class="font-medium text-[#f3dfa8]">Choose an event:</span>
+                            <span class="text-white/50 text-[11px]">{{ occasionsPresets[selectedOccasion()].vibe }}</span>
+                          </div>
+                          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            @for (occ of occasionsPresets; track occ.title; let idx = $index) {
+                              <button (click)="selectedOccasion.set(idx)" [title]="occ.title"
+                                class="px-2.5 py-1.5 rounded-lg text-xs truncate transition-all text-center cursor-pointer"
+                                [class]="selectedOccasion() === idx ? 'bg-white text-black font-semibold shadow-sm' : 'bg-white/10 text-white/70 hover:bg-white/20'">{{ occ.title }}</button>
+                            }
+                          </div>
+                        </div>
+                      }
+                      @case ('shop_the_look') {
+                        <div class="p-3.5 rounded-xl bg-black/80 backdrop-blur-md border border-white/15 space-y-2">
+                          <div class="flex items-center justify-between text-xs">
+                            <span class="font-medium text-[#f3dfa8]">Featured in this look:</span>
+                            <span class="text-white/50 text-[11px]">3/3 items in stock</span>
+                          </div>
+                          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            @for (item of inventoryPieces; track item.name) {
+                              <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-xs">
+                                <span class="text-white/90 font-medium block truncate">{{ item.name }}</span>
+                                <div class="flex justify-between text-white/50 text-[11px] mt-0.5">
+                                  <span>{{ item.price }}</span><span class="text-[#f3dfa8]">{{ item.status }}</span>
+                                </div>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      }
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="lg:col-span-6 space-y-6">
+              <div>
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full border font-mono text-[11px]"
+                    [class]="isLight() ? 'bg-black/5 border-black/15 text-neutral-700 font-semibold' : 'bg-white/5 border-white/15 text-white/70'">Service {{ currentTool().number }}</span>
+                  <span class="text-xs font-medium" [class]="isLight() ? 'text-neutral-900 font-bold' : 'text-[#f3dfa8]'">{{ currentTool().subtitle }}</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-display font-bold text-white tracking-wide mb-2">{{ currentTool().title }}</h3>
+                <p class="text-sm text-white/60 font-medium">{{ currentTool().tagline }}</p>
+              </div>
+
+              <p class="text-white/75 text-sm sm:text-base font-light leading-relaxed font-sans">{{ currentTool().description }}</p>
+
+              <div class="space-y-2.5 py-4 border-y border-white/10">
+                <span class="text-xs font-semibold uppercase tracking-wider block mb-2" [class]="isLight() ? 'text-neutral-700' : 'text-white/50'">{{ t()['capabilitiesHeading'] }}</span>
+                @for (feature of currentTool().features; track feature) {
+                  <div class="flex items-start gap-2.5 text-xs sm:text-sm text-white/80">
+                    <app-icon name="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5" [class]="isLight() ? 'text-neutral-950' : 'text-[#cba876]'" />
+                    <span class="font-sans font-light leading-snug">{{ feature }}</span>
+                  </div>
+                }
+              </div>
+
+              <div class="pt-2 space-y-2.5">
+                <button (click)="trySignup.emit()"
+                  class="w-full py-3.5 px-6 rounded-full bg-white text-black font-display text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg text-center"
+                  [class]="isLight() ? 'hover:bg-neutral-200' : 'hover:bg-[#f3dfa8]'"
+                  id="btn-services-try-waiting-list">
+                  <app-icon name="wand-2" class="w-4 h-4 text-black" />
+                  <span>{{ tryLabel(currentTool().title) }}</span>
+                  <app-icon name="chevron-right" class="w-4 h-4 text-black" />
+                </button>
+
+                <button (click)="goNext()"
+                  class="w-full py-3 px-6 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 hover:text-white font-display text-xs sm:text-sm font-medium transition-all cursor-pointer flex items-center justify-center gap-2"
+                  id="btn-next-service-engine">
+                  <app-icon name="refresh-cw" class="w-3.5 h-3.5" />
+                  <span>{{ t()['nextToolLabel'] }}: {{ nextTool().title }}</span>
+                  <app-icon name="chevron-right" class="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ============ GRID ============ -->
+    @if (viewMode() === 'grid') {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 tab-fade">
+        @for (tool of tools(); track tool.id) {
+          <div class="glass-card rounded-2xl border border-white/10 bg-[#0d0718] hover:border-[#cba876]/40 transition-all duration-300 flex flex-col overflow-hidden group" [id]="'service-card-' + tool.id">
+            <div class="relative aspect-square overflow-hidden bg-zinc-950 border-b border-white/10">
+              <img [src]="tool.imageSrc" [alt]="tool.title + ' visual demonstration'" loading="lazy"
+                   class="w-full h-full object-cover object-top sm:object-center group-hover:scale-103 transition-transform duration-500 brightness-90 group-hover:brightness-100"
+                   referrerpolicy="no-referrer" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none"></div>
+
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
+                <span class="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-white/80 font-mono text-[10px] font-semibold">{{ tool.number }}</span>
+                <span class="px-2.5 py-1 rounded-full backdrop-blur-md border font-mono text-[9px] font-semibold tracking-wider uppercase"
+                  [class]="isLight() ? 'bg-white/95 border-black/20 text-black font-bold' : 'bg-black/70 border-white/15 text-[#f3dfa8]'">{{ tool.badge }}</span>
+              </div>
+
+              <div class="absolute bottom-3 left-4 right-4 z-10 flex items-center gap-2.5">
+                <div class="p-2 rounded-xl backdrop-blur-md border"
+                  [class]="isLight() ? 'bg-white/95 border-black/20 text-black shadow-sm' : 'bg-black/70 border-white/15 text-[#f3dfa8]'">
+                  <app-icon [name]="tool.icon" class="w-5 h-5" />
+                </div>
+                <div>
+                  <span class="text-[10px] text-white/50 font-mono uppercase tracking-wider block">{{ tool.subtitle }}</span>
+                  <h3 class="text-lg font-display font-bold text-white tracking-wide leading-tight">{{ tool.title }}</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+              <p class="text-white/70 text-xs sm:text-sm leading-relaxed font-light font-sans">{{ tool.description }}</p>
+              <div class="space-y-2 pt-2 border-t border-white/5">
+                @for (feature of tool.features; track feature) {
+                  <div class="flex items-center gap-2 text-xs text-white/60">
+                    <div class="w-1.5 h-1.5 rounded-full shrink-0" [class]="isLight() ? 'bg-black' : 'bg-[#cba876]'"></div>
+                    <span class="font-sans font-light">{{ feature }}</span>
+                  </div>
+                }
+              </div>
+              <div>
+                <button (click)="openInteractive(tool.id)"
+                  class="w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-semibold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer">
+                  <app-icon name="sliders" class="w-3 h-3" /><span>Try Interactive Preview</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
