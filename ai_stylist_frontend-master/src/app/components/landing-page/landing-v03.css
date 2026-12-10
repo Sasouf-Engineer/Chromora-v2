@@ -1,0 +1,1506 @@
+/* Chromora landing — design ported from Chromora-v0.3 (src/index.css), scoped under .landing-v03 so nothing leaks into the rest of the app. */
+.landing-v03 {
+  --void: #060509;
+  --ivory: #fafaf5;
+  --champagne: #cba876;
+  --champagne-bright: #f3dfa8;
+  --holo-a: #8b5cf6;
+  --holo-b: #a855f7;
+  --holo-c: #3b82f6;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-ui: "Inter", sans-serif;
+}
+
+/* Base Body Override */
+
+/* Modern Chromora Landing Page Styles */
+
+/* Slow spin animation for background elements */
+@keyframes lv3-slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.landing-v03 .animate-slow-spin {
+  animation: lv3-slow-spin 50s linear infinite;
+}
+
+.landing-v03 .animate-pulse-slow {
+  animation: lv3-pulse-slow 4s ease-in-out infinite;
+}
+
+@keyframes lv3-pulse-slow {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Fade in animations */
+@keyframes lv3-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.landing-v03 .animate-fade-in {
+  animation: lv3-fade-in 0.4s ease-out forwards;
+}
+
+@keyframes lv3-fade-in-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.landing-v03 .animate-fade-in-slide-up {
+  animation: lv3-fade-in-slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes lv3-fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.landing-v03 .animate-fade-in-scale {
+  animation: lv3-fade-in-scale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Glass morphism effects */
+.landing-v03 .glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+
+.landing-v03 .glass-card:hover {
+  background: rgba(139, 92, 246, 0.05);
+  border-color: rgba(203, 168, 118, 0.3);
+  box-shadow: 
+    0 20px 50px rgba(139, 92, 246, 0.15),
+    0 0 40px rgba(203, 168, 118, 0.05);
+}
+
+/* Smooth scrolling */
+
+/* Typography elements */
+.landing-v03 .eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--champagne-bright);
+  margin-bottom: 1.25rem;
+  display: inline-block;
+  opacity: 0.9;
+}
+
+.landing-v03 .eyebrow-center {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--champagne-bright);
+  display: block;
+  margin-bottom: 0.9rem;
+  opacity: 0.85;
+}
+
+.landing-v03 .display-headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: -0.01em;
+  color: var(--ivory);
+}
+
+.landing-v03 .section-title {
+  font-family: var(--font-display) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+}
+
+.landing-v03 .gold-shimmer-text {
+  background: linear-gradient(100deg, var(--champagne) 20%, var(--champagne-bright) 40%, #fff 50%, var(--champagne-bright) 60%, var(--champagne) 80%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lv3-gold-shimmer-sweep 6s ease-in-out infinite;
+}
+
+@keyframes lv3-gold-shimmer-sweep {
+  0% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+  100% { background-position: 100% 0; }
+}
+
+/* Luxury CTA button */
+.landing-v03 .btn-luxury {
+  position: relative;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--void);
+  background: linear-gradient(120deg, var(--champagne) 0%, var(--champagne-bright) 50%, var(--champagne) 100%);
+  background-size: 200% 100%;
+  padding: 0.9rem 2.2rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: background-position 0.6s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 30px rgba(203, 168, 118, 0.2);
+}
+
+.landing-v03 .btn-luxury:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(203, 168, 118, 0.35);
+}
+
+.landing-v03 .btn-luxury:active {
+  transform: translateY(0);
+}
+
+/* Seam divider — repeated stitching motif */
+.landing-v03 .seam-divider {
+  height: 1px;
+  max-width: 1100px;
+  margin: 4rem auto;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(203, 168, 118, 0.4) 20%,
+    var(--holo-b) 50%,
+    rgba(203, 168, 118, 0.4) 80%,
+    transparent 100%);
+  background-size: 200% 100%;
+  animation: lv3-seam-shimmer 8s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes lv3-seam-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Scroll cue */
+.landing-v03 .scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.landing-v03 .scroll-cue-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(180deg, var(--champagne) 0%, transparent 100%);
+  animation: lv3-scroll-cue-pulse 2s ease-in-out infinite;
+}
+
+@keyframes lv3-scroll-cue-pulse {
+  0%, 100% { opacity: 0.2; transform: scaleY(0.6); transform-origin: top; }
+  50% { opacity: 0.9; transform: scaleY(1); transform-origin: top; }
+}
+
+/* Signature 3D Holographic Swatch Block */
+.landing-v03 .holo-cuboid {
+  position: relative;
+  width: 260px;
+  height: 330px;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  animation: lv3-holo-idle-rotate 12s ease-in-out infinite;
+}
+
+@keyframes lv3-holo-idle-rotate {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: 0.8deg; }
+}
+
+.landing-v03 .holo-face {
+  position: absolute;
+  border-radius: 4px;
+}
+
+.landing-v03 .holo-face-front {
+  inset: 0;
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(6,5,9,0.3), rgba(6,5,9,0.7)),
+    conic-gradient(from 180deg at 50% 50%,
+      var(--holo-a), var(--holo-b), var(--holo-c), var(--champagne-bright), var(--holo-a));
+  background-blend-mode: overlay;
+  filter: saturate(1.3);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+  animation: lv3-holo-hue-shift 12s linear infinite;
+  overflow: hidden;
+}
+
+@keyframes lv3-holo-hue-shift {
+  0% { filter: saturate(1.3) hue-rotate(0deg); }
+  100% { filter: saturate(1.3) hue-rotate(360deg); }
+}
+
+.landing-v03 .holo-face-right {
+  top: 0;
+  left: 100%;
+  width: 24px;
+  height: 100%;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  background: linear-gradient(180deg, var(--champagne) 0%, #8a6f45 60%, #5c4a2e 100%);
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.landing-v03 .holo-face-top {
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  transform-origin: bottom center;
+  transform: rotateX(90deg);
+  background: linear-gradient(90deg, var(--champagne-bright) 0%, var(--champagne) 50%, var(--champagne-bright) 100%);
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+}
+
+.landing-v03 .holo-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.3) 48%, transparent 62%);
+  background-size: 250% 250%;
+  animation: lv3-holo-sheen-sweep 6s ease-in-out infinite;
+  mix-blend-mode: overlay;
+}
+
+@keyframes lv3-holo-sheen-sweep {
+  0% { background-position: 120% 120%; }
+  50% { background-position: -20% -20%; }
+  100% { background-position: 120% 120%; }
+}
+
+.landing-v03 .holo-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.5;
+}
+
+.landing-v03 .holo-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  border: 1px solid rgba(243, 223, 168, 0.4);
+  box-shadow: 0 0 20px rgba(203, 168, 118, 0.15);
+  pointer-events: none;
+}
+
+.landing-v03 .holo-label {
+  position: absolute;
+  bottom: 34px;
+  left: 24px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+
+.landing-v03 .holo-sublabel {
+  position: absolute;
+  bottom: 18px;
+  left: 24px;
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--champagne-bright);
+  opacity: 0.8;
+}
+
+/* Floating chips */
+.landing-v03 .holo-chip {
+  position: absolute;
+  width: 44px;
+  height: 54px;
+  border-radius: 6px;
+  background: conic-gradient(from 90deg, var(--holo-a), var(--holo-b), var(--champagne-bright), var(--holo-a));
+  border: 1px solid rgba(243, 223, 168, 0.35);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.landing-v03 .holo-chip-1 {
+  top: 10%;
+  right: 6%;
+  animation: lv3-chip-drift-1 8s ease-in-out infinite;
+}
+
+.landing-v03 .holo-chip-2 {
+  bottom: 12%;
+  left: 4%;
+  animation: lv3-chip-drift-2 10s ease-in-out infinite;
+}
+
+@keyframes lv3-chip-drift-1 {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-15px) rotate(4deg); }
+}
+
+@keyframes lv3-chip-drift-2 {
+  0%, 100% { transform: translateY(0) rotate(8deg); }
+  50% { transform: translateY(12px) rotate(-4deg); }
+}
+
+.landing-v03 .plaque-label {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: rgba(255,255,255,0.45);
+  white-space: nowrap;
+}
+
+.landing-v03 .plaque-dot {
+  color: var(--champagne);
+}
+
+/* Film grain overlay scoped to landing */
+.landing-v03 .grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom cursor glow */
+.landing-v03 .cursor-glow-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border-radius: 50%;
+  border: 1px solid rgba(203, 168, 118, 0.4);
+  pointer-events: none;
+  z-index: 60;
+  will-change: transform;
+  transition: transform 0.08s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.landing-v03 .cursor-glow-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--champagne-bright);
+  box-shadow: 0 0 10px rgba(243, 223, 168, 0.8);
+  pointer-events: none;
+  z-index: 60;
+  will-change: transform;
+  transition: transform 0.01s linear;
+}
+
+@media (pointer: coarse) {
+  .landing-v03 .cursor-glow-ring, .landing-v03 .cursor-glow-dot { display: none !important; }
+}
+
+/* Letter reveal */
+.landing-v03 .letter-reveal-line {
+  display: block;
+  white-space: pre-wrap;
+}
+
+.landing-v03 .letter-reveal {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.3em) rotateX(-30deg);
+  animation: lv3-letter-pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lv3-letter-pop {
+  to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+}
+
+/* Marquee band */
+.landing-v03 .marquee-band {
+  overflow: hidden;
+  padding: 1rem 0;
+  background: linear-gradient(180deg, rgba(203,168,118,0.03), transparent);
+  border-top: 1px solid rgba(203, 168, 118, 0.12);
+  border-bottom: 1px solid rgba(203, 168, 118, 0.12);
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+.landing-v03 .marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: lv3-marquee-scroll-right 28s linear infinite;
+}
+
+.landing-v03 .marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes lv3-marquee-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.landing-v03 .marquee-item {
+  font-family: var(--font-display);
+  font-size: 0.825rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+  padding: 0 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s ease;
+}
+
+.landing-v03 .marquee-item:hover {
+  color: #ffffff;
+}
+
+.landing-v03 .marquee-sep {
+  color: var(--champagne);
+  opacity: 0.8;
+  font-size: 0.75rem;
+}
+
+.landing-v03 .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.landing-v03 .no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D Floating Tool Icons Animations */
+@keyframes lv3-tool-float-1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@keyframes lv3-tool-float-2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+}
+
+@keyframes lv3-tool-float-3 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(1.5deg);
+  }
+}
+
+/* Giant Outline Editorial Watermarks */
+.landing-v03 .section-watermark {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4rem, 15vw, 11rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 223, 168, 0.05);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+
+/* Fitting Steps */
+.landing-v03 .fitting-numeral {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--champagne-bright);
+  line-height: 1;
+  margin-bottom: 0.8rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.6rem;
+}
+
+.landing-v03 .fitting-numeral::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+}
+
+/* Stats band */
+.landing-v03 .stats-band {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 2.5rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.landing-v03 .stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 140px;
+}
+
+.landing-v03 .stat-value {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  line-height: 1;
+  background: linear-gradient(120deg, var(--champagne), var(--champagne-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.landing-v03 .stat-label {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+}
+
+.landing-v03 .stat-hairline {
+  width: 1px;
+  align-self: stretch;
+  background: linear-gradient(180deg, transparent, rgba(203,168,118,0.3), transparent);
+}
+
+@media (max-width: 768px) {
+  .landing-v03 .stat-hairline { display: none; }
+  .landing-v03 .stats-band { gap: 2rem; }
+}
+
+/* Pull quotes */
+.landing-v03 .pull-quote {
+  position: relative;
+}
+
+.landing-v03 .pull-quote::after {
+  content: '\201C';
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  line-height: 1;
+  color: rgba(203, 168, 118, 0.15);
+  pointer-events: none;
+}
+
+.landing-v03 .pull-quote-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.85);
+}
+
+/* Footer & invitation */
+.landing-v03 .invitation-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  color: var(--ivory);
+  letter-spacing: -0.01em;
+}
+
+.landing-v03 .invitation-mail-link {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--champagne-bright);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(203,168,118,0.3);
+  padding-bottom: 2px;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.landing-v03 .invitation-mail-link:hover {
+  color: #fff;
+  border-color: var(--champagne-bright);
+}
+
+/* Spotlight effect for glass cards */
+.landing-v03 .glass-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-v03 .glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(250px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(243, 223, 168, 0.08), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.landing-v03 .glass-card:hover::before {
+  opacity: 1;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .landing-v03 .holo-cuboid, .landing-v03 .holo-sheen, .landing-v03 .gold-shimmer-text, .landing-v03 .seam-divider, .landing-v03 .scroll-cue-line, .landing-v03 .holo-chip, .landing-v03 .marquee-track, .landing-v03 .letter-reveal {
+    animation: none !important;
+  }
+  .landing-v03 .glass-card {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* --- Interactive Aura Background & Floating Blobs --- */
+
+/* 1. Aura Background (Pans and rotates slowly) */
+.landing-v03 .aura-bg {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 0;
+  background: radial-gradient(circle at 30% 40%, rgba(139, 92, 246, 0.15) 0, transparent 40%),
+              radial-gradient(circle at 70% 60%, rgba(216, 180, 254, 0.1) 0, transparent 40%);
+  animation: lv3-slowPan 30s infinite alternate linear;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@keyframes lv3-slowPan {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-5%, -5%, 0) rotate(5deg); }
+  100% { transform: translate3d(-10%, 5%, 0) rotate(-2deg); }
+}
+
+/* 2. Floating Purple Blobs (Applies smooth breathing and translation) */
+.landing-v03 .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  animation: lv3-float 10s infinite alternate ease-in-out;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@keyframes lv3-float {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(40px, 20px, 0) scale(1.1); }
+}
+
+/* 3. Moving Grid Lines (Diagonal sliding grid with center mask) */
+.landing-v03 .moving-lines {
+  position: fixed;
+  inset: -100px;
+  width: calc(100% + 200px);
+  height: calc(100% + 200px);
+  z-index: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100px 100px;
+  background-position: 0 0;
+  pointer-events: none;
+  animation: lv3-bgGridMove 20s linear infinite;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 80%);
+  mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 80%);
+  will-change: transform;
+}
+
+@keyframes lv3-bgGridMove {
+  0% { transform: translate3d(-100px, -100px, 0); }
+  100% { transform: translate3d(0px, 0px, 0); }
+}
+
+/* 4. Purple Text Gradient Utility */
+.landing-v03 .text-gradient {
+  background: linear-gradient(to right, #c4b5fd, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 5. Custom Text Glow effect for "Aura" text */
+.landing-v03 .text-shadow-glow {
+  text-shadow: 0 0 25px rgba(139, 92, 246, 0.45), 
+               0 0 50px rgba(139, 92, 246, 0.2);
+}
+
+/* 6. Floating Animations for Portrait Overlays */
+.landing-v03 .float-slow-1 {
+  animation: lv3-floatUp 5s infinite alternate ease-in-out;
+}
+
+.landing-v03 .float-slow-2 {
+  animation: lv3-floatDown 6s infinite alternate ease-in-out;
+}
+
+@keyframes lv3-floatUp {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes lv3-floatDown {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(8px);
+  }
+}
+
+/* Smooth Interactive Image Zoom Hover State */
+.landing-v03 .group-hover-zoom img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.landing-v03 .group-hover-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   MAISON CHROMORA — HAUTE COUTURE LIGHT MODE DESIGN SYSTEM
+   High-contrast pure black typography, dark obsidian accents,
+   ivory/creme paper surfaces, and crystalline purple ambient glows.
+   ========================================================================== */
+
+.landing-v03.theme-light {
+  --void: #fbfaf8;
+  --ivory: #000000;
+  --champagne: #000000;
+  --champagne-bright: #000000;
+  --holo-a: #7c3aed;
+  --holo-b: #9333ea;
+  --holo-c: #2563eb;
+  color-scheme: light;
+  background-color: #fbfaf8 !important;
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light {
+  background-color: #fbfaf8 !important;
+  color: #000000 !important;
+}
+
+/* 1. Atmospheric Canvas & Overlays in Light Mode */
+.landing-v03.theme-light .grain-overlay {
+  opacity: 0.02 !important;
+}
+
+.landing-v03.theme-light .aura-bg {
+  background: radial-gradient(circle at 30% 40%, rgba(216, 180, 254, 0.35) 0, transparent 48%),
+              radial-gradient(circle at 75% 65%, rgba(254, 215, 170, 0.28) 0, transparent 48%) !important;
+}
+
+.landing-v03.theme-light .moving-lines {
+  background-image: 
+    linear-gradient(rgba(109, 40, 217, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109, 40, 217, 0.045) 1px, transparent 1px) !important;
+}
+
+.landing-v03.theme-light .cursor-glow-ring {
+  border-color: rgba(139, 92, 246, 0.35) !important;
+}
+
+.landing-v03.theme-light .cursor-glow-dot {
+  background-color: #7c3aed !important;
+}
+
+/* 2. Glassmorphism & Surface Cards in Light Mode */
+.landing-v03.theme-light .glass-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(124, 58, 237, 0.14) !important;
+  box-shadow: 0 10px 30px rgba(76, 29, 149, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light .glass-card:hover {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(124, 58, 237, 0.32) !important;
+  box-shadow: 0 16px 40px rgba(76, 29, 149, 0.1) !important;
+}
+
+/* 3. Pure Black Typography & Headings (White and Gold to Black) */
+.landing-v03.theme-light h1,
+.landing-v03.theme-light h2,
+.landing-v03.theme-light h3,
+.landing-v03.theme-light h4,
+.landing-v03.theme-light h5,
+.landing-v03.theme-light h6,
+.landing-v03.theme-light .section-title,
+.landing-v03.theme-light .display-headline {
+  color: #000000 !important;
+}
+
+/* White text remapped to Black */
+.landing-v03.theme-light .text-white {
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light .text-white\/95,
+.landing-v03.theme-light .text-white\/90 {
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light .text-white\/85,
+.landing-v03.theme-light .text-white\/80 {
+  color: #111111 !important;
+}
+
+.landing-v03.theme-light .text-white\/75,
+.landing-v03.theme-light .text-white\/70 {
+  color: #222222 !important;
+}
+
+.landing-v03.theme-light .text-white\/65,
+.landing-v03.theme-light .text-white\/60 {
+  color: #333333 !important;
+}
+
+.landing-v03.theme-light .text-white\/55,
+.landing-v03.theme-light .text-white\/50 {
+  color: #444444 !important;
+}
+
+.landing-v03.theme-light .text-white\/45,
+.landing-v03.theme-light .text-white\/40 {
+  color: #555555 !important;
+}
+
+.landing-v03.theme-light .text-white\/30 {
+  color: #666666 !important;
+}
+
+.landing-v03.theme-light .text-white\/25,
+.landing-v03.theme-light .text-white\/20 {
+  color: #777777 !important;
+}
+
+.landing-v03.theme-light .text-ivory {
+  color: #000000 !important;
+}
+
+/* Legible text for lavender/purple labels and descriptions */
+.landing-v03.theme-light .text-purple-100,
+.landing-v03.theme-light .text-purple-100\/80,
+.landing-v03.theme-light .text-purple-100\/90,
+.landing-v03.theme-light .text-purple-100\/70,
+.landing-v03.theme-light .text-purple-200,
+.landing-v03.theme-light .text-purple-200\/60,
+.landing-v03.theme-light .text-purple-200\/70,
+.landing-v03.theme-light .text-purple-200\/80,
+.landing-v03.theme-light .text-purple-200\/90,
+.landing-v03.theme-light .text-purple-300,
+.landing-v03.theme-light .text-purple-300\/60,
+.landing-v03.theme-light .text-purple-300\/50,
+.landing-v03.theme-light .text-purple-300\/45,
+.landing-v03.theme-light .text-purple-300\/40,
+.landing-v03.theme-light .text-purple-300\/70,
+.landing-v03.theme-light .text-purple-300\/80,
+.landing-v03.theme-light .text-violet-100,
+.landing-v03.theme-light .text-violet-200,
+.landing-v03.theme-light .text-violet-200\/60 {
+  color: #1a1a1a !important;
+}
+
+.landing-v03.theme-light .text-purple-400,
+.landing-v03.theme-light .text-violet-300,
+.landing-v03.theme-light .text-violet-400 {
+  color: #6d28d9 !important;
+}
+
+/* ALL GOLD / AMBER / CHAMPAGNE TEXT REMAPPED TO BLACK */
+.landing-v03.theme-light [class*="text-[#f3dfa8]"],
+.landing-v03.theme-light [class*="text-[#cba876]"],
+.landing-v03.theme-light [class*="text-[#e2c17c]"],
+.landing-v03.theme-light [class*="text-[#d4af37]"],
+.landing-v03.theme-light [class*="text-champagne"],
+.landing-v03.theme-light [class*="text-amber"],
+.landing-v03.theme-light [class*="text-yellow"],
+.landing-v03.theme-light .text-amber-100,
+.landing-v03.theme-light .text-amber-200,
+.landing-v03.theme-light .text-amber-300,
+.landing-v03.theme-light .text-amber-400,
+.landing-v03.theme-light .text-amber-500,
+.landing-v03.theme-light .text-amber-600,
+.landing-v03.theme-light .text-yellow-100,
+.landing-v03.theme-light .text-yellow-200,
+.landing-v03.theme-light .text-yellow-300,
+.landing-v03.theme-light .text-yellow-400,
+.landing-v03.theme-light .text-yellow-500,
+.landing-v03.theme-light .text-yellow-600,
+.landing-v03.theme-light .text-champagne,
+.landing-v03.theme-light .text-champagne-bright,
+.landing-v03.theme-light .gold-shimmer-text {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  animation: none !important;
+  font-weight: 700 !important;
+}
+
+.landing-v03.theme-light h1.text-amber-200,
+.landing-v03.theme-light h2.text-amber-200,
+.landing-v03.theme-light h3.text-amber-200,
+.landing-v03.theme-light h3.text-amber-300,
+.landing-v03.theme-light .text-amber-600 {
+  color: #000000 !important;
+}
+
+/* Stats band text fix: ensure numbers and labels are clear, solid dark black with zero gradient */
+.landing-v03.theme-light .stats-band,
+.landing-v03.theme-light #landing-stats-band {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+}
+
+.landing-v03.theme-light .stat-value {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #000000 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.landing-v03.theme-light .stat-label {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+  letter-spacing: 0.14em !important;
+}
+
+.landing-v03.theme-light .stat-hairline {
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.25), transparent) !important;
+}
+
+.landing-v03.theme-light [class*="border-[#cba876]"],
+.landing-v03.theme-light [class*="border-amber"] {
+  border-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+.landing-v03.theme-light [class*="bg-[#cba876]"],
+.landing-v03.theme-light [class*="bg-amber-400"],
+.landing-v03.theme-light [class*="bg-amber-500"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.landing-v03.theme-light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+.landing-v03.theme-light .eyebrow,
+.landing-v03.theme-light .eyebrow-center {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.landing-v03.theme-light .fitting-numeral {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.landing-v03.theme-light .fitting-numeral::after {
+  background: linear-gradient(90deg, transparent, #000000, transparent) !important;
+}
+
+.landing-v03.theme-light .section-watermark {
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.08) !important;
+}
+
+.landing-v03.theme-light .seam-divider {
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.2) 20%, #7c3aed 50%, rgba(0, 0, 0, 0.2) 80%, transparent 100%) !important;
+  opacity: 0.35 !important;
+}
+
+/* 4. Complete Neutralization of Dark & Pitch-Black Containers */
+.landing-v03.theme-light .bg-white\/\[0\.04\],
+.landing-v03.theme-light .bg-white\/\[0\.03\],
+.landing-v03.theme-light .bg-white\/\[0\.02\],
+.landing-v03.theme-light .bg-white\/5,
+.landing-v03.theme-light .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.landing-v03.theme-light .bg-black,
+.landing-v03.theme-light .bg-black\/10,
+.landing-v03.theme-light .bg-black\/20,
+.landing-v03.theme-light .bg-black\/30,
+.landing-v03.theme-light .bg-black\/40,
+.landing-v03.theme-light .bg-black\/50,
+.landing-v03.theme-light .bg-black\/60,
+.landing-v03.theme-light .bg-black\/70,
+.landing-v03.theme-light .bg-black\/80,
+.landing-v03.theme-light .bg-black\/85,
+.landing-v03.theme-light .bg-black\/90,
+.landing-v03.theme-light .bg-black\/95 {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  color: #160a2c !important;
+  border-color: rgba(124, 58, 237, 0.15) !important;
+}
+
+.landing-v03.theme-light .bg-\[\#060509\],
+.landing-v03.theme-light .bg-\[\#070110\],
+.landing-v03.theme-light .bg-\[\#07040d\],
+.landing-v03.theme-light .bg-\[\#0a0512\],
+.landing-v03.theme-light .bg-\[\#0b0114\],
+.landing-v03.theme-light .bg-\[\#0d0718\],
+.landing-v03.theme-light .bg-\[\#0d0a18\],
+.landing-v03.theme-light .bg-\[\#0d0a18\]\/90,
+.landing-v03.theme-light .bg-\[\#0e071a\],
+.landing-v03.theme-light .bg-\[\#110521\],
+.landing-v03.theme-light .bg-\[\#120721\],
+.landing-v03.theme-light .bg-\[\#120721\]\/60,
+.landing-v03.theme-light .bg-\[\#120721\]\/40,
+.landing-v03.theme-light .bg-\[\#120824\],
+.landing-v03.theme-light .bg-\[\#120a20\],
+.landing-v03.theme-light .bg-\[\#120a21\],
+.landing-v03.theme-light .bg-\[\#130924\],
+.landing-v03.theme-light .bg-\[\#140b22\],
+.landing-v03.theme-light .bg-\[\#160a2c\],
+.landing-v03.theme-light .bg-\[\#160b24\],
+.landing-v03.theme-light .bg-\[\#180a2c\],
+.landing-v03.theme-light .bg-\[\#190d2e\],
+.landing-v03.theme-light .bg-\[\#1a1633\],
+.landing-v03.theme-light .bg-\[\#1e1138\],
+.landing-v03.theme-light .bg-\[\#23103e\],
+.landing-v03.theme-light .bg-neutral-900,
+.landing-v03.theme-light .bg-neutral-950 {
+  background-color: #ffffff !important;
+  color: #160a2c !important;
+  border-color: rgba(124, 58, 237, 0.16) !important;
+}
+
+/* Active tab/phase in Atelier workspace */
+.landing-v03.theme-light .bg-\[\#160d26\] {
+  background-color: rgba(243, 232, 255, 0.85) !important;
+  border-color: #7c3aed !important;
+  color: #160a2c !important;
+}
+
+/* Dark gradient neutralization */
+.landing-v03.theme-light .from-purple-950\/70,
+.landing-v03.theme-light .from-purple-950\/40,
+.landing-v03.theme-light .from-\[\#190d2e\] {
+  --tw-gradient-from: rgba(255, 255, 255, 0.95) !important;
+  --tw-gradient-to: rgba(248, 245, 255, 0.95) !important;
+}
+
+.landing-v03.theme-light .to-amber-950\/20,
+.landing-v03.theme-light .to-\[\#0a0512\],
+.landing-v03.theme-light .via-\[\#23103e\]\/75 {
+  --tw-gradient-to: rgba(255, 255, 255, 0.95) !important;
+  --tw-gradient-stops: rgba(255, 255, 255, 0.95), rgba(248, 245, 255, 0.95) !important;
+}
+
+/* Purple Container Backgrounds in Light Mode */
+.landing-v03.theme-light .bg-purple-950\/10,
+.landing-v03.theme-light .bg-purple-950\/15,
+.landing-v03.theme-light .bg-purple-950\/20,
+.landing-v03.theme-light .bg-purple-950\/30,
+.landing-v03.theme-light .bg-purple-950\/40,
+.landing-v03.theme-light .bg-purple-950\/60,
+.landing-v03.theme-light .bg-violet-950\/30,
+.landing-v03.theme-light .bg-violet-950\/40 {
+  background-color: rgba(248, 245, 255, 0.92) !important;
+  border-color: rgba(124, 58, 237, 0.16) !important;
+}
+
+/* Gold/Amber Badges and Container Elements */
+.landing-v03.theme-light .bg-amber-950,
+.landing-v03.theme-light .bg-amber-950\/10,
+.landing-v03.theme-light .bg-amber-950\/20,
+.landing-v03.theme-light .bg-amber-950\/30,
+.landing-v03.theme-light .bg-amber-950\/40,
+.landing-v03.theme-light .bg-amber-950\/50,
+.landing-v03.theme-light .bg-amber-950\/60,
+.landing-v03.theme-light .bg-amber-950\/80,
+.landing-v03.theme-light .bg-amber-900\/40,
+.landing-v03.theme-light .bg-amber-900\/50,
+.landing-v03.theme-light .bg-amber-900\/60,
+.landing-v03.theme-light .bg-amber-400\/10,
+.landing-v03.theme-light .bg-amber-400\/15,
+.landing-v03.theme-light .bg-amber-400\/20,
+.landing-v03.theme-light .bg-\[\#cba876\]\/15,
+.landing-v03.theme-light .bg-\[\#cba876\]\/20,
+.landing-v03.theme-light .bg-champagne\/10,
+.landing-v03.theme-light .bg-champagne\/20 {
+  background-color: #fef3c7 !important;
+  color: #000000 !important;
+  border-color: rgba(0, 0, 0, 0.18) !important;
+}
+
+.landing-v03.theme-light .bg-amber-950 *,
+.landing-v03.theme-light .bg-amber-950\/40 *,
+.landing-v03.theme-light .bg-amber-950\/60 *,
+.landing-v03.theme-light .bg-amber-950\/80 *,
+.landing-v03.theme-light .bg-amber-900\/60 * {
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light .border-amber-400,
+.landing-v03.theme-light .border-amber-400\/30,
+.landing-v03.theme-light .border-amber-400\/40,
+.landing-v03.theme-light .border-amber-400\/50,
+.landing-v03.theme-light .border-amber-400\/60,
+.landing-v03.theme-light .border-amber-400\/80,
+.landing-v03.theme-light .border-amber-500\/30,
+.landing-v03.theme-light .border-amber-500\/40,
+.landing-v03.theme-light .border-\[\#cba876\],
+.landing-v03.theme-light .border-\[\#cba876\]\/40,
+.landing-v03.theme-light .border-\[\#cba876\]\/60,
+.landing-v03.theme-light .border-champagne\/30,
+.landing-v03.theme-light .border-champagne\/40 {
+  border-color: rgba(180, 83, 9, 0.4) !important;
+}
+
+.landing-v03.theme-light .border-white\/5,
+.landing-v03.theme-light .border-white\/10 {
+  border-color: rgba(124, 58, 237, 0.12) !important;
+}
+
+.landing-v03.theme-light .border-white\/15,
+.landing-v03.theme-light .border-white\/20,
+.landing-v03.theme-light .border-white\/30 {
+  border-color: rgba(124, 58, 237, 0.18) !important;
+}
+
+.landing-v03.theme-light .border-purple-900\/20,
+.landing-v03.theme-light .border-purple-900\/40,
+.landing-v03.theme-light .border-purple-800\/40,
+.landing-v03.theme-light .border-purple-500\/30,
+.landing-v03.theme-light .border-purple-500\/40 {
+  border-color: rgba(124, 58, 237, 0.18) !important;
+}
+
+/* 5. Navigation & Header Overrides in Light Mode */
+.landing-v03.theme-light nav {
+  background: rgba(255, 255, 255, 0.95) !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.12) !important;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05) !important;
+}
+
+.landing-v03.theme-light #navbar-logo span {
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light nav button.text-white\/55 {
+  color: #333333 !important;
+}
+
+.landing-v03.theme-light nav button.text-white\/55:hover {
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light nav button.text-white {
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light #btn-mobile-menu {
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light #mobile-menu-panel {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.15) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* 6. Buttons & Interactive Elements in Light Mode */
+.landing-v03.theme-light .btn-luxury,
+.landing-v03.theme-light #hero-btn-join-waiting-list,
+.landing-v03.theme-light #btn-join-waiting-list,
+.landing-v03.theme-light #btn-workspace-header,
+.landing-v03.theme-light #btn-discover-ambassadors-system {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22) !important;
+}
+
+.landing-v03.theme-light .btn-luxury:hover,
+.landing-v03.theme-light #hero-btn-join-waiting-list:hover,
+.landing-v03.theme-light #btn-join-waiting-list:hover,
+.landing-v03.theme-light #btn-workspace-header:hover,
+.landing-v03.theme-light #btn-discover-ambassadors-system:hover {
+  background-color: #6d28d9 !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 35px rgba(109, 40, 217, 0.3) !important;
+}
+
+.landing-v03.theme-light .btn-luxury *,
+.landing-v03.theme-light #hero-btn-join-waiting-list *,
+.landing-v03.theme-light #btn-join-waiting-list *,
+.landing-v03.theme-light #btn-workspace-header * {
+  color: #ffffff !important;
+}
+
+.landing-v03.theme-light #btn-brand-portal-header {
+  background-color: rgba(243, 232, 255, 0.9) !important;
+  border-color: rgba(168, 85, 247, 0.4) !important;
+  color: #581c87 !important;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.15) !important;
+}
+
+.landing-v03.theme-light #btn-brand-portal-header:hover {
+  background-color: #6d28d9 !important;
+  color: #ffffff !important;
+  border-color: #6d28d9 !important;
+}
+
+.landing-v03.theme-light #btn-preferences-toggle {
+  background-color: rgba(243, 232, 255, 0.85) !important;
+  border-color: rgba(168, 85, 247, 0.35) !important;
+  color: #6d28d9 !important;
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.12) !important;
+}
+
+.landing-v03.theme-light #btn-preferences-toggle:hover {
+  background-color: #6d28d9 !important;
+  color: #ffffff !important;
+  border-color: #6d28d9 !important;
+}
+
+.landing-v03.theme-light #preferences-dropdown {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(124, 58, 237, 0.25) !important;
+  box-shadow: 0 20px 50px rgba(76, 29, 149, 0.15), 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light #preferences-dropdown .text-white {
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light #preferences-dropdown .text-white\/60,
+.landing-v03.theme-light #preferences-dropdown .text-white\/70 {
+  color: #333333 !important;
+}
+
+.landing-v03.theme-light #preferences-dropdown .bg-white\/5 {
+  background-color: rgba(243, 232, 255, 0.4) !important;
+  border-color: rgba(124, 58, 237, 0.15) !important;
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light #preferences-dropdown .bg-white\/5 * {
+  color: #000000 !important;
+}
+
+.landing-v03.theme-light #preferences-dropdown .bg-purple-900\/70 {
+  background-color: #7c3aed !important;
+  color: #ffffff !important;
+  border-color: #6d28d9 !important;
+}
+
+.landing-v03.theme-light #preferences-dropdown .bg-purple-900\/70 span,
+.landing-v03.theme-light #preferences-dropdown .bg-purple-900\/70 .text-white {
+  color: #ffffff !important;
+}
+
+.landing-v03.theme-light #btn-workspace-header {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.landing-v03.theme-light #btn-workspace-header:hover {
+  background-color: #6d28d9 !important;
+}
+
+/* 7. Modal & Dialogue Overrides in Light Mode */
+.landing-v03.theme-light .fixed.inset-0.bg-black\/70,
+.landing-v03.theme-light .fixed.inset-0.bg-black\/80,
+.landing-v03.theme-light .fixed.inset-0.bg-black\/85 {
+  background-color: rgba(15, 10, 25, 0.5) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.landing-v03.theme-light input,
+.landing-v03.theme-light select,
+.landing-v03.theme-light textarea {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: rgba(124, 58, 237, 0.25) !important;
+}
+
+.landing-v03.theme-light input::placeholder,
+.landing-v03.theme-light textarea::placeholder {
+  color: rgba(40, 40, 40, 0.5) !important;
+}/* ==========================================================================
+   Local replacements for the Tailwind @theme tokens v0.3 declared globally.
+   Kept inside .landing-v03 so the rest of the app is untouched.
+   ========================================================================== */
+.landing-v03 {
+  font-family: var(--font-ui);
+  background-color: var(--void);
+  color: var(--ivory);
+}
+.landing-v03 ::selection { background: var(--champagne); color: var(--void); }
+.landing-v03.theme-light ::selection { background: #e9d5ff; color: #2e1065; }
+.landing-v03 .font-display { font-family: var(--font-display); }
+.landing-v03 .font-ui { font-family: var(--font-ui); }
+.landing-v03 .text-ivory { color: var(--ivory); }
+.landing-v03 .text-champagne { color: var(--champagne); }
+.landing-v03 .bg-champagne { background-color: var(--champagne); }
+.landing-v03 app-icon { line-height: 0; }
+.landing-v03 .animate-fade-in-up { animation: lv3-fade-in-slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.landing-v03 .tab-fade { animation: lv3-fade-in 0.35s ease-out both; }
+.landing-v03 button { font-family: inherit; }
+
+/* ---- Floating 3D tool capsules (was inline-styled / state-driven in v0.3) ---- */
+.landing-v03 .tool-ground {
+  transform: translate3d(0, 20px, -28px) scale(0.92);
+  filter: blur(12px);
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(203,168,118,0.14) 40%, transparent 70%);
+}
+.landing-v03 .tool-shell {
+  transform-style: preserve-3d;
+  background: linear-gradient(135deg, rgba(22,12,38,0.9) 0%, rgba(12,6,22,0.94) 100%);
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.6), 0 2px 10px rgba(203,168,118,0.12), inset 0 1px 1px rgba(255,255,255,0.18);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.landing-v03 .tool-item:hover .tool-shell {
+  background: linear-gradient(135deg, rgba(34,18,56,0.96) 0%, rgba(18,10,32,0.96) 100%);
+  border-color: rgba(203,168,118,0.85);
+  box-shadow: 0 20px 48px rgba(0,0,0,0.7), 0 0 30px rgba(203,168,118,0.4), inset 0 1px 1px rgba(255,255,255,0.35);
+}
+.landing-v03 .tool-num { color: #cba876; opacity: 0.8; }
+.landing-v03 .tool-item:hover .tool-num { opacity: 1; }
+.landing-v03 .tool-icon {
+  background: radial-gradient(circle at 35% 30%, rgba(203,168,118,0.45) 0%, rgba(30,16,48,0.95) 75%);
+  border-color: rgba(203,168,118,0.45);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.2);
+}
+.landing-v03 .tool-item:hover .tool-icon {
+  border-color: #cba876;
+  box-shadow: 0 0 18px rgba(203,168,118,0.55), inset 0 1px 2px rgba(255,255,255,0.4);
+}
+.landing-v03 .tool-name { color: rgba(255,255,255,0.9); text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+.landing-v03 .tool-item:hover .tool-name { color: #fff; }
+.landing-v03 .tool-bevel { background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%); }
+.landing-v03 .tool-gloss { background: linear-gradient(120deg, rgba(255,255,255,0.18) 0%, rgba(203,168,118,0.1) 40%, transparent 80%); }
+
+/* light mode */
+.landing-v03.theme-light .tool-ground { background: radial-gradient(ellipse at center, rgba(124,58,237,0.18) 0%, rgba(133,77,14,0.12) 40%, transparent 70%); }
+.landing-v03.theme-light .tool-shell {
+  background: linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(248,245,255,0.92) 100%);
+  border: 1px solid rgba(124,58,237,0.22);
+  box-shadow: 0 10px 25px rgba(76,29,149,0.08), 0 2px 6px rgba(0,0,0,0.04), inset 0 1px 1px rgba(255,255,255,1);
+}
+.landing-v03.theme-light .tool-item:hover .tool-shell {
+  background: linear-gradient(135deg, rgba(255,255,255,0.99) 0%, rgba(243,235,255,0.98) 100%);
+  border-color: #7c3aed;
+  box-shadow: 0 20px 40px rgba(124,58,237,0.18), 0 0 20px rgba(168,85,247,0.15), inset 0 1px 1px rgba(255,255,255,1);
+}
+.landing-v03.theme-light .tool-num { color: #000; opacity: 1; font-weight: 800; }
+.landing-v03.theme-light .tool-icon {
+  background: radial-gradient(circle at 35% 30%, rgba(245,158,11,0.2) 0%, rgba(243,232,255,0.95) 75%);
+  border-color: rgba(124,58,237,0.25);
+  box-shadow: 0 2px 6px rgba(76,29,149,0.08);
+}
+.landing-v03.theme-light .tool-icon app-icon { color: #4c1d95 !important; }
+.landing-v03.theme-light .tool-item:hover .tool-icon { border-color: #7c3aed; box-shadow: 0 0 14px rgba(124,58,237,0.3); }
+.landing-v03.theme-light .tool-name { color: #000; font-weight: 700; text-shadow: none; }
+.landing-v03.theme-light .tool-bevel { background: linear-gradient(90deg, transparent 0%, rgba(124,58,237,0.2) 50%, transparent 100%); }
+.landing-v03.theme-light .tool-gloss { background: linear-gradient(120deg, rgba(255,255,255,0.5) 0%, rgba(216,180,254,0.15) 40%, transparent 80%); }

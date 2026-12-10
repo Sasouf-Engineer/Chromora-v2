@@ -1,0 +1,242 @@
+<ng-template #features let-list let-tone="tone">
+  <ul class="space-y-3 pt-2 text-purple-100/80 text-xs font-light break-words min-w-0">
+    @for (feature of list; track $index) {
+      <li class="flex items-start gap-2 leading-relaxed break-words min-w-0">
+        <app-icon name="check" class="w-3.5 h-3.5 mt-0.5 shrink-0 select-none" [class]="tone === 'amber' ? 'text-amber-400' : (isLight() ? 'text-black' : 'text-amber-400')" />
+        <span class="break-words min-w-0">{{ feature }}</span>
+      </li>
+    }
+  </ul>
+</ng-template>
+
+<div class="space-y-12" [attr.dir]="lang() === 'ar' ? 'rtl' : 'ltr'">
+  <!-- Category tabs -->
+  <div class="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto p-1.5 rounded-2xl border"
+       [class]="isLight() ? 'bg-black/[0.04] border-black/15' : 'bg-purple-950/30 border-purple-900/40'"
+       id="pricing-category-tabs">
+    @for (tab of tabs; track tab.key) {
+      <button (click)="activeCategory.set(tab.key)"
+        class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer"
+        [class]="activeCategory() === tab.key
+          ? (isLight() ? 'bg-black text-white font-bold shadow-md' : 'bg-amber-400 text-neutral-950 font-bold shadow-[0_0_15px_rgba(251,191,36,0.3)]')
+          : (isLight() ? 'text-neutral-700 hover:text-black hover:bg-black/5' : 'text-purple-200 hover:text-white hover:bg-purple-900/30')">
+        <app-icon [name]="tab.icon" class="w-3.5 h-3.5 shrink-0" />
+        <span>{{ t()[tab.label] }}</span>
+      </button>
+    }
+  </div>
+
+  <!-- B2C subscriptions -->
+  @if (activeCategory() === 'b2c_subs') {
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch tab-fade">
+      @for (sub of data.b2c.subscriptions; track sub.id) {
+        <div class="glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 relative transition-all duration-300"
+             style="overflow: visible;"
+             [class]="(sub.badge === 'Popular' || sub.badge === 'Best Value')
+               ? (isLight() ? 'border-2 border-black bg-white shadow-lg lg:scale-105' : 'border-2 border-amber-400 bg-purple-950/20 shadow-[0_0_30px_rgba(245,158,11,0.15)] lg:scale-105')
+               : (isLight() ? 'border border-black/10 bg-white/70' : 'border border-purple-900/40 bg-purple-950/10')">
+          @if (sub.badge) {
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+              <span class="text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-mono"
+                    [class]="isLight() ? 'bg-black text-white' : 'bg-amber-400 text-neutral-950'">{{ sub.badge }}</span>
+            </div>
+          }
+          <div class="space-y-4 min-w-0">
+            <div class="flex justify-between items-start">
+              <h3 class="text-xl font-display font-bold text-white tracking-wide uppercase break-words min-w-0">{{ sub.name }}</h3>
+            </div>
+            <p class="text-xs text-purple-200/60 font-light break-words min-w-0">{{ sub.description }}</p>
+            <div class="pt-2 border-b border-purple-900/20 pb-4 min-w-0">
+              <div class="flex items-baseline gap-1.5 flex-wrap min-w-0">
+                <span class="text-4xl font-display font-light text-white tracking-tight shrink-0">{{ fmt(sub.price) }}</span>
+                <span class="text-xs text-purple-300/60 font-mono tracking-widest uppercase whitespace-nowrap shrink-0">{{ symbol() }} / {{ t()['perMonth'] }}</span>
+              </div>
+              <span class="text-[10px] text-purple-300/45 font-mono lowercase block mt-1 break-words min-w-0">{{ t()['billingCycle'] }}</span>
+            </div>
+            <ng-container *ngTemplateOutlet="features; context: { $implicit: sub.included_features }" />
+          </div>
+          <button (click)="selectConsumerPlan.emit()"
+            class="w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold transition-all duration-300 cursor-pointer"
+            [class]="(sub.badge === 'Popular' || sub.badge === 'Best Value')
+              ? (isLight() ? 'bg-black hover:bg-neutral-800 text-white shadow-md' : 'bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-[0_0_15px_rgba(251,191,36,0.2)]')
+              : (isLight() ? 'bg-black/5 hover:bg-black/10 text-neutral-900 border border-black/15' : 'bg-purple-950/40 hover:bg-purple-900/50 text-white border border-purple-800/40 hover:border-amber-400/40')">
+            {{ t()['selectBtn'] }}
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Pay as you go -->
+  @if (activeCategory() === 'payg') {
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch tab-fade">
+      @for (pack of data.b2c.pay_as_you_go_packs; track pack.id) {
+        <div class="glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 border"
+             [class]="isLight() ? 'border-black/10 bg-white/70' : 'border-purple-900/40 bg-purple-950/15'">
+          <div class="space-y-4 min-w-0">
+            <div class="flex justify-between items-start">
+              <div class="min-w-0">
+                <h3 class="text-xl font-display font-bold text-white tracking-wide uppercase break-words min-w-0">{{ pack.name }}</h3>
+                <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded border mt-1 inline-block break-words min-w-0"
+                      [class]="isLight() ? 'text-neutral-900 bg-black/5 border-black/15' : 'text-amber-400 bg-amber-950/40 border-amber-500/30'">{{ pack.image_credits }} Image Credits</span>
+              </div>
+            </div>
+            <p class="text-xs text-purple-200/60 font-light break-words min-w-0">{{ pack.description }}</p>
+            <div class="pt-2 border-b border-purple-900/20 pb-4 min-w-0">
+              <div class="flex items-baseline gap-1.5 flex-wrap min-w-0">
+                <span class="text-4xl font-display font-light text-white tracking-tight shrink-0">{{ fmt(pack.price) }}</span>
+                <span class="text-xs text-purple-300/60 font-mono tracking-widest uppercase whitespace-nowrap shrink-0">{{ symbol() }} / {{ t()['perPack'] }}</span>
+              </div>
+              <span class="text-[10px] text-purple-300/45 font-mono lowercase block mt-1 break-words min-w-0">Equivalent to {{ fmt(pack.price_per_image) }} {{ symbol() }} per credit</span>
+            </div>
+            <ng-container *ngTemplateOutlet="features; context: { $implicit: pack.included_features }" />
+          </div>
+          <button (click)="selectConsumerPlan.emit()"
+            class="w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold transition-all duration-300 cursor-pointer"
+            [class]="isLight() ? 'bg-black text-white hover:bg-neutral-800 shadow-sm' : 'bg-purple-950/40 hover:bg-purple-900/50 text-white border border-purple-800/40 hover:border-amber-400/40'">
+            Buy {{ pack.name }}
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- B2B brand tiers -->
+  @if (activeCategory() === 'b2b') {
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch tab-fade">
+      @for (tier of data.b2b.brand_tiers; track tier.id) {
+        <div class="glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 relative transition-all duration-300"
+             style="overflow: visible;"
+             [class]="tier.id === 'b2b_partner'
+               ? (isLight() ? 'border-2 border-black bg-white shadow-lg lg:scale-105' : 'border-2 border-amber-400 bg-purple-950/20 shadow-[0_0_35px_rgba(245,158,11,0.15)] lg:scale-105')
+               : (isLight() ? 'border border-black/10 bg-white/70' : 'border border-purple-900/40 bg-purple-950/15')">
+          @if (tier.id === 'b2b_partner') {
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+              <span class="text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-mono"
+                    [class]="isLight() ? 'bg-black text-white' : 'bg-amber-400 text-neutral-950'">Recommended Partner</span>
+            </div>
+          }
+          <div class="space-y-4 min-w-0">
+            <div class="min-w-0">
+              <h3 class="text-xl font-display font-bold text-white tracking-wide uppercase break-words min-w-0">{{ tier.name }}</h3>
+              <div class="flex flex-wrap gap-1.5 mt-1 min-w-0">
+                <span class="text-[9px] font-mono px-2 py-0.5 rounded break-words min-w-0 border"
+                      [class]="isLight() ? 'bg-black/5 text-neutral-800 border-black/15' : 'bg-purple-900/60 text-purple-200 border-purple-700/30'">Limit: {{ tier.catalog_cap }}</span>
+                @if (tier.bundled_accounts !== 'None') {
+                  <span class="text-[9px] font-mono px-2 py-0.5 rounded break-words min-w-0 border"
+                        [class]="isLight() ? 'bg-black/5 text-neutral-800 border-black/15' : 'bg-amber-950/50 text-amber-300 border-amber-500/30'">Bundled: {{ tier.bundled_accounts }}</span>
+                }
+              </div>
+            </div>
+            <p class="text-xs text-purple-200/60 font-light break-words min-w-0">{{ tier.description }}</p>
+            <div class="pt-2 border-b border-purple-900/20 pb-4 min-w-0">
+              <div class="flex items-baseline gap-1.5 flex-wrap min-w-0">
+                <span class="text-4xl font-display font-light text-white tracking-tight shrink-0">{{ fmt(tier.price) }}</span>
+                <span class="text-xs text-purple-300/60 font-mono tracking-widest uppercase whitespace-nowrap shrink-0">{{ symbol() }} / {{ t()['perMonth'] }}</span>
+              </div>
+              <span class="text-[10px] text-purple-300/45 font-mono lowercase block mt-1 break-words min-w-0">{{ t()['billingCycle'] }}</span>
+            </div>
+            <ng-container *ngTemplateOutlet="features; context: { $implicit: tier.included_features, tone: 'amber' }" />
+          </div>
+          <button (click)="goBrandPortal()"
+            class="w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold transition-all duration-300 cursor-pointer"
+            [class]="tier.id === 'b2b_partner'
+              ? (isLight() ? 'bg-black hover:bg-neutral-800 text-white shadow-md' : 'bg-amber-400 hover:bg-amber-300 text-neutral-950 shadow-[0_0_15px_rgba(251,191,36,0.2)]')
+              : (isLight() ? 'bg-black/5 hover:bg-black/10 text-neutral-900 border border-black/15' : 'bg-purple-950/40 hover:bg-purple-900/50 text-white border border-purple-800/40 hover:border-amber-400/40')">
+            {{ tier.name === 'Partner' ? t()['contactBtn'] : t()['selectBtn'] }}
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Bundles -->
+  @if (activeCategory() === 'bundles') {
+    <div class="space-y-8 tab-fade">
+      <div class="flex items-center justify-center gap-4">
+        @for (bt of ['b2c', 'b2b']; track bt) {
+          <button (click)="bundleType.set(bt === 'b2c' ? 'b2c' : 'b2b')"
+            class="px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all"
+            [class]="bundleType() === bt
+              ? (isLight() ? 'bg-black text-white border border-black shadow-sm' : 'bg-purple-900/80 text-amber-300 border border-amber-500/30')
+              : (isLight() ? 'bg-black/5 text-neutral-700 hover:text-black hover:bg-black/10' : 'bg-purple-950/20 text-purple-300 hover:text-white')">
+            {{ bt === 'b2c' ? t()['b2cBundles'] : t()['b2bBundles'] }}
+          </button>
+        }
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch">
+        @if (bundleType() === 'b2c') {
+          @for (bundle of data.discounted_bundles.b2c_annual_bundles; track bundle.id) {
+            <div class="glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 relative transition-all duration-300"
+                 style="overflow: visible;"
+                 [class]="isLight() ? 'border border-black/10 bg-white/80 shadow-md' : 'border border-amber-500/30 bg-purple-950/10 shadow-[0_0_20px_rgba(245,158,11,0.05)]'">
+              <div class="absolute -top-3 right-3">
+                <span class="text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full border"
+                      [class]="isLight() ? 'bg-black text-white border-black/20' : 'bg-amber-400 text-neutral-950 border-amber-500/20'">{{ discountText(bundle) }}</span>
+              </div>
+              <div class="space-y-4 min-w-0">
+                <div class="min-w-0">
+                  <h3 class="text-lg font-display font-bold text-white tracking-wide uppercase break-words min-w-0">{{ bundle.name }}</h3>
+                  <p class="text-[10px] text-purple-300/60 font-mono">Cycle: {{ bundle.billing_cycle }}</p>
+                </div>
+                <p class="text-xs text-purple-200/60 font-light break-words min-w-0">{{ bundle.description }}</p>
+                <div class="pt-2 border-b border-purple-900/20 pb-4 space-y-1 min-w-0">
+                  <div class="flex items-baseline gap-1.5 flex-wrap min-w-0">
+                    <span class="text-3xl font-display font-bold text-white tracking-tight shrink-0">{{ fmt(bundle.effective_monthly_price) }}</span>
+                    <span class="text-xs text-purple-300/60 font-mono uppercase whitespace-nowrap shrink-0">{{ symbol() }} / month</span>
+                  </div>
+                  <div class="flex flex-col text-[10px] font-mono text-purple-300/40 min-w-0 break-words">
+                    <span>{{ t()['originalVal'] }}: {{ fmt(originalMonthly(bundle)) }} {{ symbol() }}/mo</span>
+                    @if (bundle.annual_billing_total != null) { <span>Billed annually: {{ fmt(bundle.annual_billing_total) }} {{ symbol() }}</span> }
+                    @if (bundle.discounted_quarterly_price != null) { <span>Billed quarterly: {{ fmt(bundle.discounted_quarterly_price) }} {{ symbol() }}</span> }
+                  </div>
+                </div>
+                <ng-container *ngTemplateOutlet="features; context: { $implicit: bundle.included_features }" />
+              </div>
+              <button (click)="selectConsumerPlan.emit()"
+                class="w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold shadow-md transition-all duration-300 cursor-pointer"
+                [class]="isLight() ? 'bg-black hover:bg-neutral-800 text-white' : 'bg-amber-400 hover:bg-amber-300 text-neutral-950'">
+                Subscribe to Annual Pass
+              </button>
+            </div>
+          }
+        } @else {
+          @for (bundle of data.discounted_bundles.b2b_annual_bundles; track bundle.id) {
+            <div class="glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between space-y-6 relative transition-all duration-300"
+                 style="overflow: visible;"
+                 [class]="isLight() ? 'border border-black/10 bg-white/80 shadow-md' : 'border border-amber-500/30 bg-purple-950/10 shadow-[0_0_20px_rgba(245,158,11,0.05)]'">
+              <div class="absolute -top-3 right-3">
+                <span class="text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full border"
+                      [class]="isLight() ? 'bg-black text-white border-black/20' : 'bg-amber-400 text-neutral-950 border-amber-500/20'">SAVE {{ fmt(bundle.savings_per_year) }} {{ symbol() }}/YR</span>
+              </div>
+              <div class="space-y-4 min-w-0">
+                <div class="min-w-0">
+                  <h3 class="text-lg font-display font-bold text-white tracking-wide uppercase break-words min-w-0">{{ bundle.name }}</h3>
+                  <p class="text-[10px] text-purple-300/60 font-mono">Cycle: {{ bundle.billing_cycle }}</p>
+                </div>
+                <p class="text-xs text-purple-200/60 font-light break-words min-w-0">{{ bundle.description }}</p>
+                <div class="pt-2 border-b border-purple-900/20 pb-4 space-y-1 min-w-0">
+                  <div class="flex items-baseline gap-1.5 flex-wrap min-w-0">
+                    <span class="text-3xl font-display font-bold text-white tracking-tight shrink-0">{{ fmt(bundle.effective_monthly_price) }}</span>
+                    <span class="text-xs text-purple-300/60 font-mono uppercase whitespace-nowrap shrink-0">{{ symbol() }} / month</span>
+                  </div>
+                  <div class="flex flex-col text-[10px] font-mono text-purple-300/40 min-w-0 break-words">
+                    <span>{{ t()['originalVal'] }}: {{ fmt(bundle.original_monthly_price) }} {{ symbol() }}/mo</span>
+                    <span>Billed annually: {{ fmt(bundle.annual_billing_total) }} {{ symbol() }}</span>
+                  </div>
+                </div>
+                <ng-container *ngTemplateOutlet="features; context: { $implicit: bundle.included_features }" />
+              </div>
+              <button (click)="goBrandPortal()"
+                class="w-full py-3 rounded-xl text-xs uppercase tracking-wider font-bold shadow-md transition-all duration-300 cursor-pointer"
+                [class]="isLight() ? 'bg-black hover:bg-neutral-800 text-white' : 'bg-amber-400 hover:bg-amber-300 text-neutral-950'">
+                {{ bundle.name.includes('Partner') ? t()['contactBtn'] : 'Select Annual Plan' }}
+              </button>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>
