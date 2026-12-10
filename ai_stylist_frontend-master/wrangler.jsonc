@@ -5,5 +5,5 @@
     "directory": "./dist/ai_stylist/browser",
     "not_found_handling": "single-page-application"
   },
-  "previews": {},
+  "previews": {}
 }
